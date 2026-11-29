@@ -1,0 +1,316 @@
+"""Point d'entrée d'un cycle (heartbeat) de PHOENIX-50."""
+
+from __future__ import annotations
+
+import logging
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, Optional
+
+from src.binance_client import (
+    BinanceGeoBlockedError,
+    BinanceSpotClient,
+    SecurityWithdrawalEnabledError,
+)
+from src.brain import PhoenixBrain, TokenUsage
+from src.config import Config, load_config
+from src.market_data import collect_market_snapshot
+from src.risk_guard import RiskGuard
+from src.state_manager import StateManager, utc_now_iso
+from src.survival_engine import SurvivalEngine
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger("phoenix50")
+
+
+def _parse_utc(ts: Optional[str]) -> Optional[datetime]:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _merge_position_metadata(
+    prev_positions: Dict[str, Any],
+    live_positions: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Conserve entry_price, stop_loss_pct et take_profit_pct pour les positions toujours ouvertes."""
+    merged: Dict[str, Any] = {}
+    for sym, pos in live_positions.items():
+        prev = prev_positions.get(sym, {})
+        merged[sym] = {
+            **pos,
+            "entry_price": prev.get("entry_price", pos.get("price_usd")),
+            "stop_loss_pct": prev.get("stop_loss_pct"),
+            "take_profit_pct": prev.get("take_profit_pct"),
+        }
+    return merged
+
+
+def run_heartbeat(
+    config: Optional[Config] = None,
+    binance_client: Optional[BinanceSpotClient] = None,
+    brain: Optional[PhoenixBrain] = None,
+    state_manager: Optional[StateManager] = None,
+    force_wakeup: bool = False,
+) -> int:
+    """Exécute un battement de cœur complet. Retourne le code de sortie (0 = OK)."""
+    cfg = config or load_config()
+    sm = state_manager or StateManager(cfg.data_dir, cfg.initial_capital_usd)
+    state = sm.load_state()
+
+    # 1. VÉRIFICATION POST-MORTEM EN PREMIÈRE LIGNE (zéro appel API si DEAD)
+    if state.get("status") == "DEAD":
+        logger.info(
+            "PHOENIX-50 est DEAD depuis %s. Arrêt immédiat sans aucun appel API.",
+            state.get("death_timestamp"),
+        )
+        return 0
+
+    # 2. SOMMEIL ADAPTATIF (économie de métabolisme)
+    now_utc = datetime.now(timezone.utc)
+    force = force_wakeup or os.getenv("FORCE_WAKEUP", "0") == "1"
+    next_wakeup = _parse_utc(state.get("next_scheduled_wakeup_utc"))
+    if not force and next_wakeup is not None and now_utc < next_wakeup:
+        remaining = int((next_wakeup - now_utc).total_seconds() // 60) + 1
+        logger.info(
+            "PHOENIX-50 est en sommeil adaptatif (%d min restantes). Aucun appel API.",
+            remaining,
+        )
+        return 0
+
+    client = binance_client or BinanceSpotClient(cfg)
+    ai_brain = brain or PhoenixBrain(cfg)
+    guard = RiskGuard(cfg)
+    survival = SurvivalEngine(cfg, sm)
+    trades = sm.load_trades()
+    memory = sm.load_memory()
+
+    # 3. VÉRIFICATION SÉCURITÉ BINANCE (enableWithdrawals == False OBLIGATOIRE)
+    try:
+        client.verify_api_restrictions()
+    except SecurityWithdrawalEnabledError:
+        logger.critical("ARRÊT SÉCURITÉ : les retraits sont activés sur la clé API Binance !")
+        raise
+    except BinanceGeoBlockedError as exc:
+        logger.error("%s", exc)
+        state["last_error"] = str(exc)
+        state["last_heartbeat_utc"] = utc_now_iso()
+        sm.save_state(state)
+        return 0
+
+    # 4. LECTURE SOLDE RÉEL & FILTRES BINANCE
+    try:
+        real_equity, usdt_free, live_positions = client.fetch_account_equity()
+        min_notional = client.get_global_min_notional()
+    except BinanceGeoBlockedError as exc:
+        logger.error("%s", exc)
+        state["last_error"] = str(exc)
+        state["last_heartbeat_utc"] = utc_now_iso()
+        sm.save_state(state)
+        return 0
+
+    state["last_error"] = None
+    positions = _merge_position_metadata(state.get("positions", {}), live_positions)
+    state["positions"] = positions
+    state["real_binance_equity_usd"] = real_equity
+    state["usdt_free_usd"] = usdt_free
+
+    # 5. SURVEILLANCE STOP-LOSS D'URGENCE HARDCODÉE (-4% max)
+    trading_fee_usd = 0.0
+    emergency_sls = guard.check_emergency_stop_losses(state)
+    for sl_hit in emergency_sls:
+        sym = sl_hit["symbol"]
+        logger.warning(
+            "STOP-LOSS D'URGENCE DÉCLENCHÉ sur %s (drawdown=%.2f%% <= -%.2f%%)",
+            sym,
+            sl_hit["drawdown_pct"],
+            sl_hit["stop_loss_pct"],
+        )
+        try:
+            order = client.place_market_sell(sym, sl_hit["quantity"])
+            trading_fee_usd += float(order.get("fee_usd", 0.0))
+            realized_pnl = round(
+                (order["price"] - sl_hit["entry_price"]) * order["amount"] - order["fee_usd"],
+                4,
+            )
+            trade_record = {
+                "timestamp": utc_now_iso(),
+                "symbol": sym,
+                "action": "SELL_EMERGENCY_SL",
+                "price": order["price"],
+                "quantity": order["amount"],
+                "cost_usd": order["cost"],
+                "fee_usd": order["fee_usd"],
+                "realized_pnl_usd": realized_pnl,
+                "mode": cfg.trading_mode,
+                "reasoning": f"Stop-Loss d'urgence hardcodé ({sl_hit['drawdown_pct']}%).",
+            }
+            trades = sm.append_trade(trade_record)
+            memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
+            positions.pop(sym, None)
+        except Exception as exc:
+            logger.error("Échec vente d'urgence %s: %s", sym, exc)
+
+    # 6. KILL SWITCH PRÉ-IA (si déjà sous le seuil de mort avant même de réfléchir)
+    is_dead, death_reason = survival.check_death_condition(state, dynamic_min_notional=min_notional)
+    if is_dead and death_reason:
+        survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
+        return 0
+
+    # 7. COLLECTE DONNÉES MARCHÉ + DÉCISION GEMINI FLASH
+    try:
+        market_snapshot = collect_market_snapshot(client, cfg)
+    except BinanceGeoBlockedError as exc:
+        logger.error("%s", exc)
+        state["last_error"] = str(exc)
+        state["last_heartbeat_utc"] = utc_now_iso()
+        sm.save_state(state)
+        return 0
+
+    decision, token_usage = ai_brain.decide(state, market_snapshot, memory)
+    logger.info(
+        "Décision Gemini : %s %s (conf=%.2f, wakeup=%d min) — %s",
+        decision.action,
+        decision.symbol,
+        decision.confidence,
+        decision.next_wakeup_minutes,
+        decision.reasoning,
+    )
+
+    # 8. ÉVALUATION PAR RISK_GUARD (VETO ABSOLU)
+    verdict = guard.evaluate(decision, state, trades, min_notional=min_notional, now_utc=now_utc)
+    executed_action = "HOLD"
+
+    if verdict.approved and decision.action == "BUY":
+        order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
+        trading_fee_usd += float(order.get("fee_usd", 0.0))
+        stop_price = order["price"] * (1.0 - verdict.clamped_stop_loss_pct)
+        sl_order = client.place_stop_loss_order(decision.symbol, order["amount"], stop_price)
+
+        positions[decision.symbol] = {
+            "base": decision.symbol.split("/")[0],
+            "quantity": order["amount"],
+            "price_usd": order["price"],
+            "value_usd": order["cost"],
+            "entry_price": order["price"],
+            "stop_loss_pct": verdict.clamped_stop_loss_pct,
+            "take_profit_pct": verdict.clamped_take_profit_pct,
+            "stop_loss_order_id": sl_order["id"] if sl_order else None,
+        }
+        if not cfg.is_live:
+            usdt_free = round(max(0.0, usdt_free - order["cost"] - order["fee_usd"]), 4)
+            real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 4)
+
+        trade_record = {
+            "timestamp": utc_now_iso(),
+            "symbol": decision.symbol,
+            "action": "BUY",
+            "price": order["price"],
+            "quantity": order["amount"],
+            "cost_usd": order["cost"],
+            "fee_usd": order["fee_usd"],
+            "stop_loss_pct": verdict.clamped_stop_loss_pct,
+            "take_profit_pct": verdict.clamped_take_profit_pct,
+            "confidence": decision.confidence,
+            "realized_pnl_usd": None,
+            "mode": cfg.trading_mode,
+            "reasoning": decision.reasoning,
+        }
+        trades = sm.append_trade(trade_record)
+        memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
+        executed_action = "BUY"
+
+    elif verdict.approved and decision.action == "SELL":
+        pos = positions[decision.symbol]
+        order = client.place_market_sell(decision.symbol, float(pos["quantity"]))
+        trading_fee_usd += float(order.get("fee_usd", 0.0))
+        entry_p = float(pos.get("entry_price") or order["price"])
+        realized_pnl = round((order["price"] - entry_p) * order["amount"] - order["fee_usd"], 4)
+
+        positions.pop(decision.symbol, None)
+        if not cfg.is_live:
+            usdt_free = round(usdt_free + order["cost"] - order["fee_usd"], 4)
+            real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 4)
+
+        trade_record = {
+            "timestamp": utc_now_iso(),
+            "symbol": decision.symbol,
+            "action": "SELL",
+            "price": order["price"],
+            "quantity": order["amount"],
+            "cost_usd": order["cost"],
+            "fee_usd": order["fee_usd"],
+            "confidence": decision.confidence,
+            "realized_pnl_usd": realized_pnl,
+            "mode": cfg.trading_mode,
+            "reasoning": decision.reasoning,
+        }
+        trades = sm.append_trade(trade_record)
+        memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
+        executed_action = "SELL"
+    else:
+        logger.info("Exécution : HOLD (%s)", verdict.reason)
+
+    # 9. MÉMOIRE ÉPISODIQUE
+    memory_decision = {
+        "timestamp": utc_now_iso(),
+        "proposed_action": decision.action,
+        "executed_action": executed_action,
+        "symbol": decision.symbol,
+        "confidence": decision.confidence,
+        "guard_reason": verdict.reason,
+        "reasoning": decision.reasoning,
+        "next_wakeup_minutes": decision.next_wakeup_minutes,
+    }
+    memory["recent_decisions"] = (memory.get("recent_decisions", []) + [memory_decision])[-5:]
+    if decision.lesson_learned:
+        memory["lessons_learned"] = (memory.get("lessons_learned", []) + [decision.lesson_learned])[-20:]
+    sm.save_memory(memory)
+
+    # 10. MÉTABOLISME, KILL SWITCH POST-CYCLE & ÉVOLUTION
+    state = survival.apply_metabolism(
+        state=state,
+        real_equity_usd=real_equity,
+        usdt_free_usd=usdt_free,
+        positions=positions,
+        token_usage=token_usage,
+        trading_fee_usd=trading_fee_usd,
+    )
+
+    wakeup_min = max(cfg.min_wakeup_minutes, min(decision.next_wakeup_minutes, cfg.max_wakeup_minutes))
+    state["next_wakeup_minutes"] = wakeup_min
+    state["next_scheduled_wakeup_utc"] = (
+        (now_utc + timedelta(minutes=wakeup_min)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    )
+
+    is_dead, death_reason = survival.check_death_condition(state, dynamic_min_notional=min_notional)
+    if is_dead and death_reason:
+        survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
+        return 0
+
+    state = survival.check_evolution_and_offspring(state, memory, trades)
+    sm.save_state(state)
+    logger.info(
+        "Cycle #%d terminé | Status=%s | Équité=%.2f $ | Net=%.2f $ | Prochain réveil=%d min",
+        state["lifespan_cycles"],
+        state["status"],
+        state["real_binance_equity_usd"],
+        state["net_survival_balance_usd"],
+        wakeup_min,
+    )
+    return 0
+
+
+def main() -> None:
+    sys.exit(run_heartbeat())
+
+
+if __name__ == "__main__":
+    main()

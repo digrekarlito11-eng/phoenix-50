@@ -1,0 +1,97 @@
+"""Test d'intégration complet d'un cycle heartbeat de bout en bout sans argent réel."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+from src.brain import TokenUsage, TradeDecision
+from src.config import Config
+from src.main import run_heartbeat
+from src.state_manager import StateManager
+
+
+def _fake_ohlcv(n: int = 80, start_price: float = 100.0):
+    rows = []
+    price = start_price
+    for i in range(n):
+        price += 0.5
+        rows.append([1700000000000 + i * 900_000, price - 0.3, price + 0.6, price - 0.5, price, 1000.0 + i * 10])
+    return rows
+
+
+def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
+    cfg = Config(
+        trading_mode="DRY_RUN",
+        initial_capital_usd=50.0,
+        death_threshold_usd=6.0,
+        metabolism_cost_per_cycle_usd=0.02,
+        data_dir=tmp_path,
+    )
+    sm = StateManager(tmp_path, cfg.initial_capital_usd)
+
+    mock_binance = MagicMock()
+    mock_binance.verify_api_restrictions.return_value = {"enableWithdrawals": False}
+    mock_binance.fetch_account_equity.return_value = (50.0, 50.0, {})
+    mock_binance.get_global_min_notional.return_value = 5.0
+    mock_binance.fetch_ohlcv.side_effect = lambda symbol, timeframe="15m", limit=100: _fake_ohlcv()
+    mock_binance.fetch_order_book_spread_pct.return_value = 0.02
+    mock_binance.place_market_buy.return_value = {
+        "id": "DRY_RUN_BUY",
+        "symbol": "BTC/USDT",
+        "side": "buy",
+        "price": 60000.0,
+        "amount": 0.00025,
+        "cost": 15.0,
+        "fee_usd": 0.015,
+        "simulated": True,
+    }
+    mock_binance.place_stop_loss_order.return_value = {
+        "id": "DRY_RUN_SL",
+        "symbol": "BTC/USDT",
+        "stop_price": 58500.0,
+        "limit_price": 58207.5,
+        "amount": 0.00025,
+        "simulated": True,
+    }
+
+    mock_brain = MagicMock()
+    mock_brain.decide.return_value = (
+        TradeDecision(
+            action="BUY",
+            symbol="BTC/USDT",
+            position_size_pct=0.30,
+            stop_loss_pct=0.025,
+            take_profit_pct=0.06,
+            confidence=0.82,
+            reasoning="Tendance haussière alignée sur 15m/1h/4h avec volume en hausse.",
+            next_wakeup_minutes=30,
+            lesson_learned="Les cassures avec volume offrent un bon ratio risque/rendement.",
+        ),
+        TokenUsage(prompt_tokens=2000, candidates_tokens=250),
+    )
+
+    with patch("src.market_data.fetch_fear_and_greed", return_value={"value": 58, "classification": "Greed"}):
+        exit_code = run_heartbeat(
+            config=cfg,
+            binance_client=mock_binance,
+            brain=mock_brain,
+            state_manager=sm,
+            force_wakeup=True,
+        )
+
+    assert exit_code == 0
+    state = sm.load_state()
+    trades = sm.load_trades()
+    memory = sm.load_memory()
+
+    assert state["status"] == "ALIVE"
+    assert state["lifespan_cycles"] == 1
+    assert state["next_wakeup_minutes"] == 30
+    assert state["cumulative_api_and_metabolism_cost_usd"] > 0.02
+    assert "BTC/USDT" in state["positions"]
+    assert len(trades) == 1
+    assert trades[0]["action"] == "BUY"
+    assert len(memory["recent_decisions"]) == 1
+    assert memory["recent_decisions"][0]["executed_action"] == "BUY"
+    mock_binance.place_stop_loss_order.assert_called_once()

@@ -1,0 +1,180 @@
+"""Garde-fous code-level INVIOLABLES (droit de veto absolu sur les décisions IA)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional
+
+from src.brain import TradeDecision
+from src.config import Config
+
+
+@dataclass(frozen=True)
+class GuardVerdict:
+    approved: bool
+    reason: str
+    adjusted_usdt_amount: float = 0.0
+    clamped_stop_loss_pct: float = 0.0
+    clamped_take_profit_pct: float = 0.0
+
+
+def _parse_iso_utc(ts: str) -> Optional[datetime]:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+class RiskGuard:
+    """Applique les règles de risque hardcodées que l'IA ne peut jamais contourner."""
+
+    def __init__(self, config: Config) -> None:
+        self.config = config
+
+    def evaluate(
+        self,
+        decision: TradeDecision,
+        state: Dict[str, Any],
+        trades: List[Dict[str, Any]],
+        min_notional: float,
+        now_utc: Optional[datetime] = None,
+    ) -> GuardVerdict:
+        now = now_utc or datetime.now(timezone.utc)
+
+        if decision.action == "HOLD":
+            return GuardVerdict(approved=True, reason="HOLD autorisé (préservation du capital).")
+
+        # 1. Whitelist stricte
+        if decision.symbol not in self.config.whitelist_symbols:
+            return GuardVerdict(
+                approved=False,
+                reason=f"VETO : symbole {decision.symbol} hors whitelist autorisée.",
+            )
+
+        # 2. Seuil de confiance minimal
+        if decision.confidence < self.config.min_confidence:
+            return GuardVerdict(
+                approved=False,
+                reason=(
+                    f"VETO : confiance insuffisante ({decision.confidence:.2f} < "
+                    f"{self.config.min_confidence:.2f})."
+                ),
+            )
+
+        # 3. Anti-overtrading : max 3 trades par 24h
+        cutoff_24h = now - timedelta(hours=24)
+        recent_24h = [
+            t for t in trades
+            if (dt := _parse_iso_utc(t.get("timestamp", ""))) is not None and dt >= cutoff_24h
+        ]
+        if len(recent_24h) >= self.config.max_trades_per_24h:
+            return GuardVerdict(
+                approved=False,
+                reason=(
+                    f"VETO : limite anti-overtrading atteinte ({len(recent_24h)}/"
+                    f"{self.config.max_trades_per_24h} trades sur 24h)."
+                ),
+            )
+
+        # 4. Cooldown de 2h après 2 pertes consécutives
+        closed_with_pnl = [t for t in trades if t.get("realized_pnl_usd") is not None]
+        if len(closed_with_pnl) >= self.config.consecutive_losses_cooldown_threshold:
+            last_n = closed_with_pnl[-self.config.consecutive_losses_cooldown_threshold :]
+            if all(float(t["realized_pnl_usd"]) < 0 for t in last_n):
+                last_loss_dt = _parse_iso_utc(last_n[-1].get("timestamp", ""))
+                if last_loss_dt is not None:
+                    elapsed = now - last_loss_dt
+                    cooldown = timedelta(hours=self.config.cooldown_hours_after_losses)
+                    if elapsed < cooldown:
+                        remaining_min = int((cooldown - elapsed).total_seconds() // 60) + 1
+                        return GuardVerdict(
+                            approved=False,
+                            reason=(
+                                f"VETO : cooldown actif après {self.config.consecutive_losses_cooldown_threshold} "
+                                f"pertes consécutives ({remaining_min} min restantes)."
+                            ),
+                        )
+
+        # 5. Règles spécifiques BUY
+        if decision.action == "BUY":
+            if decision.stop_loss_pct <= 0 or decision.take_profit_pct <= 0:
+                return GuardVerdict(
+                    approved=False,
+                    reason="VETO : stop_loss_pct et take_profit_pct sont obligatoires sur tout BUY.",
+                )
+
+            clamped_sl = min(max(decision.stop_loss_pct, self.config.min_stop_loss_pct), self.config.max_stop_loss_pct)
+            clamped_tp = max(decision.take_profit_pct, self.config.min_take_profit_pct)
+
+            total_equity = float(state.get("real_binance_equity_usd", 0.0))
+            usdt_free = float(state.get("usdt_free_usd", 0.0))
+            max_allowed_usd = total_equity * self.config.max_position_size_pct
+
+            requested_pct = min(decision.position_size_pct, self.config.max_position_size_pct)
+            target_usd = min(usdt_free * requested_pct, max_allowed_usd)
+
+            # Respect du MIN_NOTIONAL Binance (ajustement au minimum viable si <= 40% et <= usdt_free)
+            min_viable = round(min_notional * 1.05, 2)
+            if target_usd < min_viable:
+                if min_viable <= max_allowed_usd and min_viable <= usdt_free:
+                    target_usd = min_viable
+                else:
+                    return GuardVerdict(
+                        approved=False,
+                        reason=(
+                            f"VETO : taille calculée ({target_usd:.2f} $) < MIN_NOTIONAL viable "
+                            f"({min_viable:.2f} $) et impossible d'ajuster sans dépasser 40% d'exposition "
+                            f"({max_allowed_usd:.2f} $) ou le solde USDT libre ({usdt_free:.2f} $)."
+                        ),
+                    )
+
+            return GuardVerdict(
+                approved=True,
+                reason="BUY approuvé par RiskGuard.",
+                adjusted_usdt_amount=round(target_usd, 4),
+                clamped_stop_loss_pct=round(clamped_sl, 4),
+                clamped_take_profit_pct=round(clamped_tp, 4),
+            )
+
+        # 6. Règles spécifiques SELL
+        if decision.action == "SELL":
+            positions = state.get("positions", {})
+            pos = positions.get(decision.symbol)
+            if not pos or float(pos.get("value_usd", 0.0)) < min_notional:
+                return GuardVerdict(
+                    approved=False,
+                    reason=f"VETO : aucune position vendable >= MIN_NOTIONAL sur {decision.symbol}.",
+                )
+            return GuardVerdict(approved=True, reason="SELL approuvé par RiskGuard.")
+
+        return GuardVerdict(approved=False, reason=f"VETO : action inconnue {decision.action}.")
+
+    def check_emergency_stop_losses(
+        self,
+        state: Dict[str, Any],
+    ) -> List[Dict[str, Any]]:
+        """Vérifie à chaque cycle si une position ouverte dépasse son stop-loss (max absolu -4%)."""
+        triggered: List[Dict[str, Any]] = []
+        positions = state.get("positions", {})
+        for symbol, pos in positions.items():
+            entry_price = float(pos.get("entry_price") or 0.0)
+            current_price = float(pos.get("price_usd") or 0.0)
+            if entry_price <= 0 or current_price <= 0:
+                continue
+            sl_pct = min(float(pos.get("stop_loss_pct") or self.config.max_stop_loss_pct), self.config.max_stop_loss_pct)
+            drawdown = (current_price - entry_price) / entry_price
+            if drawdown <= -sl_pct:
+                triggered.append(
+                    {
+                        "symbol": symbol,
+                        "quantity": float(pos["quantity"]),
+                        "entry_price": entry_price,
+                        "current_price": current_price,
+                        "drawdown_pct": round(drawdown * 100.0, 2),
+                        "stop_loss_pct": round(sl_pct * 100.0, 2),
+                    }
+                )
+        return triggered

@@ -1,0 +1,30 @@
+{
+  "agent_name": "PHOENIX-50",
+  "status": "ALIVE",
+  "initial_capital_usd": 50.0,
+  "real_binance_equity_usd": 50.0,
+  "usdt_free_usd": 50.0,
+  "positions": {},
+  "cumulative_api_and_metabolism_cost_usd": 0.0,
+  "cumulative_trading_fees_usd": 0.0,
+  "net_survival_balance_usd": 50.0,
+  "pnl_pct": 0.0,
+  "lifespan_cycles": 0,
+  "evolution_stage": 0,
+  "evolution_label": "HATCHLING",
+  "offspring_generated": false,
+  "next_wakeup_minutes": 15,
+  "next_scheduled_wakeup_utc": "2026-01-01T00:00:00Z",
+  "last_heartbeat_utc": "2026-01-01T00:00:00Z",
+  "death_timestamp": null,
+  "death_reason": null,
+  "last_error": null,
+  "equity_history": [
+    {
+      "timestamp": "2026-01-01T00:00:00Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 50.0,
+      "cycle": 0
+    }
+  ]
+}

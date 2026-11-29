@@ -1,0 +1,253 @@
+"""Moteur de survie ("EAT OR DIE") de PHOENIX-50.
+
+Gère :
+- Le calcul exact du métabolisme (tokens Gemini + micro-taxe cycle + frais Binance).
+- Le statut vital : ALIVE | CRITICAL | DEAD.
+- Le Kill Switch irréversible (liquidation, autopsie OBITUARY.md, auto-désactivation GitHub Actions).
+- L'évolution par paliers (+25%, +50%, +100%) et la génération de OFFSPRING_BLUEPRINT.json à 100 USDT.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+
+from src.binance_client import BinanceSpotClient
+from src.brain import PhoenixBrain, TokenUsage
+from src.config import Config
+from src.state_manager import StateManager, utc_now_iso
+
+logger = logging.getLogger(__name__)
+
+EVOLUTION_STAGES: List[Tuple[float, int, str]] = [
+    (100.0, 3, "PHOENIX_APEX"),
+    (50.0, 2, "PREDATOR"),
+    (25.0, 1, "SURVIVOR"),
+    (-1000.0, 0, "HATCHLING"),
+]
+
+
+class SurvivalEngine:
+    """Contrôle la vie, l'évolution et la mort définitive de PHOENIX-50."""
+
+    def __init__(self, config: Config, state_manager: StateManager) -> None:
+        self.config = config
+        self.state_manager = state_manager
+
+    def calculate_token_cost_usd(self, usage: TokenUsage) -> float:
+        input_cost = (usage.prompt_tokens / 1_000_000.0) * self.config.gemini_input_cost_per_1m_usd
+        output_cost = (usage.candidates_tokens / 1_000_000.0) * self.config.gemini_output_cost_per_1m_usd
+        return round(input_cost + output_cost, 6)
+
+    def apply_metabolism(
+        self,
+        state: Dict[str, Any],
+        real_equity_usd: float,
+        usdt_free_usd: float,
+        positions: Dict[str, Any],
+        token_usage: TokenUsage,
+        trading_fee_usd: float = 0.0,
+    ) -> Dict[str, Any]:
+        """Met à jour les métriques vitales après un battement de cœur."""
+        token_cost = self.calculate_token_cost_usd(token_usage)
+        cycle_cost = round(token_cost + self.config.metabolism_cost_per_cycle_usd, 6)
+
+        cum_meta = round(
+            float(state.get("cumulative_api_and_metabolism_cost_usd", 0.0)) + cycle_cost,
+            6,
+        )
+        cum_fees = round(
+            float(state.get("cumulative_trading_fees_usd", 0.0)) + float(trading_fee_usd),
+            6,
+        )
+        net_balance = round(real_equity_usd - cum_meta, 4)
+
+        initial = float(state.get("initial_capital_usd", self.config.initial_capital_usd))
+        pnl_pct = round(((real_equity_usd - initial) / initial) * 100.0, 2) if initial > 0 else 0.0
+
+        cycles = int(state.get("lifespan_cycles", 0)) + 1
+        now = utc_now_iso()
+
+        state["real_binance_equity_usd"] = round(real_equity_usd, 4)
+        state["usdt_free_usd"] = round(usdt_free_usd, 4)
+        state["positions"] = positions
+        state["cumulative_api_and_metabolism_cost_usd"] = cum_meta
+        state["cumulative_trading_fees_usd"] = cum_fees
+        state["net_survival_balance_usd"] = net_balance
+        state["pnl_pct"] = pnl_pct
+        state["lifespan_cycles"] = cycles
+        state["last_heartbeat_utc"] = now
+
+        # Historique d'équité (max 500 points pour le dashboard)
+        history = list(state.get("equity_history", []))
+        history.append(
+            {
+                "timestamp": now,
+                "equity_usd": round(real_equity_usd, 4),
+                "net_survival_balance_usd": net_balance,
+                "cycle": cycles,
+            }
+        )
+        state["equity_history"] = history[-500:]
+
+        # Statut vital (avant vérification Kill Switch)
+        if real_equity_usd <= self.config.critical_threshold_usd or net_balance <= self.config.critical_threshold_usd:
+            state["status"] = "CRITICAL"
+        else:
+            state["status"] = "ALIVE"
+
+        return state
+
+    def check_death_condition(
+        self,
+        state: Dict[str, Any],
+        dynamic_min_notional: Optional[float] = None,
+    ) -> Tuple[bool, Optional[str]]:
+        """Vérifie si l'agent doit mourir définitivement."""
+        equity = float(state.get("real_binance_equity_usd", 0.0))
+        net_balance = float(state.get("net_survival_balance_usd", 0.0))
+        threshold = max(self.config.death_threshold_usd, float(dynamic_min_notional or 0.0))
+
+        if equity <= threshold:
+            return (
+                True,
+                f"Équité réelle ({equity:.2f} USDT) <= seuil de mort ({threshold:.2f} USDT).",
+            )
+        if net_balance <= 0.0:
+            return (
+                True,
+                f"Solde net de survie ({net_balance:.2f} USDT) <= 0.00 USDT (métabolisme fatal).",
+            )
+        return False, None
+
+    def execute_euthanasia(
+        self,
+        state: Dict[str, Any],
+        trades: List[Dict[str, Any]],
+        memory: Dict[str, Any],
+        death_reason: str,
+        binance_client: BinanceSpotClient,
+        brain: PhoenixBrain,
+    ) -> Dict[str, Any]:
+        """Protocole d'euthanasie irréversible en 6 étapes."""
+        logger.critical("PROTOCOLE D'EUTHANASIE DÉCLENCHÉ : %s", death_reason)
+
+        # 1 & 2. Annule tous les ordres ouverts + vend au marché toute position >= MIN_NOTIONAL
+        try:
+            liquidated = binance_client.liquidate_all_positions()
+            if liquidated:
+                logger.info("Positions liquidées lors de l'euthanasie : %d", len(liquidated))
+        except Exception as exc:
+            logger.error("Erreur durant la liquidation finale : %s", exc)
+
+        # 3. Marque DEAD + death_timestamp
+        death_ts = utc_now_iso()
+        state["status"] = "DEAD"
+        state["death_timestamp"] = death_ts
+        state["death_reason"] = death_reason
+
+        # 4. Rédige OBITUARY.md via Gemini Flash
+        obituary_md, _ = brain.generate_obituary(state, trades, memory, death_reason)
+        self.state_manager.write_obituary(obituary_md)
+
+        # 5. Sauvegarde atomique de state.json
+        self.state_manager.save_state(state)
+
+        # 6. Auto-désactivation du workflow GitHub Actions
+        self.disable_github_workflow()
+
+        return state
+
+    def disable_github_workflow(self) -> bool:
+        """Appelle l'API GitHub pour désactiver automatiquement le workflow heartbeat.yml."""
+        token = self.config.github_token
+        repo = self.config.github_repository
+        workflow_id = self.config.github_workflow_id
+
+        if not (token and repo and workflow_id):
+            logger.info(
+                "Variables GitHub absentes (exécution locale) : auto-désactivation du workflow ignorée."
+            )
+            return False
+
+        url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_id}/disable"
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+        try:
+            resp = requests.put(url, headers=headers, timeout=10)
+            if resp.status_code in (200, 204):
+                logger.critical("Workflow GitHub Actions '%s' désactivé avec succès.", workflow_id)
+                return True
+            logger.error(
+                "Échec désactivation workflow GitHub (%s) : %s", resp.status_code, resp.text
+            )
+            return False
+        except Exception as exc:
+            logger.error("Erreur réseau lors de la désactivation du workflow GitHub : %s", exc)
+            return False
+
+    def check_evolution_and_offspring(
+        self,
+        state: Dict[str, Any],
+        memory: Dict[str, Any],
+        trades: List[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """Met à jour le niveau d'évolution (+25%, +50%, +100%) et génère OFFSPRING_BLUEPRINT.json à >= 100 USDT."""
+        pnl_pct = float(state.get("pnl_pct", 0.0))
+        equity = float(state.get("real_binance_equity_usd", 0.0))
+        prev_stage = int(state.get("evolution_stage", 0))
+
+        new_stage, new_label = 0, "HATCHLING"
+        for threshold_pct, stage, label in EVOLUTION_STAGES:
+            if pnl_pct >= threshold_pct:
+                new_stage, new_label = stage, label
+                break
+
+        if new_stage > prev_stage:
+            state["evolution_stage"] = new_stage
+            state["evolution_label"] = new_label
+            winning = memory.get("winning_strategies", [])
+            winning.append(
+                {
+                    "timestamp": utc_now_iso(),
+                    "stage": new_stage,
+                    "label": new_label,
+                    "equity_usd": equity,
+                    "pnl_pct": pnl_pct,
+                    "recent_lessons": memory.get("lessons_learned", [])[-5:],
+                }
+            )
+            memory["winning_strategies"] = winning
+            self.state_manager.save_memory(memory)
+            logger.info("ÉVOLUTION ! PHOENIX-50 atteint le niveau %d (%s).", new_stage, new_label)
+
+        if equity >= self.config.offspring_target_usd and not state.get("offspring_generated", False):
+            winning_trades = [t for t in trades if float(t.get("realized_pnl_usd") or 0.0) > 0]
+            blueprint = {
+                "parent_agent": "PHOENIX-50",
+                "generated_at_utc": utc_now_iso(),
+                "parent_equity_usd": equity,
+                "parent_lifespan_cycles": state.get("lifespan_cycles", 0),
+                "recommended_initial_capital_usd": self.config.initial_capital_usd,
+                "gemini_model": self.config.gemini_model,
+                "whitelist_symbols": list(self.config.whitelist_symbols),
+                "risk_dna": {
+                    "min_confidence": self.config.min_confidence,
+                    "max_position_size_pct": self.config.max_position_size_pct,
+                    "max_stop_loss_pct": self.config.max_stop_loss_pct,
+                    "max_trades_per_24h": self.config.max_trades_per_24h,
+                },
+                "inherited_lessons": memory.get("lessons_learned", [])[-10:],
+                "winning_strategies": memory.get("winning_strategies", []),
+                "winning_trades_count": len(winning_trades),
+            }
+            self.state_manager.write_offspring_blueprint(blueprint)
+            state["offspring_generated"] = True
+            logger.info("REPRODUCTION ! OFFSPRING_BLUEPRINT.json généré à %.2f USDT.", equity)
+
+        return state

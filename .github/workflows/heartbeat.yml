@@ -1,0 +1,69 @@
+name: PHOENIX-50 Heartbeat
+
+on:
+  schedule:
+    # Battement de cœur toutes les 15 minutes (le sommeil adaptatif de l'agent filtre les réveils inutiles)
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_wakeup:
+        description: "Forcer le réveil immédiatement (ignorer le sommeil adaptatif)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: phoenix-50-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  heartbeat:
+    # ==========================================================================
+    # COMPATIBILITÉ BINANCE (HTTP 451) :
+    # Par défaut sur ubuntu-latest (utilisez le secret BINANCE_PROXY_URL si IP US).
+    # Pour basculer sur un VPS Europe ou PC local (voir scripts/setup_runner.sh),
+    # remplacez simplement la ligne ci-dessous par : runs-on: self-hosted
+    # ==========================================================================
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run PHOENIX-50 Heartbeat
+        env:
+          TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
+          BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
+          BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
+          BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_WORKFLOW_ID: heartbeat.yml
+          FORCE_WAKEUP: ${{ github.event.inputs.force_wakeup || '0' }}
+        run: python -m src.main
+
+      - name: Commit & Push Updated State
+        run: |
+          git config user.name "PHOENIX-50[bot]"
+          git config user.email "phoenix-50[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "heartbeat: update survival state [skip ci]"
+            git push
+          else
+            echo "Aucun changement d'état à commiter."
+          fi
