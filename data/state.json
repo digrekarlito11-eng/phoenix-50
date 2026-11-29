@@ -15,10 +15,10 @@
   "offspring_generated": false,
   "next_wakeup_minutes": 15,
   "next_scheduled_wakeup_utc": "2026-01-01T00:00:00Z",
-  "last_heartbeat_utc": "2026-01-01T00:00:00Z",
+  "last_heartbeat_utc": "2026-11-29T21:05:55Z",
   "death_timestamp": null,
   "death_reason": null,
-  "last_error": null,
+  "last_error": "Binance HTTP 451 (Restricted Location) : l'IP du runner est bloquée par Binance. Configurez BINANCE_PROXY_URL (proxy hors-US) ou basculez sur un runner self-hosted (voir scripts/setup_runner.sh). Cet incident technique n'est PAS une mort financière.",
   "equity_history": [
     {
       "timestamp": "2026-01-01T00:00:00Z",
