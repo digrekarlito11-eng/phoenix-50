@@ -1,6 +1,20 @@
 {
-  "recent_decisions": [],
+  "recent_decisions": [
+    {
+      "timestamp": "2026-11-29T23:26:50Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "NEAR/USDT",
+      "confidence": 0.85,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "Le marché est sous forte pression vendeuse avec un indice Fear & Greed à 11 et des structures majoritairement baissières en 4h. Aucune opportunité nette n'offre un ratio risque/rendement favorable dans ce contexte de repli généralisé. Rester 100% en cash préserve l'intégrité du capital de survie.",
+      "next_wakeup_minutes": 120,
+      "deep_research_triggered": true
+    }
+  ],
   "recent_trades": [],
   "winning_strategies": [],
-  "lessons_learned": []
+  "lessons_learned": [
+    "En phase de Peur Extrême sans retournement confirmé, préserver le capital en cash est prioritaire sur la prise de risque."
+  ]
 }

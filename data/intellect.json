@@ -7,17 +7,92 @@
   "source_trust_scores": {
     "technical": 0.65,
     "news_web": 0.55,
-    "trader_positioning": 0.60,
-    "fear_and_greed": 0.50
+    "trader_positioning": 0.6,
+    "fear_and_greed": 0.5
   },
   "self_reflection_log": [],
-  "last_deep_research_utc": null,
+  "last_deep_research_utc": "2026-11-29T23:19:32Z",
   "last_intel_summary": {
-    "collected_at_utc": null,
-    "deep_research_triggered": false,
-    "deep_research_reason": null,
-    "web_briefing": null,
-    "trader_positioning": {},
-    "top_news": []
+    "collected_at_utc": "2026-11-29T23:19:00Z",
+    "deep_research_triggered": true,
+    "deep_research_reason": "Signal RSI extrême sur KORUB/USDT (15m: RSI=35.25).",
+    "web_briefing": "Veille web indisponible (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}).",
+    "trader_positioning": {
+      "KORUB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "PORTAL/USDT": {
+        "funding_rate": -0.000445,
+        "open_interest": 421096808.2,
+        "open_interest_change_pct": -0.056,
+        "top_trader_long_short_ratio": 1.973,
+        "top_trader_long_pct": 66.37,
+        "top_trader_short_pct": 33.63
+      },
+      "NEAR/USDT": {
+        "funding_rate": -2.2e-05,
+        "open_interest": 47260114.0,
+        "open_interest_change_pct": -0.196,
+        "top_trader_long_short_ratio": 1.653,
+        "top_trader_long_pct": 62.3,
+        "top_trader_short_pct": 37.7
+      },
+      "ADA/USDT": {
+        "funding_rate": -5.5e-05,
+        "open_interest": 364648711.0,
+        "open_interest_change_pct": -0.413,
+        "top_trader_long_short_ratio": 1.681,
+        "top_trader_long_pct": 62.69,
+        "top_trader_short_pct": 37.31
+      },
+      "ENA/USDT": {
+        "funding_rate": -0.0,
+        "open_interest": 491760669.0,
+        "open_interest_change_pct": -2.123,
+        "top_trader_long_short_ratio": 1.746,
+        "top_trader_long_pct": 63.58,
+        "top_trader_short_pct": 36.42
+      }
+    },
+    "top_news": [
+      {
+        "source": "CoinTelegraph",
+        "title": "Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest",
+        "published": "Sun, 29 Nov 2026 23:10:47 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Here’s what happened in crypto today",
+        "published": "Sun, 29 Nov 2026 13:22:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
+        "published": "Sun, 29 Nov 2026 13:18:00 +0000"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+        "published": "Sun, 29 Nov 2026 22:37:00 +0000"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Prediction market court moves will take some time: State of Crypto",
+        "published": "Sun, 29 Nov 2026 22:22:44 +0000"
+      }
+    ]
   }
 }
