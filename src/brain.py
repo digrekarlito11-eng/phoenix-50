@@ -28,7 +28,10 @@ class TradeDecision(BaseModel):
     """Schéma Pydantic strict imposé à Gemini Flash pour la prise de décision."""
 
     action: Literal["BUY", "SELL", "HOLD"]
-    symbol: Literal["BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT"]
+    symbol: str = Field(
+        ...,
+        description="Paire Spot USDT parmi les candidats sélectionnés par le scanner ou les positions ouvertes (ex: 'BTC/USDT').",
+    )
     position_size_pct: float = Field(
         ...,
         ge=0.0,

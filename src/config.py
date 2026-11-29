@@ -88,8 +88,35 @@ class Config:
         default_factory=lambda: _env_float("OFFSPRING_TARGET_USD", 100.00)
     )
 
+    # Scanner Universel Binance (V3 — Architecture Entonnoir)
+    scanner_min_quote_volume_usdt: float = field(
+        default_factory=lambda: _env_float("SCANNER_MIN_QUOTE_VOLUME_USDT", 10_000_000.0)
+    )
+    scanner_max_spread_pct: float = field(
+        default_factory=lambda: _env_float("SCANNER_MAX_SPREAD_PCT", 0.003)
+    )
+    scanner_max_abs_24h_pct: float = field(
+        default_factory=lambda: _env_float("SCANNER_MAX_ABS_24H_PCT", 35.0)
+    )
+    scanner_top_n: int = field(
+        default_factory=lambda: _env_int("SCANNER_TOP_N", 6)
+    )
+    excluded_stablecoin_bases: Tuple[str, ...] = (
+        "USDC",
+        "FDUSD",
+        "TUSD",
+        "USDP",
+        "DAI",
+        "EUR",
+        "AEUR",
+        "USDE",
+    )
+
     # Garde-fous de risque hardcodés
     whitelist_symbols: Tuple[str, ...] = ("BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT")
+    max_open_positions: int = field(
+        default_factory=lambda: _env_int("MAX_OPEN_POSITIONS", 2)
+    )
     min_confidence: float = 0.65
     max_position_size_pct: float = 0.40  # 40% max du solde total par position
     max_stop_loss_pct: float = 0.04      # -4% max absolu hardcodé

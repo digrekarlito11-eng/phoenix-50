@@ -151,10 +151,11 @@ class BinanceSpotClient:
             "tick_size": tick_size,
         }
 
-    def get_global_min_notional(self) -> float:
-        """Retourne le MIN_NOTIONAL maximal parmi les paires de la whitelist."""
+    def get_global_min_notional(self, symbols: Optional[List[str]] = None) -> float:
+        """Retourne le MIN_NOTIONAL maximal parmi les paires ciblées."""
+        target_symbols = symbols or list(self.config.whitelist_symbols)
         values = []
-        for symbol in self.config.whitelist_symbols:
+        for symbol in target_symbols:
             try:
                 values.append(self.get_symbol_filters(symbol)["min_notional"])
             except Exception:
@@ -171,6 +172,10 @@ class BinanceSpotClient:
     def round_price(self, symbol: str, price: float) -> float:
         filters = self.get_symbol_filters(symbol)
         return _round_down_step(price, filters["tick_size"])
+
+    def fetch_all_tickers(self) -> Dict[str, Any]:
+        """Récupère tous les tickers Spot Binance en un seul appel API."""
+        return self._call(self.exchange.fetch_tickers)
 
     def fetch_ticker_price(self, symbol: str) -> float:
         ticker = self._call(self.exchange.fetch_ticker, symbol)
@@ -192,7 +197,7 @@ class BinanceSpotClient:
         return round(((best_ask - best_bid) / best_bid) * 100.0, 4)
 
     def fetch_account_equity(self) -> Tuple[float, float, Dict[str, Dict[str, float]]]:
-        """Retourne (total_equity_usd, usdt_free, positions_dict)."""
+        """Retourne (total_equity_usd, usdt_free, positions_dict) pour TOUS les actifs Spot détenus."""
         balance = self._call(self.exchange.fetch_balance)
         totals = balance.get("total", {}) or {}
         frees = balance.get("free", {}) or {}
@@ -202,12 +207,17 @@ class BinanceSpotClient:
         equity = usdt_total
         positions: Dict[str, Dict[str, float]] = {}
 
-        for symbol in self.config.whitelist_symbols:
-            base = symbol.split("/")[0]
-            qty = float(totals.get(base, 0.0) or 0.0)
-            if qty <= 0:
+        excluded = set(self.config.excluded_stablecoin_bases) | {"USDT"}
+        for asset, qty_raw in totals.items():
+            base = str(asset).upper()
+            qty = float(qty_raw or 0.0)
+            if qty <= 0 or base in excluded:
                 continue
-            price = self.fetch_ticker_price(symbol)
+            symbol = f"{base}/USDT"
+            try:
+                price = self.fetch_ticker_price(symbol)
+            except Exception:
+                continue
             value_usd = qty * price
             if value_usd >= 0.50:
                 equity += value_usd
@@ -220,10 +230,11 @@ class BinanceSpotClient:
 
         return round(equity, 4), round(usdt_free, 4), positions
 
-    def cancel_all_open_orders(self) -> int:
-        """Annule tous les ordres ouverts sur les paires de la whitelist."""
+    def cancel_all_open_orders(self, symbols: Optional[List[str]] = None) -> int:
+        """Annule tous les ordres ouverts sur les paires spécifiées (ou détenues)."""
+        target_symbols = list(symbols or self.config.whitelist_symbols)
         cancelled = 0
-        for symbol in self.config.whitelist_symbols:
+        for symbol in target_symbols:
             try:
                 open_orders = self._call(self.exchange.fetch_open_orders, symbol)
                 for order in open_orders:

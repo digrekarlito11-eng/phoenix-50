@@ -92,10 +92,15 @@ def fetch_fear_and_greed() -> Dict[str, Any]:
     return {"value": 50, "classification": "Neutral (fallback)"}
 
 
-def collect_market_snapshot(client: BinanceSpotClient, config: Config) -> Dict[str, Any]:
-    """Collecte les indicateurs multi-timeframes (15m, 1h, 4h), le spread et le Fear & Greed."""
+def collect_market_snapshot(
+    client: BinanceSpotClient,
+    config: Config,
+    symbols: List[str] | None = None,
+) -> Dict[str, Any]:
+    """Collecte les indicateurs multi-timeframes (15m, 1h, 4h), le spread et le Fear & Greed uniquement pour les paires sélectionnées."""
+    target_symbols = list(symbols) if symbols else list(config.whitelist_symbols)
     assets: Dict[str, Any] = {}
-    for symbol in config.whitelist_symbols:
+    for symbol in target_symbols:
         tf_data: Dict[str, Any] = {}
         for tf in ("15m", "1h", "4h"):
             ohlcv = client.fetch_ohlcv(symbol, timeframe=tf, limit=100)

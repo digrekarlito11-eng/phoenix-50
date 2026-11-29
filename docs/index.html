@@ -243,6 +243,30 @@
       </div>
     </section>
 
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Radar Marché Binance (Scanner Universel)</h2>
+      <p id="radar-funnel" style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        En attente du premier scan global du marché Binance...
+      </p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Paire</th>
+              <th>Prix</th>
+              <th>Variation 24h</th>
+              <th>Volume 24h (USDT)</th>
+              <th>Spread</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="radar-body">
+            <tr><td colspan="6" style="color: var(--muted);">Aucune paire sélectionnée pour le moment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Historique des Trades Exécutés</h2>
       <div style="overflow-x:auto;">
@@ -288,6 +312,30 @@
       if (!state) {
         document.getElementById('heartbeat-meta').textContent = 'Impossible de charger data/state.json';
         return;
+      }
+
+      if (state.scanner_summary && state.scanner_summary.stats) {
+        const s = state.scanner_summary.stats;
+        document.getElementById('radar-funnel').textContent =
+          `${s.total_markets} paires scannées -> ${s.active_usdt_spot} USDT actives -> ${s.liquid_filtered} liquides -> Top ${s.selected_count} retenues`;
+        const cands = state.scanner_summary.candidates || [];
+        if (cands.length > 0) {
+          document.getElementById('radar-body').innerHTML = cands.map(c => {
+            const pct = Number(c.percentage_24h || 0);
+            const volM = (Number(c.quote_volume_usdt || 0) / 1e6).toFixed(1);
+            const tag = c.is_open_position ? ' [OUVERTE]' : '';
+            return `
+              <tr>
+                <td><strong>${c.symbol}</strong>${tag}</td>
+                <td>${Number(c.price || 0).toFixed(4)}</td>
+                <td class="${pct >= 0 ? 'pos' : 'neg'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)} %</td>
+                <td>${volM} M$</td>
+                <td>${Number(c.spread_pct || 0).toFixed(3)} %</td>
+                <td>${Number(c.score || 0).toFixed(1)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
       }
 
       if (intellect) {

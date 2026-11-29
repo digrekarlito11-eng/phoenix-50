@@ -34,6 +34,13 @@ def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
     mock_binance.verify_api_restrictions.return_value = {"enableWithdrawals": False}
     mock_binance.fetch_account_equity.return_value = (50.0, 50.0, {})
     mock_binance.get_global_min_notional.return_value = 5.0
+    mock_binance.get_symbol_filters.return_value = {"min_notional": 5.0, "step_size": 0.00001, "min_qty": 0.00001, "tick_size": 0.01}
+    mock_binance.load_markets.return_value = {
+        "BTC/USDT": {"active": True, "spot": True, "base": "BTC", "quote": "USDT"},
+    }
+    mock_binance.fetch_all_tickers.return_value = {
+        "BTC/USDT": {"last": 60000.0, "bid": 59995.0, "ask": 60005.0, "quoteVolume": 500_000_000.0, "percentage": 4.5, "high": 61000.0, "low": 58000.0},
+    }
     mock_binance.fetch_ohlcv.side_effect = lambda symbol, timeframe="15m", limit=100: _fake_ohlcv()
     mock_binance.fetch_order_book_spread_pct.return_value = 0.02
     mock_binance.place_market_buy.return_value = {

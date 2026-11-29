@@ -46,12 +46,19 @@ def _to_futures_symbol(spot_symbol: str) -> str:
     return spot_symbol.replace("/", "").upper()
 
 
-def fetch_trader_positioning(config: Config) -> Dict[str, Dict[str, Any]]:
-    """Récupère Funding Rate, Open Interest (+ variation récente) et Top Trader Long/Short Ratio."""
+def fetch_trader_positioning(
+    config: Config,
+    symbols: Optional[List[str]] = None,
+) -> Dict[str, Dict[str, Any]]:
+    """Récupère Funding Rate, Open Interest (+ variation récente) et Top Trader Long/Short Ratio.
+
+    Si une paire n'a pas de contrat Futures sur Binance, retourne proprement des valeurs `None` sans erreur.
+    """
+    target_symbols = list(symbols) if symbols else list(config.whitelist_symbols)
     results: Dict[str, Dict[str, Any]] = {}
     proxies = _proxies(config)
 
-    for spot_sym in config.whitelist_symbols:
+    for spot_sym in target_symbols:
         fut_sym = _to_futures_symbol(spot_sym)
         entry: Dict[str, Any] = {
             "funding_rate": None,
@@ -73,7 +80,8 @@ def fetch_trader_positioning(config: Config) -> Dict[str, Dict[str, Any]]:
             )
             if r.ok:
                 data = r.json()
-                entry["funding_rate"] = round(float(data.get("lastFundingRate", 0.0)), 6)
+                if isinstance(data, dict) and data.get("lastFundingRate") is not None:
+                    entry["funding_rate"] = round(float(data["lastFundingRate"]), 6)
         except Exception as exc:
             logger.debug("Funding rate indisponible pour %s: %s", fut_sym, exc)
 
@@ -87,7 +95,9 @@ def fetch_trader_positioning(config: Config) -> Dict[str, Dict[str, Any]]:
                 timeout=HTTP_TIMEOUT,
             )
             if r_oi.ok:
-                entry["open_interest"] = round(float(r_oi.json().get("openInterest", 0.0)), 2)
+                oi_json = r_oi.json()
+                if isinstance(oi_json, dict) and oi_json.get("openInterest") is not None:
+                    entry["open_interest"] = round(float(oi_json["openInterest"]), 2)
 
             r_hist = requests.get(
                 f"{FAPI_BASE}/futures/data/openInterestHist",
@@ -214,10 +224,13 @@ def fetch_crypto_news(max_items: int = 10) -> List[Dict[str, str]]:
     return unique
 
 
-def collect_intel_snapshot(config: Config) -> Dict[str, Any]:
+def collect_intel_snapshot(
+    config: Config,
+    symbols: Optional[List[str]] = None,
+) -> Dict[str, Any]:
     """Collecte complète et silencieuse des signaux externes (traders + news)."""
     return {
         "collected_at_utc": utc_now_iso(),
-        "trader_positioning": fetch_trader_positioning(config),
+        "trader_positioning": fetch_trader_positioning(config, symbols=symbols),
         "news_headlines": fetch_crypto_news(max_items=10),
     }

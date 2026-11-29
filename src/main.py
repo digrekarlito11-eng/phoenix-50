@@ -17,6 +17,7 @@ from src.brain import PhoenixBrain, TokenUsage, should_trigger_deep_research
 from src.config import Config, load_config
 from src.intel_gatherer import collect_intel_snapshot
 from src.market_data import collect_market_snapshot
+from src.market_scanner import scan_binance_spot_market
 from src.risk_guard import RiskGuard
 from src.state_manager import StateManager, utc_now_iso
 from src.survival_engine import SurvivalEngine
@@ -107,10 +108,15 @@ def run_heartbeat(
         sm.save_state(state)
         return 0
 
-    # 4. LECTURE SOLDE RÉEL & FILTRES BINANCE
+    # 4. LECTURE SOLDE RÉEL & SCANNER UNIVERSEL BINANCE (ENTONNOIR)
     try:
         real_equity, usdt_free, live_positions = client.fetch_account_equity()
-        min_notional = client.get_global_min_notional()
+        positions = _merge_position_metadata(state.get("positions", {}), live_positions)
+        scanner_result = scan_binance_spot_market(
+            client, cfg, open_position_symbols=list(positions.keys())
+        )
+        selected_symbols = scanner_result["selected_symbols"] or list(cfg.whitelist_symbols)
+        min_notional = client.get_global_min_notional(symbols=selected_symbols)
     except BinanceGeoBlockedError as exc:
         logger.error("%s", exc)
         state["last_error"] = str(exc)
@@ -119,13 +125,17 @@ def run_heartbeat(
         return 0
 
     state["last_error"] = None
-    positions = _merge_position_metadata(state.get("positions", {}), live_positions)
     state["positions"] = positions
     state["real_binance_equity_usd"] = real_equity
     state["usdt_free_usd"] = usdt_free
+    state["scanner_summary"] = {
+        "scanned_at_utc": scanner_result["scanned_at_utc"],
+        "stats": scanner_result["stats"],
+        "candidates": scanner_result["candidates"],
+    }
 
-    # Collecte des sens externes (Futures lecture seule + News RSS/JSON)
-    intel_snapshot = collect_intel_snapshot(cfg)
+    # Collecte des sens externes (Futures lecture seule + News RSS/JSON) pour le Top N
+    intel_snapshot = collect_intel_snapshot(cfg, symbols=selected_symbols)
     total_token_usage = TokenUsage(0, 0)
 
     # 5. SURVEILLANCE STOP-LOSS D'URGENCE HARDCODÉE (-4% max)
@@ -174,9 +184,9 @@ def run_heartbeat(
         survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
         return 0
 
-    # 7. COLLECTE DONNÉES MARCHÉ + FILTRE D'ÉVEIL (DEEP RESEARCH WEB) + DÉCISION GEMINI FLASH
+    # 7. COLLECTE DONNÉES MARCHÉ (TOP N UNIQUEMENT) + FILTRE D'ÉVEIL + DÉCISION GEMINI FLASH
     try:
-        market_snapshot = collect_market_snapshot(client, cfg)
+        market_snapshot = collect_market_snapshot(client, cfg, symbols=selected_symbols)
     except BinanceGeoBlockedError as exc:
         logger.error("%s", exc)
         state["last_error"] = str(exc)
@@ -219,8 +229,22 @@ def run_heartbeat(
         decision.reasoning,
     )
 
-    # 8. ÉVALUATION PAR RISK_GUARD (VETO ABSOLU)
-    verdict = guard.evaluate(decision, state, trades, min_notional=min_notional, now_utc=now_utc)
+    # 8. ÉVALUATION PAR RISK_GUARD (VETO ABSOLU + FILTRES DYNAMIQUES DE LA PAIRE)
+    symbol_min_notional = min_notional
+    if decision.action in ("BUY", "SELL"):
+        try:
+            symbol_min_notional = client.get_symbol_filters(decision.symbol)["min_notional"]
+        except Exception:
+            symbol_min_notional = min_notional
+
+    verdict = guard.evaluate(
+        decision,
+        state,
+        trades,
+        min_notional=symbol_min_notional,
+        now_utc=now_utc,
+        allowed_symbols=selected_symbols,
+    )
     executed_action = "HOLD"
 
     if verdict.approved and decision.action == "BUY":

@@ -41,17 +41,20 @@ class RiskGuard:
         trades: List[Dict[str, Any]],
         min_notional: float,
         now_utc: Optional[datetime] = None,
+        allowed_symbols: Optional[List[str]] = None,
     ) -> GuardVerdict:
         now = now_utc or datetime.now(timezone.utc)
 
         if decision.action == "HOLD":
             return GuardVerdict(approved=True, reason="HOLD autorisé (préservation du capital).")
 
-        # 1. Whitelist stricte
-        if decision.symbol not in self.config.whitelist_symbols:
+        # 1. Validation dynamique des candidats du cycle (ou positions ouvertes)
+        open_positions = state.get("positions", {}) or {}
+        valid_symbols = set(allowed_symbols or self.config.whitelist_symbols) | set(open_positions.keys())
+        if decision.symbol not in valid_symbols:
             return GuardVerdict(
                 approved=False,
-                reason=f"VETO : symbole {decision.symbol} hors whitelist autorisée.",
+                reason=f"VETO : symbole {decision.symbol} hors candidats du scanner et hors positions ouvertes.",
             )
 
         # 2. Seuil de confiance minimal
@@ -100,6 +103,15 @@ class RiskGuard:
 
         # 5. Règles spécifiques BUY
         if decision.action == "BUY":
+            if decision.symbol not in open_positions and len(open_positions) >= self.config.max_open_positions:
+                return GuardVerdict(
+                    approved=False,
+                    reason=(
+                        f"VETO : nombre maximal de positions simultanées atteint "
+                        f"({len(open_positions)}/{self.config.max_open_positions})."
+                    ),
+                )
+
             if decision.stop_loss_pct <= 0 or decision.take_profit_pct <= 0:
                 return GuardVerdict(
                     approved=False,
