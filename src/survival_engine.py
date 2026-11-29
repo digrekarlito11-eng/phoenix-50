@@ -164,7 +164,19 @@ class SurvivalEngine:
         obituary_md, _ = brain.generate_obituary(state, trades, memory, death_reason)
         self.state_manager.write_obituary(obituary_md)
 
-        # 5. Sauvegarde atomique de state.json
+        # 5. Alerte Telegram instantanée (DEAD + extrait OBITUARY.md)
+        try:
+            from src.telegram_reporter import send_instant_alert
+
+            send_instant_alert(
+                self.config,
+                "DEAD",
+                {"death_reason": death_reason, "obituary_excerpt": obituary_md},
+            )
+        except Exception as exc:
+            logger.warning("Échec alerte Telegram DEAD: %s", exc)
+
+        # 6. Sauvegarde atomique de state.json
         self.state_manager.save_state(state)
 
         # 6. Auto-désactivation du workflow GitHub Actions

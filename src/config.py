@@ -139,6 +139,19 @@ class Config:
         default_factory=lambda: os.getenv("GITHUB_WORKFLOW_ID", "heartbeat.yml").strip()
     )
 
+    # Reporting Telegram (tableau de bord 16h00 GMT + alertes critiques instantanées)
+    telegram_bot_token: str = field(
+        default_factory=lambda: os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    )
+    telegram_chat_id: str = field(
+        default_factory=lambda: os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    )
+    dashboard_url: str = field(
+        default_factory=lambda: os.getenv(
+            "DASHBOARD_URL", "https://digrekarlito11-eng.github.io/phoenix-50/"
+        ).strip()
+    )
+
     # Chemins de persistance
     data_dir: Path = DATA_DIR
 
@@ -161,6 +174,10 @@ class Config:
     @property
     def intellect_path(self) -> Path:
         return self.data_dir / "intellect.json"
+
+    @property
+    def daily_chart_path(self) -> Path:
+        return self.data_dir / "daily_chart.png"
 
     @property
     def obituary_path(self) -> Path:

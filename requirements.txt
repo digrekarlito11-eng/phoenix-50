@@ -4,6 +4,7 @@ pydantic>=2.7.0
 pandas>=2.2.0
 ta>=0.11.0
 requests>=2.32.0
+matplotlib>=3.9.0
 PySocks>=1.7.1
 python-dotenv>=1.0.1
 pytest>=8.2.0

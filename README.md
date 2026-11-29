@@ -25,6 +25,8 @@ Dans votre dépôt GitHub, allez dans **Settings → Secrets and variables → A
 | `GEMINI_API_KEY` | Oui | Votre clé API Google Gemini |
 | `TRADING_MODE` | Recommandé | `DRY_RUN` (simulation par défaut) ou `LIVE` (argent réel) |
 | `BINANCE_PROXY_URL` | Optionnel | Proxy HTTP/SOCKS5 hors-US pour éviter l'erreur Binance `HTTP 451` |
+| `TELEGRAM_BOT_TOKEN` | Optionnel | Token du bot Telegram (via `@BotFather`) pour le bilan quotidien 16h00 GMT + alertes |
+| `TELEGRAM_CHAT_ID` | Optionnel | Votre Chat ID Telegram destinataire des rapports et alertes |
 
 *(Optionnel)* Dans **Variables**, vous pouvez définir `GEMINI_MODEL` (par défaut `gemini-flash-latest`, compatible `gemini-3.8-flash` et `gemini-3.5-flash-lite`).
 

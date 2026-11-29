@@ -285,6 +285,12 @@ def run_heartbeat(
         trades = sm.append_trade(trade_record)
         memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
         executed_action = "BUY"
+        try:
+            from src.telegram_reporter import send_instant_alert
+
+            send_instant_alert(cfg, "TRADE_EXECUTED", trade_record)
+        except Exception:
+            pass
 
     elif verdict.approved and decision.action == "SELL":
         pos = positions[decision.symbol]
@@ -314,6 +320,12 @@ def run_heartbeat(
         trades = sm.append_trade(trade_record)
         memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
         executed_action = "SELL"
+        try:
+            from src.telegram_reporter import send_instant_alert
+
+            send_instant_alert(cfg, "TRADE_EXECUTED", trade_record)
+        except Exception:
+            pass
 
         # Auto-critique post-trade sur clôture de position
         intellect, refl_usage = ai_brain.reflect_on_trade(trade_record, intellect, intel_snapshot)
@@ -349,6 +361,7 @@ def run_heartbeat(
     sm.save_intellect(intellect)
 
     # 10. MÉTABOLISME (AVEC SURTAXE DEEP RESEARCH), KILL SWITCH POST-CYCLE & ÉVOLUTION
+    prev_status = state.get("status", "ALIVE")
     state = survival.apply_metabolism(
         state=state,
         real_equity_usd=real_equity,
@@ -358,6 +371,13 @@ def run_heartbeat(
         trading_fee_usd=trading_fee_usd,
         deep_research_triggered=deep_research_triggered,
     )
+    if state.get("status") == "CRITICAL" and prev_status != "CRITICAL":
+        try:
+            from src.telegram_reporter import send_instant_alert
+
+            send_instant_alert(cfg, "CRITICAL", state)
+        except Exception:
+            pass
 
     wakeup_min = max(cfg.min_wakeup_minutes, min(decision.next_wakeup_minutes, cfg.max_wakeup_minutes))
     state["next_wakeup_minutes"] = wakeup_min
