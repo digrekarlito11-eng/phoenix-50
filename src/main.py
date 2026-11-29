@@ -1,4 +1,4 @@
-"""Point d'entrée d'un cycle (heartbeat) de PHOENIX-50."""
+"""Point d'entrée d'un cycle (heartbeat) V2 de PHOENIX-50 avec Cortex de Survie Intellectuelle."""
 
 from __future__ import annotations
 
@@ -13,8 +13,9 @@ from src.binance_client import (
     BinanceSpotClient,
     SecurityWithdrawalEnabledError,
 )
-from src.brain import PhoenixBrain, TokenUsage
+from src.brain import PhoenixBrain, TokenUsage, should_trigger_deep_research
 from src.config import Config, load_config
+from src.intel_gatherer import collect_intel_snapshot
 from src.market_data import collect_market_snapshot
 from src.risk_guard import RiskGuard
 from src.state_manager import StateManager, utc_now_iso
@@ -91,6 +92,7 @@ def run_heartbeat(
     survival = SurvivalEngine(cfg, sm)
     trades = sm.load_trades()
     memory = sm.load_memory()
+    intellect = sm.load_intellect()
 
     # 3. VÉRIFICATION SÉCURITÉ BINANCE (enableWithdrawals == False OBLIGATOIRE)
     try:
@@ -121,6 +123,10 @@ def run_heartbeat(
     state["positions"] = positions
     state["real_binance_equity_usd"] = real_equity
     state["usdt_free_usd"] = usdt_free
+
+    # Collecte des sens externes (Futures lecture seule + News RSS/JSON)
+    intel_snapshot = collect_intel_snapshot(cfg)
+    total_token_usage = TokenUsage(0, 0)
 
     # 5. SURVEILLANCE STOP-LOSS D'URGENCE HARDCODÉE (-4% max)
     trading_fee_usd = 0.0
@@ -155,6 +161,10 @@ def run_heartbeat(
             trades = sm.append_trade(trade_record)
             memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
             positions.pop(sym, None)
+
+            # Auto-critique post-trade sur clôture d'urgence
+            intellect, refl_usage = ai_brain.reflect_on_trade(trade_record, intellect, intel_snapshot)
+            total_token_usage = total_token_usage + refl_usage
         except Exception as exc:
             logger.error("Échec vente d'urgence %s: %s", sym, exc)
 
@@ -164,7 +174,7 @@ def run_heartbeat(
         survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
         return 0
 
-    # 7. COLLECTE DONNÉES MARCHÉ + DÉCISION GEMINI FLASH
+    # 7. COLLECTE DONNÉES MARCHÉ + FILTRE D'ÉVEIL (DEEP RESEARCH WEB) + DÉCISION GEMINI FLASH
     try:
         market_snapshot = collect_market_snapshot(client, cfg)
     except BinanceGeoBlockedError as exc:
@@ -174,7 +184,32 @@ def run_heartbeat(
         sm.save_state(state)
         return 0
 
-    decision, token_usage = ai_brain.decide(state, market_snapshot, memory)
+    deep_research_triggered, deep_reason = should_trigger_deep_research(
+        market_data=market_snapshot,
+        intel_data=intel_snapshot,
+        state=state,
+        intellect=intellect,
+        max_interval_hours=cfg.deep_research_max_interval_hours,
+        now_utc=now_utc,
+    )
+    web_briefing: Optional[str] = None
+    if deep_research_triggered:
+        logger.info("Deep Research Web ACTIVÉ : %s", deep_reason)
+        web_briefing, web_usage = ai_brain.run_web_research(market_snapshot, intel_snapshot)
+        total_token_usage = total_token_usage + web_usage
+        intellect["last_deep_research_utc"] = utc_now_iso()
+    else:
+        logger.info("Deep Research Web ignoré : %s", deep_reason)
+
+    decision, dec_usage = ai_brain.decide(
+        state=state,
+        market_snapshot=market_snapshot,
+        memory=memory,
+        intel_snapshot=intel_snapshot,
+        intellect=intellect,
+        web_briefing=web_briefing,
+    )
+    total_token_usage = total_token_usage + dec_usage
     logger.info(
         "Décision Gemini : %s %s (conf=%.2f, wakeup=%d min) — %s",
         decision.action,
@@ -255,10 +290,14 @@ def run_heartbeat(
         trades = sm.append_trade(trade_record)
         memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
         executed_action = "SELL"
+
+        # Auto-critique post-trade sur clôture de position
+        intellect, refl_usage = ai_brain.reflect_on_trade(trade_record, intellect, intel_snapshot)
+        total_token_usage = total_token_usage + refl_usage
     else:
         logger.info("Exécution : HOLD (%s)", verdict.reason)
 
-    # 9. MÉMOIRE ÉPISODIQUE
+    # 9. MÉMOIRE ÉPISODIQUE & CORTEX INTELLECTUEL
     memory_decision = {
         "timestamp": utc_now_iso(),
         "proposed_action": decision.action,
@@ -268,20 +307,32 @@ def run_heartbeat(
         "guard_reason": verdict.reason,
         "reasoning": decision.reasoning,
         "next_wakeup_minutes": decision.next_wakeup_minutes,
+        "deep_research_triggered": deep_research_triggered,
     }
     memory["recent_decisions"] = (memory.get("recent_decisions", []) + [memory_decision])[-5:]
     if decision.lesson_learned:
         memory["lessons_learned"] = (memory.get("lessons_learned", []) + [decision.lesson_learned])[-20:]
     sm.save_memory(memory)
 
-    # 10. MÉTABOLISME, KILL SWITCH POST-CYCLE & ÉVOLUTION
+    intellect["last_intel_summary"] = {
+        "collected_at_utc": intel_snapshot.get("collected_at_utc"),
+        "deep_research_triggered": deep_research_triggered,
+        "deep_research_reason": deep_reason,
+        "web_briefing": web_briefing,
+        "trader_positioning": intel_snapshot.get("trader_positioning", {}),
+        "top_news": intel_snapshot.get("news_headlines", [])[:5],
+    }
+    sm.save_intellect(intellect)
+
+    # 10. MÉTABOLISME (AVEC SURTAXE DEEP RESEARCH), KILL SWITCH POST-CYCLE & ÉVOLUTION
     state = survival.apply_metabolism(
         state=state,
         real_equity_usd=real_equity,
         usdt_free_usd=usdt_free,
         positions=positions,
-        token_usage=token_usage,
+        token_usage=total_token_usage,
         trading_fee_usd=trading_fee_usd,
+        deep_research_triggered=deep_research_triggered,
     )
 
     wakeup_min = max(cfg.min_wakeup_minutes, min(decision.next_wakeup_minutes, cfg.max_wakeup_minutes))
@@ -298,11 +349,12 @@ def run_heartbeat(
     state = survival.check_evolution_and_offspring(state, memory, trades)
     sm.save_state(state)
     logger.info(
-        "Cycle #%d terminé | Status=%s | Équité=%.2f $ | Net=%.2f $ | Prochain réveil=%d min",
+        "Cycle #%d terminé | Status=%s | Équité=%.2f $ | Net=%.2f $ | DeepResearch=%s | Prochain réveil=%d min",
         state["lifespan_cycles"],
         state["status"],
         state["real_binance_equity_usd"],
         state["net_survival_balance_usd"],
+        deep_research_triggered,
         wakeup_min,
     )
     return 0

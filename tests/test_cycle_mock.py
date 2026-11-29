@@ -56,6 +56,10 @@ def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
     }
 
     mock_brain = MagicMock()
+    mock_brain.run_web_research.return_value = (
+        "Briefing web mock : tendance crypto positive.",
+        TokenUsage(prompt_tokens=300, candidates_tokens=80),
+    )
     mock_brain.decide.return_value = (
         TradeDecision(
             action="BUY",
@@ -71,7 +75,16 @@ def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
         TokenUsage(prompt_tokens=2000, candidates_tokens=250),
     )
 
-    with patch("src.market_data.fetch_fear_and_greed", return_value={"value": 58, "classification": "Greed"}):
+    fake_intel = {
+        "collected_at_utc": "2026-06-01T12:00:00Z",
+        "trader_positioning": {"BTC/USDT": {"funding_rate": 0.0001, "top_trader_long_short_ratio": 1.2}},
+        "news_headlines": [{"source": "CoinDesk", "title": "BTC momentum builds"}],
+    }
+
+    with (
+        patch("src.market_data.fetch_fear_and_greed", return_value={"value": 58, "classification": "Greed"}),
+        patch("src.main.collect_intel_snapshot", return_value=fake_intel),
+    ):
         exit_code = run_heartbeat(
             config=cfg,
             binance_client=mock_binance,

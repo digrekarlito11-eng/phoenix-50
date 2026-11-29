@@ -78,6 +78,12 @@ class Config:
     metabolism_cost_per_cycle_usd: float = field(
         default_factory=lambda: _env_float("METABOLISM_COST_PER_CYCLE_USD", 0.02)
     )
+    deep_research_metabolism_surcharge_usd: float = field(
+        default_factory=lambda: _env_float("DEEP_RESEARCH_METABOLISM_SURCHARGE_USD", 0.03)
+    )
+    deep_research_max_interval_hours: float = field(
+        default_factory=lambda: _env_float("DEEP_RESEARCH_MAX_INTERVAL_HOURS", 4.0)
+    )
     offspring_target_usd: float = field(
         default_factory=lambda: _env_float("OFFSPRING_TARGET_USD", 100.00)
     )
@@ -124,6 +130,10 @@ class Config:
     @property
     def memory_path(self) -> Path:
         return self.data_dir / "memory.json"
+
+    @property
+    def intellect_path(self) -> Path:
+        return self.data_dir / "intellect.json"
 
     @property
     def obituary_path(self) -> Path:

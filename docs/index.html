@@ -131,6 +131,36 @@
       margin-bottom: 20px;
       font-size: 0.84rem;
     }
+
+    .cortex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .axiom-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .axiom-list li {
+      background: rgba(15,23,42,0.7);
+      border-left: 3px solid var(--alive);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .trust-row { margin-bottom: 10px; font-size: 0.82rem; }
+    .trust-header { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); }
+    .trust-bar-bg { background: #1e293b; height: 8px; border-radius: 999px; overflow: hidden; }
+    .trust-bar-fill { background: var(--accent); height: 100%; border-radius: 999px; }
+    .briefing-box {
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+    .mini-list { list-style: none; font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .mini-list strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -194,6 +224,25 @@
       </div>
     </section>
 
+    <section class="cortex-grid">
+      <div class="card">
+        <h2>Cortex // Axiomes de Survie</h2>
+        <ul id="axioms-list" class="axiom-list">
+          <li>Chargement des axiomes...</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Cortex // Fiabilité des Sources</h2>
+        <div id="trust-scores">Chargement des scores...</div>
+      </div>
+      <div class="card">
+        <h2>Cortex // Veille Web &amp; Traders</h2>
+        <div id="web-briefing" class="briefing-box">En attente de la première veille web...</div>
+        <ul id="traders-summary" class="mini-list"></ul>
+        <ul id="news-summary" class="mini-list" style="margin-top:10px;"></ul>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Historique des Trades Exécutés</h2>
       <div style="overflow-x:auto;">
@@ -234,10 +283,51 @@
       const state = await fetchJson('../data/state.json', null);
       const trades = await fetchJson('../data/trades.json', []);
       const memory = await fetchJson('../data/memory.json', { recent_decisions: [] });
+      const intellect = await fetchJson('../data/intellect.json', null);
 
       if (!state) {
         document.getElementById('heartbeat-meta').textContent = 'Impossible de charger data/state.json';
         return;
+      }
+
+      if (intellect) {
+        const axioms = intellect.survival_axioms || [];
+        document.getElementById('axioms-list').innerHTML = axioms.length
+          ? axioms.map(a => `<li>${a}</li>`).join('')
+          : '<li>Aucun axiome défini.</li>';
+
+        const trust = intellect.source_trust_scores || {};
+        const labelsMap = {
+          technical: 'Analyse Technique',
+          news_web: 'News & Veille Web',
+          trader_positioning: 'Positionnement Traders (Futures)',
+          fear_and_greed: 'Crypto Fear & Greed'
+        };
+        document.getElementById('trust-scores').innerHTML = Object.entries(trust).map(([k, v]) => {
+          const pct = Math.round(Number(v || 0) * 100);
+          return `
+            <div class="trust-row">
+              <div class="trust-header"><span>${labelsMap[k] || k}</span><strong>${pct}%</strong></div>
+              <div class="trust-bar-bg"><div class="trust-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        const summary = intellect.last_intel_summary || {};
+        document.getElementById('web-briefing').textContent =
+          summary.web_briefing || summary.deep_research_reason || 'Aucune veille web exécutée pour le moment.';
+
+        const posEntries = Object.entries(summary.trader_positioning || {});
+        document.getElementById('traders-summary').innerHTML = posEntries.map(([sym, p]) => {
+          const fr = p.funding_rate != null ? `${(Number(p.funding_rate) * 100).toFixed(4)}%` : 'N/A';
+          const ls = p.top_trader_long_short_ratio != null ? Number(p.top_trader_long_short_ratio).toFixed(2) : 'N/A';
+          return `<li><strong>${sym}</strong> — Funding: ${fr} | Top L/S Ratio: ${ls}</li>`;
+        }).join('');
+
+        const topNews = summary.top_news || [];
+        document.getElementById('news-summary').innerHTML = topNews.slice(0, 4).map(n =>
+          `<li><strong>[${n.source}]</strong> ${n.title}</li>`
+        ).join('');
       }
 
       const status = state.status || 'ALIVE';

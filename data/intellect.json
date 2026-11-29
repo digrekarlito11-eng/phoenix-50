@@ -1,0 +1,23 @@
+{
+  "survival_axioms": [
+    "Préserver le capital prime toujours sur la recherche de profit rapide.",
+    "Ne jamais entrer contre la tendance 4h sans catalyseur majeur confirmé.",
+    "Éviter de sur-trader en marché plat pour économiser le métabolisme."
+  ],
+  "source_trust_scores": {
+    "technical": 0.65,
+    "news_web": 0.55,
+    "trader_positioning": 0.60,
+    "fear_and_greed": 0.50
+  },
+  "self_reflection_log": [],
+  "last_deep_research_utc": null,
+  "last_intel_summary": {
+    "collected_at_utc": null,
+    "deep_research_triggered": false,
+    "deep_research_reason": null,
+    "web_briefing": null,
+    "trader_positioning": {},
+    "top_news": []
+  }
+}

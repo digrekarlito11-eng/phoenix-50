@@ -49,10 +49,19 @@ class SurvivalEngine:
         positions: Dict[str, Any],
         token_usage: TokenUsage,
         trading_fee_usd: float = 0.0,
+        deep_research_triggered: bool = False,
     ) -> Dict[str, Any]:
-        """Met à jour les métriques vitales après un battement de cœur."""
+        """Met à jour les métriques vitales après un battement de cœur (avec surtaxe Deep Research si activée)."""
         token_cost = self.calculate_token_cost_usd(token_usage)
-        cycle_cost = round(token_cost + self.config.metabolism_cost_per_cycle_usd, 6)
+        deep_surcharge = (
+            self.config.deep_research_metabolism_surcharge_usd
+            if deep_research_triggered
+            else 0.0
+        )
+        cycle_cost = round(
+            token_cost + self.config.metabolism_cost_per_cycle_usd + deep_surcharge,
+            6,
+        )
 
         cum_meta = round(
             float(state.get("cumulative_api_and_metabolism_cost_usd", 0.0)) + cycle_cost,
@@ -79,6 +88,9 @@ class SurvivalEngine:
         state["pnl_pct"] = pnl_pct
         state["lifespan_cycles"] = cycles
         state["last_heartbeat_utc"] = now
+        state["last_cycle_deep_research"] = deep_research_triggered
+        if deep_research_triggered:
+            state["deep_research_count"] = int(state.get("deep_research_count", 0)) + 1
 
         # Historique d'équité (max 500 points pour le dashboard)
         history = list(state.get("equity_history", []))

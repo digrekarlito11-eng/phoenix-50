@@ -57,6 +57,32 @@ def default_memory() -> Dict[str, Any]:
     }
 
 
+def default_intellect() -> Dict[str, Any]:
+    return {
+        "survival_axioms": [
+            "Préserver le capital prime toujours sur la recherche de profit rapide.",
+            "Ne jamais entrer contre la tendance 4h sans catalyseur majeur confirmé.",
+            "Éviter de sur-trader en marché plat pour économiser le métabolisme.",
+        ],
+        "source_trust_scores": {
+            "technical": 0.65,
+            "news_web": 0.55,
+            "trader_positioning": 0.60,
+            "fear_and_greed": 0.50,
+        },
+        "self_reflection_log": [],
+        "last_deep_research_utc": None,
+        "last_intel_summary": {
+            "collected_at_utc": None,
+            "deep_research_triggered": False,
+            "deep_research_reason": None,
+            "web_briefing": None,
+            "trader_positioning": {},
+            "top_news": [],
+        },
+    }
+
+
 class StateManager:
     """Lecture et écriture atomique des fichiers d'état JSON."""
 
@@ -67,6 +93,7 @@ class StateManager:
         self.state_path = self.data_dir / "state.json"
         self.trades_path = self.data_dir / "trades.json"
         self.memory_path = self.data_dir / "memory.json"
+        self.intellect_path = self.data_dir / "intellect.json"
 
     @staticmethod
     def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -141,6 +168,33 @@ class StateManager:
         memory["lessons_learned"] = memory.get("lessons_learned", [])[-20:]
         memory["winning_strategies"] = memory.get("winning_strategies", [])[-20:]
         self._atomic_write_json(self.memory_path, memory)
+
+    def load_intellect(self) -> Dict[str, Any]:
+        if not self.intellect_path.exists():
+            intellect = default_intellect()
+            self.save_intellect(intellect)
+            return intellect
+        with self.intellect_path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        defaults = default_intellect()
+        for k, v in defaults.items():
+            data.setdefault(k, v)
+        return data
+
+    def save_intellect(self, intellect: Dict[str, Any]) -> None:
+        # Maximum 15 axiomes de survie
+        axioms = [str(a).strip() for a in intellect.get("survival_axioms", []) if str(a).strip()]
+        intellect["survival_axioms"] = axioms[:15]
+
+        # Scores de confiance bornés entre 0.0 et 1.0
+        scores = intellect.get("source_trust_scores", {})
+        for key in ("technical", "news_web", "trader_positioning", "fear_and_greed"):
+            val = float(scores.get(key, 0.5))
+            scores[key] = round(max(0.0, min(1.0, val)), 3)
+        intellect["source_trust_scores"] = scores
+
+        intellect["self_reflection_log"] = intellect.get("self_reflection_log", [])[-30:]
+        self._atomic_write_json(self.intellect_path, intellect)
 
     def write_obituary(self, content: str) -> Path:
         path = self.data_dir / "OBITUARY.md"
