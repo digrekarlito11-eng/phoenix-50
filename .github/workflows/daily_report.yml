@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: phoenix-50-state
+  cancel-in-progress: false
+
 jobs:
   daily-report:
     runs-on: ubuntu-latest
@@ -41,6 +45,7 @@ jobs:
           git add data/state.json
           if ! git diff --cached --quiet; then
             git commit -m "telegram: mark final post-mortem report sent [skip ci]"
+            git pull --rebase origin main
             git push
           else
             echo "Aucune mise à jour d'état à commiter."

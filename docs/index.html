@@ -292,22 +292,27 @@
 
   <script>
     const DEATH_THRESHOLD = 6.0;
+    const RAW_DATA_BASE = 'https://raw.githubusercontent.com/digrekarlito11-eng/phoenix-50/main/data/';
 
-    async function fetchJson(path, fallback) {
-      try {
-        const res = await fetch(path + '?t=' + Date.now());
-        if (!res.ok) return fallback;
-        return await res.json();
-      } catch {
-        return fallback;
+    async function fetchJson(filename, fallback) {
+      const urls = [
+        RAW_DATA_BASE + filename + '?t=' + Date.now(),
+        '../data/' + filename + '?t=' + Date.now()
+      ];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) return await res.json();
+        } catch {}
       }
+      return fallback;
     }
 
     async function loadDashboard() {
-      const state = await fetchJson('../data/state.json', null);
-      const trades = await fetchJson('../data/trades.json', []);
-      const memory = await fetchJson('../data/memory.json', { recent_decisions: [] });
-      const intellect = await fetchJson('../data/intellect.json', null);
+      const state = await fetchJson('state.json', null);
+      const trades = await fetchJson('trades.json', []);
+      const memory = await fetchJson('memory.json', { recent_decisions: [] });
+      const intellect = await fetchJson('intellect.json', null);
 
       if (!state) {
         document.getElementById('heartbeat-meta').textContent = 'Impossible de charger data/state.json';
