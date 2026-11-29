@@ -1,9 +1,9 @@
 {
   "agent_name": "PHOENIX-50",
-  "status": "DEAD",
+  "status": "ALIVE",
   "initial_capital_usd": 50.0,
-  "real_binance_equity_usd": 0.0,
-  "usdt_free_usd": 0.0,
+  "real_binance_equity_usd": 50.0,
+  "usdt_free_usd": 50.0,
   "positions": {},
   "cumulative_api_and_metabolism_cost_usd": 0.0,
   "cumulative_trading_fees_usd": 0.0,
@@ -15,9 +15,9 @@
   "offspring_generated": false,
   "next_wakeup_minutes": 15,
   "next_scheduled_wakeup_utc": "2026-01-01T00:00:00Z",
-  "last_heartbeat_utc": "2026-11-29T21:34:24Z",
-  "death_timestamp": "2026-11-29T23:07:47Z",
-  "death_reason": "Équité réelle (0.00 USDT) <= seuil de mort (6.00 USDT).",
+  "last_heartbeat_utc": "2026-01-01T00:00:00Z",
+  "death_timestamp": null,
+  "death_reason": null,
   "last_error": null,
   "equity_history": [
     {
@@ -26,76 +26,5 @@
       "net_survival_balance_usd": 50.0,
       "cycle": 0
     }
-  ],
-  "scanner_summary": {
-    "scanned_at_utc": "2026-11-29T23:07:23Z",
-    "stats": {
-      "total_markets": 4744,
-      "active_usdt_spot": 531,
-      "liquid_filtered": 26,
-      "selected_count": 6
-    },
-    "candidates": [
-      {
-        "symbol": "KORUB/USDT",
-        "price": 6.44,
-        "percentage_24h": 6.45,
-        "quote_volume_usdt": 12300079.14,
-        "spread_pct": 0.1555,
-        "range_position": 0.506,
-        "is_open_position": false,
-        "score": 84.293
-      },
-      {
-        "symbol": "SOXLB/USDT",
-        "price": 37.73,
-        "percentage_24h": 4.57,
-        "quote_volume_usdt": 34035094.13,
-        "spread_pct": 0.0265,
-        "range_position": 0.459,
-        "is_open_position": false,
-        "score": 83.057
-      },
-      {
-        "symbol": "PORTAL/USDT",
-        "price": 0.01375,
-        "percentage_24h": -7.47,
-        "quote_volume_usdt": 11220536.1,
-        "spread_pct": 0.0727,
-        "range_position": 0.146,
-        "is_open_position": false,
-        "score": 78.141
-      },
-      {
-        "symbol": "NEAR/USDT",
-        "price": 2.88,
-        "percentage_24h": -2.44,
-        "quote_volume_usdt": 36146215.32,
-        "spread_pct": 0.0347,
-        "range_position": 0.146,
-        "is_open_position": false,
-        "score": 74.357
-      },
-      {
-        "symbol": "ADA/USDT",
-        "price": 0.1413,
-        "percentage_24h": -3.02,
-        "quote_volume_usdt": 11865010.04,
-        "spread_pct": 0.0708,
-        "range_position": 0.173,
-        "is_open_position": false,
-        "score": 73.448
-      },
-      {
-        "symbol": "ONDO/USDT",
-        "price": 0.2719,
-        "percentage_24h": -3.07,
-        "quote_volume_usdt": 11901343.59,
-        "spread_pct": 0.0368,
-        "range_position": 0.16,
-        "is_open_position": false,
-        "score": 73.254
-      }
-    ]
-  }
+  ]
 }

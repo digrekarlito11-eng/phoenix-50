@@ -111,6 +111,13 @@ def run_heartbeat(
     # 4. LECTURE SOLDE RÉEL & SCANNER UNIVERSEL BINANCE (ENTONNOIR)
     try:
         real_equity, usdt_free, live_positions = client.fetch_account_equity()
+        if not cfg.is_live and real_equity <= cfg.death_threshold_usd and not live_positions:
+            real_equity = float(state.get("real_binance_equity_usd", cfg.initial_capital_usd))
+            usdt_free = float(state.get("usdt_free_usd", real_equity))
+            logger.info(
+                "Mode DRY_RUN avec portefeuille Binance vide : utilisation du capital simulé (%.2f USDT).",
+                real_equity,
+            )
         positions = _merge_position_metadata(state.get("positions", {}), live_positions)
         scanner_result = scan_binance_spot_market(
             client, cfg, open_position_symbols=list(positions.keys())
