@@ -11,21 +11,13 @@
     "fear_and_greed": 0.5
   },
   "self_reflection_log": [],
-  "last_deep_research_utc": "2026-11-29T23:19:32Z",
+  "last_deep_research_utc": "2026-11-30T22:22:37Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-11-29T23:19:00Z",
+    "collected_at_utc": "2026-11-30T22:22:03Z",
     "deep_research_triggered": true,
-    "deep_research_reason": "Signal RSI extrême sur KORUB/USDT (15m: RSI=35.25).",
+    "deep_research_reason": "Signal RSI extrême sur ZEC/USDT (15m: RSI=76.83).",
     "web_briefing": "Veille web indisponible (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}).",
     "trader_positioning": {
-      "KORUB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -34,64 +26,72 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "PORTAL/USDT": {
-        "funding_rate": -0.000445,
-        "open_interest": 421096808.2,
-        "open_interest_change_pct": -0.056,
-        "top_trader_long_short_ratio": 1.973,
-        "top_trader_long_pct": 66.37,
-        "top_trader_short_pct": 33.63
+      "ZEC/USDT": {
+        "funding_rate": 5.9e-05,
+        "open_interest": 504393.53,
+        "open_interest_change_pct": -0.46,
+        "top_trader_long_short_ratio": 1.815,
+        "top_trader_long_pct": 64.47,
+        "top_trader_short_pct": 35.53
       },
-      "NEAR/USDT": {
-        "funding_rate": -2.2e-05,
-        "open_interest": 47260114.0,
-        "open_interest_change_pct": -0.196,
-        "top_trader_long_short_ratio": 1.653,
-        "top_trader_long_pct": 62.3,
-        "top_trader_short_pct": 37.7
+      "NBISB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "ADA/USDT": {
-        "funding_rate": -5.5e-05,
-        "open_interest": 364648711.0,
-        "open_interest_change_pct": -0.413,
-        "top_trader_long_short_ratio": 1.681,
-        "top_trader_long_pct": 62.69,
-        "top_trader_short_pct": 37.31
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 4285083.52,
+        "open_interest_change_pct": 0.021,
+        "top_trader_long_short_ratio": 2.276,
+        "top_trader_long_pct": 69.48,
+        "top_trader_short_pct": 30.52
       },
-      "ENA/USDT": {
-        "funding_rate": -0.0,
-        "open_interest": 491760669.0,
-        "open_interest_change_pct": -2.123,
-        "top_trader_long_short_ratio": 1.746,
-        "top_trader_long_pct": 63.58,
-        "top_trader_short_pct": 36.42
+      "TRUMP/USDT": {
+        "funding_rate": 1.3e-05,
+        "open_interest": 39655757.86,
+        "open_interest_change_pct": -0.652,
+        "top_trader_long_short_ratio": 1.261,
+        "top_trader_long_pct": 55.77,
+        "top_trader_short_pct": 44.23
+      },
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
       {
         "source": "CoinTelegraph",
-        "title": "Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest",
-        "published": "Sun, 29 Nov 2026 23:10:47 +0000"
+        "title": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch",
+        "published": "Mon, 30 Nov 2026 22:16:24 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Sun, 29 Nov 2026 13:22:00 +0000"
+        "title": "Anthropic plans announcement on post-quantum encryption security: Reuters",
+        "published": "Mon, 30 Nov 2026 21:08:37 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
-        "published": "Sun, 29 Nov 2026 13:18:00 +0000"
+        "title": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds",
+        "published": "Mon, 30 Nov 2026 19:26:45 +0000"
       },
       {
         "source": "CoinDesk",
-        "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-        "published": "Sun, 29 Nov 2026 22:37:00 +0000"
+        "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+        "published": "Mon, 30 Nov 2026 20:38:01 +0000"
       },
       {
         "source": "CoinDesk",
-        "title": "Prediction market court moves will take some time: State of Crypto",
-        "published": "Sun, 29 Nov 2026 22:22:44 +0000"
+        "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
+        "published": "Mon, 30 Nov 2026 19:09:31 +0000"
       }
     ]
   }

@@ -10,11 +10,23 @@
       "reasoning": "Le marché est sous forte pression vendeuse avec un indice Fear & Greed à 11 et des structures majoritairement baissières en 4h. Aucune opportunité nette n'offre un ratio risque/rendement favorable dans ce contexte de repli généralisé. Rester 100% en cash préserve l'intégrité du capital de survie.",
       "next_wakeup_minutes": 120,
       "deep_research_triggered": true
+    },
+    {
+      "timestamp": "2026-11-30T22:24:15Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "SOXLB/USDT",
+      "confidence": 0.9,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "Le marché reste en situation de Peur Extrême avec un indice à 19 et la majorité des actifs présentent des configurations mitigées ou de surachat (ex: ANTB avec RSI 4h à 84). Aucune configuration technique ne valide une entrée longue sécurisée en tendance 4h claire, ce qui impose de rester en cash. Conserver le capital prime absolument pour éviter d'approcher le seuil de mort critique.",
+      "next_wakeup_minutes": 120,
+      "deep_research_triggered": true
     }
   ],
   "recent_trades": [],
   "winning_strategies": [],
   "lessons_learned": [
-    "En phase de Peur Extrême sans retournement confirmé, préserver le capital en cash est prioritaire sur la prise de risque."
+    "En phase de Peur Extrême sans retournement confirmé, préserver le capital en cash est prioritaire sur la prise de risque.",
+    "En période de peur extrême et d'indicateurs techniques tendus, s'abstenir de trader préserve le solde vital de survie."
   ]
 }
