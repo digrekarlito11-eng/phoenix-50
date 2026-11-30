@@ -11,30 +11,22 @@
     "fear_and_greed": 0.5
   },
   "self_reflection_log": [],
-  "last_deep_research_utc": "2026-11-30T22:22:37Z",
+  "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-11-30T22:22:03Z",
+    "collected_at_utc": "2026-11-30T22:39:46Z",
     "deep_research_triggered": true,
-    "deep_research_reason": "Signal RSI extrême sur ZEC/USDT (15m: RSI=76.83).",
+    "deep_research_reason": "Signal RSI extrême sur ZEC/USDT (15m: RSI=72.91).",
     "web_briefing": "Veille web indisponible (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}).",
     "trader_positioning": {
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
       "ZEC/USDT": {
-        "funding_rate": 5.9e-05,
-        "open_interest": 504393.53,
+        "funding_rate": 4.2e-05,
+        "open_interest": 502704.67,
         "open_interest_change_pct": -0.46,
         "top_trader_long_short_ratio": 1.815,
         "top_trader_long_pct": 64.47,
         "top_trader_short_pct": 35.53
       },
-      "NBISB/USDT": {
+      "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -44,15 +36,23 @@
       },
       "HYPE/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 4285083.52,
+        "open_interest": 4280011.04,
         "open_interest_change_pct": 0.021,
         "top_trader_long_short_ratio": 2.276,
         "top_trader_long_pct": 69.48,
         "top_trader_short_pct": 30.52
       },
+      "NBISB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
       "TRUMP/USDT": {
-        "funding_rate": 1.3e-05,
-        "open_interest": 39655757.86,
+        "funding_rate": 5e-06,
+        "open_interest": 39731716.87,
         "open_interest_change_pct": -0.652,
         "top_trader_long_short_ratio": 1.261,
         "top_trader_long_pct": 55.77,
