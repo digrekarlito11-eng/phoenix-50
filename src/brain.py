@@ -282,16 +282,43 @@ class PhoenixBrain:
             },
         }
 
-        response = self.client.models.generate_content(
-            model=self.config.gemini_model,
-            contents=json.dumps(user_payload, ensure_ascii=False),
-            config=types.GenerateContentConfig(
-                system_instruction=self._build_system_prompt(state, intellect),
-                response_mime_type="application/json",
-                response_schema=TradeDecision,
-                temperature=0.2,
-            ),
-        )
+        models_to_try = [self.config.gemini_model]
+        if self.config.gemini_model != "gemini-3.5-flash-lite":
+            models_to_try.append("gemini-3.5-flash-lite")
+
+        response = None
+        last_exc: Optional[Exception] = None
+        for idx, model_name in enumerate(models_to_try):
+            try:
+                response = self.client.models.generate_content(
+                    model=model_name,
+                    contents=json.dumps(user_payload, ensure_ascii=False),
+                    config=types.GenerateContentConfig(
+                        system_instruction=self._build_system_prompt(state, intellect),
+                        response_mime_type="application/json",
+                        response_schema=TradeDecision,
+                        temperature=0.2,
+                    ),
+                )
+                if idx > 0:
+                    logger.info("Décision obtenue via modèle de secours : %s", model_name)
+                break
+            except Exception as exc:
+                last_exc = exc
+                err_str = str(exc).upper()
+                is_transient = any(k in err_str for k in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED"))
+                if is_transient and idx < len(models_to_try) - 1:
+                    logger.warning(
+                        "Modèle %s indisponible (%s) : bascule automatique sur %s.",
+                        model_name,
+                        exc,
+                        models_to_try[idx + 1],
+                    )
+                    continue
+                raise
+
+        if response is None and last_exc is not None:
+            raise last_exc
 
         usage_meta = getattr(response, "usage_metadata", None)
         usage = TokenUsage(
