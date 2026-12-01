@@ -13,18 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-11-30T22:39:46Z",
-    "deep_research_triggered": true,
-    "deep_research_reason": "Signal RSI extrême sur ZEC/USDT (15m: RSI=72.91).",
-    "web_briefing": "Veille web indisponible (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}).",
+    "collected_at_utc": "2026-12-01T22:06:36Z",
+    "deep_research_triggered": false,
+    "deep_research_reason": "Google Search désactivé.",
+    "web_briefing": null,
     "trader_positioning": {
-      "ZEC/USDT": {
-        "funding_rate": 4.2e-05,
-        "open_interest": 502704.67,
-        "open_interest_change_pct": -0.46,
-        "top_trader_long_short_ratio": 1.815,
-        "top_trader_long_pct": 64.47,
-        "top_trader_short_pct": 35.53
+      "NEAR/USDT": {
+        "funding_rate": 8.6e-05,
+        "open_interest": 48159147.0,
+        "open_interest_change_pct": -0.071,
+        "top_trader_long_short_ratio": 1.98,
+        "top_trader_long_pct": 66.45,
+        "top_trader_short_pct": 33.55
       },
       "SOXLB/USDT": {
         "funding_rate": null,
@@ -34,65 +34,68 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "HYPE/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 4280011.04,
-        "open_interest_change_pct": 0.021,
-        "top_trader_long_short_ratio": 2.276,
-        "top_trader_long_pct": 69.48,
-        "top_trader_short_pct": 30.52
+      "ZEC/USDT": {
+        "funding_rate": 8e-06,
+        "open_interest": 472320.72,
+        "open_interest_change_pct": 0.068,
+        "top_trader_long_short_ratio": 1.622,
+        "top_trader_long_pct": 61.86,
+        "top_trader_short_pct": 38.14
       },
-      "NBISB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "PUMP/USDT": {
+        "funding_rate": 4.2e-05,
+        "open_interest": 15434251198.0,
+        "open_interest_change_pct": -0.167,
+        "top_trader_long_short_ratio": 2.663,
+        "top_trader_long_pct": 72.7,
+        "top_trader_short_pct": 27.3
       },
-      "TRUMP/USDT": {
-        "funding_rate": 5e-06,
-        "open_interest": 39731716.87,
-        "open_interest_change_pct": -0.652,
-        "top_trader_long_short_ratio": 1.261,
-        "top_trader_long_pct": 55.77,
-        "top_trader_short_pct": 44.23
+      "ARB/USDT": {
+        "funding_rate": 2.5e-05,
+        "open_interest": 208741870.5,
+        "open_interest_change_pct": -0.125,
+        "top_trader_long_short_ratio": 1.163,
+        "top_trader_long_pct": 53.76,
+        "top_trader_short_pct": 46.24
       },
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ENA/USDT": {
+        "funding_rate": 4.6e-05,
+        "open_interest": 469523564.0,
+        "open_interest_change_pct": -0.261,
+        "top_trader_long_short_ratio": 1.858,
+        "top_trader_long_pct": 65.02,
+        "top_trader_short_pct": 34.98
       }
     },
     "top_news": [
       {
-        "source": "CoinTelegraph",
-        "title": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch",
-        "published": "Mon, 30 Nov 2026 22:16:24 +0000"
+        "source": "Binance",
+        "title": "Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-01",
+        "published": ""
+      },
+      {
+        "source": "Binance",
+        "title": "Binance Exchange Adds New Tencent, Minimax, and Z.AI bStocks Trading Pairs on Binance Spot/Convert and Extends Zero Maker Fee Promotion - 2026-12-01",
+        "published": ""
       },
       {
         "source": "CoinTelegraph",
-        "title": "Anthropic plans announcement on post-quantum encryption security: Reuters",
-        "published": "Mon, 30 Nov 2026 21:08:37 +0000"
+        "title": "New CFTC picks, old hurdles: Can bipartisan leadership deliver for crypto?",
+        "published": "Tue, 01 Dec 2026 20:23:20 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds",
-        "published": "Mon, 30 Nov 2026 19:26:45 +0000"
+        "title": "Cypherpunk brings Zcash mining home with $8M data center deal",
+        "published": "Tue, 01 Dec 2026 19:26:48 +0000"
       },
       {
-        "source": "CoinDesk",
-        "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-        "published": "Mon, 30 Nov 2026 20:38:01 +0000"
-      },
-      {
-        "source": "CoinDesk",
-        "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
-        "published": "Mon, 30 Nov 2026 19:09:31 +0000"
+        "source": "CoinTelegraph",
+        "title": "Nvidia CEO faces closed-door congressional panel over China security concerns",
+        "published": "Tue, 01 Dec 2026 17:19:37 +0000"
       }
-    ]
+    ],
+    "news_checked_at_utc": "2026-12-01T22:06:36.232681+00:00",
+    "news_collected_at_utc": "2026-12-01T22:06:36.232681+00:00",
+    "yahoo_macro": {}
   }
 }

@@ -32,6 +32,17 @@
       "reasoning": "Le marché demeure sous le régime de Peur Extrême avec un indice à 19 et plusieurs actifs affichent des conditions de surachat technique marquées (ex: ANTB RSI 4h à 84). Dans ce contexte incertain, s'abstenir de trader et conserver l'intégralité du capital en cash est la seule stratégie viable pour respecter l'impératif de survie. Le prochain réveil est planifié pour laisser reposer le métabolisme.",
       "next_wakeup_minutes": 120,
       "deep_research_triggered": true
+    },
+    {
+      "timestamp": "2026-12-01T22:07:13Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "NEAR/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "Le marché subit une Peur Extrême persistante avec un indice à 12 et des volumes globalement affaiblis sur l'ensemble des actifs. La priorité absolue reste la préservation du capital face au risque de correction brutale en tendance incertaine. Maintenir une position 100% en cash protège efficacement contre le seuil critique de survie.",
+      "next_wakeup_minutes": 180,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
@@ -39,6 +50,7 @@
   "lessons_learned": [
     "En phase de Peur Extrême sans retournement confirmé, préserver le capital en cash est prioritaire sur la prise de risque.",
     "En période de peur extrême et d'indicateurs techniques tendus, s'abstenir de trader préserve le solde vital de survie.",
-    "En situation de peur extrême et d'indicateurs techniques surachetés, maintenir la position en cash protège efficacement le capital contre les risques de correction soudaine."
+    "En situation de peur extrême et d'indicateurs techniques surachetés, maintenir la position en cash protège efficacement le capital contre les risques de correction soudaine.",
+    "En situation de peur extrême et de volumes de marché en berne, rester en cash évite l'érosion métabolique et protège le capital."
   ]
 }
