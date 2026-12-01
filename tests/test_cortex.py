@@ -46,10 +46,6 @@ def _mock_requests_get(url, **kwargs):
         resp.json.return_value = {
             "data": {"catalogs": [{"articles": [{"title": "Binance Spot Update"}]}]}
         }
-    elif "reddit.com" in url:
-        resp.json.return_value = {
-            "data": {"children": [{"data": {"title": "ETH L2 fees hit record low", "stickied": False}}]}
-        }
     else:
         resp.ok = False
     return resp
@@ -65,7 +61,29 @@ def test_intel_gatherer_collects_futures_positioning_and_news():
     assert btc["open_interest"] == 1050.0
     assert btc["open_interest_change_pct"] == 5.0
     assert btc["top_trader_long_short_ratio"] == 1.45
-    assert len(snap["news_headlines"]) >= 3
+    assert {item["title"] for item in snap["news_headlines"]} == {
+        "Binance Spot Update", "Bitcoin ETF inflows surge",
+    }
+
+
+def test_intel_snapshot_reuses_cached_news_and_optional_macro():
+    now = datetime.now(timezone.utc).isoformat()
+    previous = {
+        "news_checked_at_utc": now,
+        "news_collected_at_utc": now,
+        "top_news": [{"title": "BTC update"}],
+        "yahoo_macro": {"^VIX": {"close": 20.0}},
+    }
+    with (
+        patch("src.intel_gatherer.fetch_trader_positioning", return_value={}),
+        patch("src.intel_gatherer.fetch_crypto_news") as news,
+        patch("src.intel_gatherer.fetch_yahoo_macro") as macro,
+    ):
+        result = collect_intel_snapshot(Config(trading_mode="DRY_RUN", yahoo_macro_enabled=True), previous_intel=previous)
+        news.assert_not_called()
+        macro.assert_not_called()
+    assert result["news_headlines"] == previous["top_news"]
+    assert result["yahoo_macro"] == previous["yahoo_macro"]
 
 
 def test_should_trigger_deep_research_two_speed_attention():

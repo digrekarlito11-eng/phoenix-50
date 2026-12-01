@@ -80,7 +80,7 @@ class SurvivalEngine:
         now = utc_now_iso()
 
         state["real_binance_equity_usd"] = round(real_equity_usd, 4)
-        state["usdt_free_usd"] = round(usdt_free_usd, 4)
+        state["usdt_free_usd"] = round(usdt_free_usd, 6)
         state["positions"] = positions
         state["cumulative_api_and_metabolism_cost_usd"] = cum_meta
         state["cumulative_trading_fees_usd"] = cum_fees
@@ -146,13 +146,57 @@ class SurvivalEngine:
         """Protocole d'euthanasie irréversible en 6 étapes."""
         logger.critical("PROTOCOLE D'EUTHANASIE DÉCLENCHÉ : %s", death_reason)
 
-        # 1 & 2. Annule tous les ordres ouverts + vend au marché toute position >= MIN_NOTIONAL
-        try:
-            liquidated = binance_client.liquidate_all_positions()
-            if liquidated:
-                logger.info("Positions liquidées lors de l'euthanasie : %d", len(liquidated))
-        except Exception as exc:
-            logger.error("Erreur durant la liquidation finale : %s", exc)
+        if self.config.is_live:
+            raise RuntimeError("Liquidation réelle suspendue jusqu'à qualification.")
+
+        positions = state.get("positions", {})
+        cash = float(state.get("usdt_free_usd", 0.0))
+        fees = float(state.get("cumulative_trading_fees_usd", 0.0))
+        for symbol, position in list(positions.items()):
+            quantity = float(position["quantity"])
+            try:
+                fill = binance_client.place_market_sell(symbol, quantity)
+            except Exception:
+                logger.warning("Liquidation simulée de %s en attente.", symbol)
+                continue
+            filled = float(fill["amount"])
+            if not 0 < filled <= quantity:
+                continue
+            amount_left = round(quantity - filled, 12)
+            fee = float(fill["fee_usd"])
+            cash += float(fill["cost"]) - fee
+            fees += fee
+            entry_fee = float(position.get("entry_fee_usd", 0.0))
+            entry = float(position.get("entry_price", position["price_usd"]))
+            trades = self.state_manager.append_trade({
+                "timestamp": utc_now_iso(),
+                "symbol": symbol,
+                "action": "SELL_LIQUIDATION",
+                "price": fill["price"],
+                "quantity": filled,
+                "cost_usd": fill["cost"],
+                "fee_usd": fee,
+                "realized_pnl_usd": round(fill["cost"] - filled * entry - fee - entry_fee * filled / quantity, 6),
+                "mode": self.config.trading_mode,
+            })
+            if amount_left:
+                position.update(quantity=amount_left, value_usd=amount_left * position["price_usd"],
+                                entry_fee_usd=entry_fee * amount_left / quantity)
+            else:
+                del positions[symbol]
+            state.update(
+                usdt_free_usd=round(cash, 6),
+                real_binance_equity_usd=round(cash + sum(p["value_usd"] for p in positions.values()), 6),
+                cumulative_trading_fees_usd=round(fees, 6),
+            )
+
+        state["net_survival_balance_usd"] = round(
+            state["real_binance_equity_usd"] - state["cumulative_api_and_metabolism_cost_usd"], 6
+        )
+        if positions:
+            state.update(status="LIQUIDATION_PENDING", death_reason=death_reason)
+            self.state_manager.save_state(state)
+            return state
 
         # 3. Marque DEAD + death_timestamp
         death_ts = utc_now_iso()
@@ -168,7 +212,7 @@ class SurvivalEngine:
         try:
             from src.telegram_reporter import send_instant_alert
 
-            send_instant_alert(
+            state["death_alert_sent"] = send_instant_alert(
                 self.config,
                 "DEAD",
                 {"death_reason": death_reason, "obituary_excerpt": obituary_md},

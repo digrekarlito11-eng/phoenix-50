@@ -172,7 +172,7 @@
       </div>
       <div id="status-badge" class="status-badge status-ALIVE">
         <span class="status-dot"></span>
-        <span id="status-text">ALIVE</span>
+        <span id="status-text">CHARGEMENT</span>
       </div>
     </header>
 
@@ -383,13 +383,17 @@
         ).join('');
       }
 
-      const status = state.status || 'ALIVE';
+      const status = state.status || 'INCONNU';
       const badge = document.getElementById('status-badge');
       badge.className = 'status-badge status-' + status;
       document.getElementById('status-text').textContent = status;
 
+      const due = Date.parse(state.next_scheduled_wakeup_utc);
+      const health = state.last_error ? 'EN PANNE' : status === 'DEAD' ? 'ARRÊTÉ'
+        : !Number.isFinite(due) ? 'INCONNU' : Date.now() > due + 15 * 60_000 ? 'EN RETARD' : 'À JOUR';
+      const mode = state.trading_mode === 'DRY_RUN' ? 'SIMULATION' : state.trading_mode || 'MODE INCONNU';
       document.getElementById('heartbeat-meta').textContent =
-        `Dernier battement : ${state.last_heartbeat_utc || 'N/A'} | Prochain réveil prévu : ${state.next_scheduled_wakeup_utc || 'N/A'}`;
+        `${mode} | ${health} | Dernier cycle réussi : ${state.last_heartbeat_utc || 'N/A'} | Prochain réveil prévu : ${state.next_scheduled_wakeup_utc || 'N/A'}`;
 
       if (state.last_error) {
         const banner = document.getElementById('error-banner');

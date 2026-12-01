@@ -47,7 +47,7 @@ def test_death_at_or_below_6_usd_triggers_liquidation_obituary_and_workflow_disa
     assert "5.80" in reason
 
     mock_binance = MagicMock()
-    mock_binance.liquidate_all_positions.return_value = [{"symbol": "BTC/USDT", "side": "sell"}]
+    mock_binance.place_market_sell.return_value = {"price": 48000.0, "amount": 0.0001, "cost": 4.8, "fee_usd": 0.0048}
 
     mock_brain = MagicMock()
     mock_brain.generate_obituary.return_value = ("# OBITUARY — PHOENIX-50\nAutopsie test.", TokenUsage(100, 50))
@@ -65,7 +65,8 @@ def test_death_at_or_below_6_usd_triggers_liquidation_obituary_and_workflow_disa
 
     assert final_state["status"] == "DEAD"
     assert final_state["death_timestamp"] is not None
-    mock_binance.liquidate_all_positions.assert_called_once()
+    mock_binance.place_market_sell.assert_called_once_with("BTC/USDT", 0.0001)
+    mock_binance.liquidate_all_positions.assert_not_called()
     mock_brain.generate_obituary.assert_called_once()
     mock_put.assert_called_once()
     assert "actions/workflows/heartbeat.yml/disable" in mock_put.call_args.args[0]

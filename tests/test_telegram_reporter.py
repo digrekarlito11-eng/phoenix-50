@@ -85,7 +85,8 @@ def test_send_daily_dashboard_calls_send_photo_and_send_message(tmp_path: Path):
         telegram_chat_id="999999",
         data_dir=tmp_path,
     )
-    mock_resp = MagicMock(ok=True, status_code=200, text="ok")
+    mock_resp = MagicMock(ok=True, status_code=200)
+    mock_resp.json.return_value = {"ok": True, "result": {"message_id": 42}}
 
     with patch("src.telegram_reporter.requests.post", return_value=mock_resp) as mock_post:
         ok = send_daily_dashboard(cfg, _sample_state(), [], {"recent_decisions": []}, {"survival_axioms": []})
@@ -110,7 +111,8 @@ def test_daily_report_post_mortem_anti_spam(tmp_path: Path):
     sm.save_state(state)
     sm.write_obituary("# OBITUARY — PHOENIX-50\nAutopsie finale.")
 
-    mock_resp = MagicMock(ok=True, status_code=200, text="ok")
+    mock_resp = MagicMock(ok=True, status_code=200)
+    mock_resp.json.return_value = {"ok": True, "result": {"message_id": 42}}
     with patch("src.telegram_reporter.requests.post", return_value=mock_resp) as mock_post:
         # 1er appel : envoie le bilan final + alerte DEAD et marque death_report_sent = True
         assert run_daily_report(config=cfg, state_manager=sm) == 0
@@ -121,3 +123,15 @@ def test_daily_report_post_mortem_anti_spam(tmp_path: Path):
         # 2ème appel (le lendemain) : 0 appel Telegram (anti-spam)
         assert run_daily_report(config=cfg, state_manager=sm) == 0
         assert mock_post.call_count == first_call_count
+
+
+def test_daily_report_propagates_failed_delivery(tmp_path: Path):
+    cfg = Config(data_dir=tmp_path)
+    sm = StateManager(tmp_path, cfg.initial_capital_usd)
+    with patch("src.daily_report.send_daily_dashboard", return_value=False):
+        assert run_daily_report(config=cfg, state_manager=sm) == 1
+        state = sm.load_state()
+        state["status"] = "DEAD"
+        sm.save_state(state)
+        assert run_daily_report(config=cfg, state_manager=sm) == 1
+        assert not sm.load_state().get("death_report_sent")

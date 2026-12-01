@@ -42,14 +42,22 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Install optional Yahoo Finance client
+        if: vars.YAHOO_MACRO_ENABLED == '1'
+        run: pip install 'yfinance>=0.2.65,<2' || echo 'Yahoo Finance unavailable'
+
       - name: Run PHOENIX-50 Heartbeat
+        id: heartbeat
         env:
           TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
           BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
           BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
           BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_WEB_API_KEY: ${{ secrets.GEMINI_WEB_API_KEY }}
+          GEMINI_WEB_SEARCH_ENABLED: ${{ vars.GEMINI_WEB_SEARCH_ENABLED }}
+          YAHOO_MACRO_ENABLED: ${{ vars.YAHOO_MACRO_ENABLED }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_WORKFLOW_ID: heartbeat.yml
@@ -59,14 +67,14 @@ jobs:
         run: python -m src.main
 
       - name: Commit & Push Updated State
+        if: ${{ !cancelled() && contains(fromJSON('["success","failure"]'), steps.heartbeat.outcome) }}
         run: |
           git config user.name "PHOENIX-50[bot]"
           git config user.email "phoenix-50[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "heartbeat: update survival state [skip ci]"
-            git pull --rebase origin main
-            git push
+            git push origin "HEAD:${GITHUB_REF}"
           else
             echo "Aucun changement d'état à commiter."
           fi
