@@ -203,11 +203,12 @@ def build_daily_report(
     cum_meta = float(state.get("cumulative_api_and_metabolism_cost_usd", 0.0))
 
     lines: List[str] = [
-        f"<b>🔥 PHOENIX-50 — BILAN JOURNALIER ({now.strftime('%d/%m/%Y')} 16h00 GMT)</b>",
+        f"<b>🔥 PHOENIX-50 — BILAN JOURNALIER ({now.strftime('%d/%m/%Y %H:%M')} UTC)</b>",
         "",
         "<b>1. SIGNES VITAUX</b>",
         f"• Statut : {status_icon} <b>{_esc(status)}</b> | Mode : <code>{_esc(config.trading_mode)}</code>",
-        f"• Capital réel Binance : <b>{equity:.2f} $</b> (Solde net survie : {net_bal:.2f} $)",
+        f"• Dernier cycle réussi : {_esc(state.get('last_heartbeat_utc') or 'inconnu')}",
+        f"• Équité du portefeuille : <b>{equity:.2f} $</b> (Solde net survie : {net_bal:.2f} $)",
         f"• Variation 24h : <b>{delta_24h_usd:+.2f} $ ({delta_24h_pct:+.2f} %)</b>",
         f"• PnL global (depuis {initial:.2f} $) : <b>{pnl_pct:+.2f} %</b>",
         f"• Marge avant la mort ({config.death_threshold_usd:.2f} $) : <b>{margin_death:+.2f} $</b>",
@@ -285,6 +286,20 @@ def build_daily_report(
     return _split_html_message(full_text)
 
 
+def _confirm_telegram_response(response: requests.Response, method: str) -> bool:
+    if not response.ok:
+        logger.error("Telegram %s refusé (HTTP %s).", method, response.status_code)
+        return False
+    payload = response.json()
+    result = payload.get("result") or {}
+    message_id = result.get("message_id")
+    if payload.get("ok") is not True or not isinstance(message_id, int):
+        logger.error("Telegram %s : confirmation absente.", method)
+        return False
+    logger.info("Telegram %s accepté (message_id=%d).", method, message_id)
+    return True
+
+
 def _send_photo(config: Config, photo_path: Path, caption: str) -> bool:
     url = f"{TELEGRAM_API_BASE}/bot{config.telegram_bot_token}/sendPhoto"
     try:
@@ -299,12 +314,9 @@ def _send_photo(config: Config, photo_path: Path, caption: str) -> bool:
                 files={"photo": fh},
                 timeout=15,
             )
-        if not resp.ok:
-            logger.error("Erreur Telegram sendPhoto (%s): %s", resp.status_code, resp.text)
-            return False
-        return True
-    except Exception as exc:
-        logger.error("Exception Telegram sendPhoto: %s", exc)
+        return _confirm_telegram_response(resp, "sendPhoto")
+    except (OSError, ValueError, AttributeError) as exc:
+        logger.error("Telegram sendPhoto : %s.", type(exc).__name__)
         return False
 
 
@@ -324,12 +336,9 @@ def _send_message(
         payload["reply_markup"] = json.dumps(reply_markup)
     try:
         resp = requests.post(url, data=payload, timeout=15)
-        if not resp.ok:
-            logger.error("Erreur Telegram sendMessage (%s): %s", resp.status_code, resp.text)
-            return False
-        return True
-    except Exception as exc:
-        logger.error("Exception Telegram sendMessage: %s", exc)
+        return _confirm_telegram_response(resp, "sendMessage")
+    except (OSError, ValueError, AttributeError) as exc:
+        logger.error("Telegram sendMessage : %s.", type(exc).__name__)
         return False
 
 

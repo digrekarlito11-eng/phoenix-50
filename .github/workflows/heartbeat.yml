@@ -43,6 +43,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run PHOENIX-50 Heartbeat
+        id: heartbeat
         env:
           TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
           BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
@@ -59,6 +60,7 @@ jobs:
         run: python -m src.main
 
       - name: Commit & Push Updated State
+        if: ${{ !cancelled() && contains(fromJSON('["success","failure"]'), steps.heartbeat.outcome) }}
         run: |
           git config user.name "PHOENIX-50[bot]"
           git config user.email "phoenix-50[bot]@users.noreply.github.com"

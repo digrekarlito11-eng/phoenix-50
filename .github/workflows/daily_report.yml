@@ -31,6 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Send Daily Telegram Dashboard
+        id: report
         env:
           TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -39,6 +40,7 @@ jobs:
         run: python -m src.daily_report
 
       - name: Commit & Push State if Updated (death_report_sent)
+        if: ${{ !cancelled() && contains(fromJSON('["success","failure"]'), steps.report.outcome) }}
         run: |
           git config user.name "PHOENIX-50[bot]"
           git config user.email "phoenix-50[bot]@users.noreply.github.com"

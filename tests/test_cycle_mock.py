@@ -115,3 +115,20 @@ def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
     assert len(memory["recent_decisions"]) == 1
     assert memory["recent_decisions"][0]["executed_action"] == "BUY"
     mock_binance.place_stop_loss_order.assert_called_once()
+
+    mock_binance.fetch_ticker_price.return_value = 61000.0
+    mock_binance.place_market_sell.return_value = {
+        "price": 61000.0, "amount": 0.00025, "cost": 15.25, "fee_usd": 0.01525,
+    }
+    mock_brain.decide.return_value[0].action = "SELL"
+    mock_brain.reflect_on_trade.return_value = ({}, TokenUsage(0, 0))
+    with (
+        patch("src.market_data.fetch_fear_and_greed", return_value={"value": 58}),
+        patch("src.main.collect_intel_snapshot", return_value=fake_intel),
+    ):
+        assert run_heartbeat(cfg, mock_binance, mock_brain, StateManager(tmp_path, 50), True) == 0
+
+    assert sm.load_state()["positions"] == {}
+    assert abs(sm.load_state()["usdt_free_usd"] - 50.21975) < 0.00001
+    assert abs(sm.load_trades()[-1]["realized_pnl_usd"] - 0.21975) < 0.0001
+    mock_binance.fetch_account_equity.assert_not_called()

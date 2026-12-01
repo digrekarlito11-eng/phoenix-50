@@ -11,7 +11,6 @@ from typing import Any, Dict, Optional
 from src.binance_client import (
     BinanceGeoBlockedError,
     BinanceSpotClient,
-    SecurityWithdrawalEnabledError,
 )
 from src.brain import PhoenixBrain, TokenUsage, should_trigger_deep_research
 from src.config import Config, load_config
@@ -38,21 +37,12 @@ def _parse_utc(ts: Optional[str]) -> Optional[datetime]:
         return None
 
 
-def _merge_position_metadata(
-    prev_positions: Dict[str, Any],
-    live_positions: Dict[str, Any],
-) -> Dict[str, Any]:
-    """Conserve entry_price, stop_loss_pct et take_profit_pct pour les positions toujours ouvertes."""
-    merged: Dict[str, Any] = {}
-    for sym, pos in live_positions.items():
-        prev = prev_positions.get(sym, {})
-        merged[sym] = {
-            **pos,
-            "entry_price": prev.get("entry_price", pos.get("price_usd")),
-            "stop_loss_pct": prev.get("stop_loss_pct"),
-            "take_profit_pct": prev.get("take_profit_pct"),
-        }
-    return merged
+def _record_market_failure(sm: StateManager, state: Dict[str, Any], reason: str) -> int:
+    logger.error("%s", reason)
+    state["last_error"] = reason
+    state["last_failed_attempt_utc"] = utc_now_iso()
+    sm.save_state(state)
+    return 1
 
 
 def run_heartbeat(
@@ -64,6 +54,9 @@ def run_heartbeat(
 ) -> int:
     """Exécute un battement de cœur complet. Retourne le code de sortie (0 = OK)."""
     cfg = config or load_config()
+    if cfg.trading_mode != "DRY_RUN":
+        logger.error("Exécution réelle suspendue jusqu'à validation du rapprochement des ordres.")
+        return 1
     sm = state_manager or StateManager(cfg.data_dir, cfg.initial_capital_usd)
     state = sm.load_state()
 
@@ -95,43 +88,39 @@ def run_heartbeat(
     memory = sm.load_memory()
     intellect = sm.load_intellect()
 
-    # 3. VÉRIFICATION SÉCURITÉ BINANCE (enableWithdrawals == False OBLIGATOIRE)
+    # Le portefeuille simulé est la seule source des soldes en DRY_RUN.
     try:
-        client.verify_api_restrictions()
-    except SecurityWithdrawalEnabledError:
-        logger.critical("ARRÊT SÉCURITÉ : les retraits sont activés sur la clé API Binance !")
-        raise
-    except BinanceGeoBlockedError as exc:
-        logger.error("%s", exc)
-        state["last_error"] = str(exc)
-        state["last_heartbeat_utc"] = utc_now_iso()
-        sm.save_state(state)
-        return 0
-
-    # 4. LECTURE SOLDE RÉEL & SCANNER UNIVERSEL BINANCE (ENTONNOIR)
-    try:
-        real_equity, usdt_free, live_positions = client.fetch_account_equity()
-        if not cfg.is_live and real_equity <= cfg.death_threshold_usd and not live_positions:
-            real_equity = float(state.get("real_binance_equity_usd", cfg.initial_capital_usd))
-            usdt_free = float(state.get("usdt_free_usd", real_equity))
-            logger.info(
-                "Mode DRY_RUN avec portefeuille Binance vide : utilisation du capital simulé (%.2f USDT).",
-                real_equity,
-            )
-        positions = _merge_position_metadata(state.get("positions", {}), live_positions)
+        if state.get("trading_mode") == "DRY_RUN" or (
+            not state.get("trading_mode") and not state.get("positions")
+            and not trades
+        ):
+            usdt_free = float(state.get("usdt_free_usd", cfg.initial_capital_usd))
+            positions = {symbol: dict(position) for symbol, position in state.get("positions", {}).items()}
+        else:
+            logger.error("Portefeuille sans provenance simulée confirmée.")
+            return 1
+        for symbol, position in positions.items():
+            price = client.fetch_ticker_price(symbol)
+            position["price_usd"] = price
+            position["value_usd"] = round(position["quantity"] * price, 6)
+        real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 6)
         scanner_result = scan_binance_spot_market(
             client, cfg, open_position_symbols=list(positions.keys())
         )
         selected_symbols = scanner_result["selected_symbols"] or list(cfg.whitelist_symbols)
         min_notional = client.get_global_min_notional(symbols=selected_symbols)
-    except BinanceGeoBlockedError as exc:
-        logger.error("%s", exc)
-        state["last_error"] = str(exc)
-        state["last_heartbeat_utc"] = utc_now_iso()
-        sm.save_state(state)
-        return 0
+    except BinanceGeoBlockedError:
+        return _record_market_failure(sm, state, "Binance : accès régional indisponible (451).")
+    except Exception as exc:
+        reason = (
+            "Proxy Binance : authentification refusée (407)."
+            if "407" in str(exc) and "proxy" in str(exc).lower()
+            else "Binance : données de marché indisponibles."
+        )
+        return _record_market_failure(sm, state, reason)
 
     state["last_error"] = None
+    state["trading_mode"] = cfg.trading_mode
     state["positions"] = positions
     state["real_binance_equity_usd"] = real_equity
     state["usdt_free_usd"] = usdt_free
@@ -140,6 +129,10 @@ def run_heartbeat(
         "stats": scanner_result["stats"],
         "candidates": scanner_result["candidates"],
     }
+
+    if state.get("status") == "LIQUIDATION_PENDING":
+        result = survival.execute_euthanasia(state, trades, memory, state["death_reason"], client, ai_brain)
+        return int(result["status"] == "LIQUIDATION_PENDING")
 
     # Collecte des sens externes (Futures lecture seule + News RSS/JSON) pour le Top N
     intel_snapshot = collect_intel_snapshot(cfg, symbols=selected_symbols)
@@ -160,7 +153,8 @@ def run_heartbeat(
             order = client.place_market_sell(sym, sl_hit["quantity"])
             trading_fee_usd += float(order.get("fee_usd", 0.0))
             realized_pnl = round(
-                (order["price"] - sl_hit["entry_price"]) * order["amount"] - order["fee_usd"],
+                order["cost"] - sl_hit["entry_price"] * order["amount"] - order["fee_usd"]
+                - positions[sym].get("entry_fee_usd", 0.0),
                 4,
             )
             trade_record = {
@@ -178,6 +172,12 @@ def run_heartbeat(
             trades = sm.append_trade(trade_record)
             memory["recent_trades"] = (memory.get("recent_trades", []) + [trade_record])[-10:]
             positions.pop(sym, None)
+            usdt_free = round(usdt_free + order["cost"] - order["fee_usd"], 6)
+            real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 6)
+            state.update(usdt_free_usd=usdt_free, real_binance_equity_usd=real_equity)
+            from src.telegram_reporter import send_instant_alert
+
+            send_instant_alert(cfg, "TRADE_EXECUTED", trade_record)
 
             # Auto-critique post-trade sur clôture d'urgence
             intellect, refl_usage = ai_brain.reflect_on_trade(trade_record, intellect, intel_snapshot)
@@ -188,18 +188,14 @@ def run_heartbeat(
     # 6. KILL SWITCH PRÉ-IA (si déjà sous le seuil de mort avant même de réfléchir)
     is_dead, death_reason = survival.check_death_condition(state, dynamic_min_notional=min_notional)
     if is_dead and death_reason:
-        survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
-        return 0
+        result = survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
+        return int(result["status"] == "LIQUIDATION_PENDING")
 
     # 7. COLLECTE DONNÉES MARCHÉ (TOP N UNIQUEMENT) + FILTRE D'ÉVEIL + DÉCISION GEMINI FLASH
     try:
         market_snapshot = collect_market_snapshot(client, cfg, symbols=selected_symbols)
-    except BinanceGeoBlockedError as exc:
-        logger.error("%s", exc)
-        state["last_error"] = str(exc)
-        state["last_heartbeat_utc"] = utc_now_iso()
-        sm.save_state(state)
-        return 0
+    except BinanceGeoBlockedError:
+        return _record_market_failure(sm, state, "Binance : accès régional indisponible (451).")
 
     deep_research_triggered, deep_reason = should_trigger_deep_research(
         market_data=market_snapshot,
@@ -266,12 +262,13 @@ def run_heartbeat(
             "price_usd": order["price"],
             "value_usd": order["cost"],
             "entry_price": order["price"],
+            "entry_fee_usd": order["fee_usd"],
             "stop_loss_pct": verdict.clamped_stop_loss_pct,
             "take_profit_pct": verdict.clamped_take_profit_pct,
             "stop_loss_order_id": sl_order["id"] if sl_order else None,
         }
         if not cfg.is_live:
-            usdt_free = round(max(0.0, usdt_free - order["cost"] - order["fee_usd"]), 4)
+            usdt_free = round(usdt_free - order["cost"] - order["fee_usd"], 6)
             real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 4)
 
         trade_record = {
@@ -304,11 +301,11 @@ def run_heartbeat(
         order = client.place_market_sell(decision.symbol, float(pos["quantity"]))
         trading_fee_usd += float(order.get("fee_usd", 0.0))
         entry_p = float(pos.get("entry_price") or order["price"])
-        realized_pnl = round((order["price"] - entry_p) * order["amount"] - order["fee_usd"], 4)
+        realized_pnl = round(order["cost"] - entry_p * order["amount"] - order["fee_usd"] - pos.get("entry_fee_usd", 0.0), 4)
 
         positions.pop(decision.symbol, None)
         if not cfg.is_live:
-            usdt_free = round(usdt_free + order["cost"] - order["fee_usd"], 4)
+            usdt_free = round(usdt_free + order["cost"] - order["fee_usd"], 6)
             real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 4)
 
         trade_record = {
@@ -394,8 +391,8 @@ def run_heartbeat(
 
     is_dead, death_reason = survival.check_death_condition(state, dynamic_min_notional=min_notional)
     if is_dead and death_reason:
-        survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
-        return 0
+        result = survival.execute_euthanasia(state, trades, memory, death_reason, client, ai_brain)
+        return int(result["status"] == "LIQUIDATION_PENDING")
 
     state = survival.check_evolution_and_offspring(state, memory, trades)
     sm.save_state(state)
