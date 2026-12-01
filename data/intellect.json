@@ -11,87 +11,87 @@
     "fear_and_greed": 0.5
   },
   "self_reflection_log": [],
-  "last_deep_research_utc": "2026-11-30T22:40:29Z",
+  "last_deep_research_utc": "2026-12-01T20:55:50Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-11-30T22:39:46Z",
+    "collected_at_utc": "2026-12-01T20:55:11Z",
     "deep_research_triggered": true,
-    "deep_research_reason": "Signal RSI extrême sur ZEC/USDT (15m: RSI=72.91).",
+    "deep_research_reason": "Forte variation de prix sur ZEC/USDT (1h: -1.814%).",
     "web_briefing": "Veille web indisponible (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}).",
     "trader_positioning": {
       "ZEC/USDT": {
-        "funding_rate": 4.2e-05,
-        "open_interest": 502704.67,
-        "open_interest_change_pct": -0.46,
-        "top_trader_long_short_ratio": 1.815,
-        "top_trader_long_pct": 64.47,
-        "top_trader_short_pct": 35.53
+        "funding_rate": 3e-06,
+        "open_interest": 472943.67,
+        "open_interest_change_pct": 0.091,
+        "top_trader_long_short_ratio": 1.631,
+        "top_trader_long_pct": 62.0,
+        "top_trader_short_pct": 38.0
       },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": 2.4e-05,
+        "open_interest": 102067.35,
+        "open_interest_change_pct": -0.187,
+        "top_trader_long_short_ratio": 2.237,
+        "top_trader_long_pct": 69.1,
+        "top_trader_short_pct": 30.9
       },
-      "HYPE/USDT": {
+      "NEAR/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 4280011.04,
-        "open_interest_change_pct": 0.021,
-        "top_trader_long_short_ratio": 2.276,
-        "top_trader_long_pct": 69.48,
-        "top_trader_short_pct": 30.52
+        "open_interest": 48195343.0,
+        "open_interest_change_pct": -0.118,
+        "top_trader_long_short_ratio": 2.012,
+        "top_trader_long_pct": 66.8,
+        "top_trader_short_pct": 33.2
       },
-      "NBISB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ETH/USDT": {
+        "funding_rate": 4.4e-05,
+        "open_interest": 2542707.94,
+        "open_interest_change_pct": -0.068,
+        "top_trader_long_short_ratio": 1.921,
+        "top_trader_long_pct": 65.76,
+        "top_trader_short_pct": 34.24
       },
-      "TRUMP/USDT": {
-        "funding_rate": 5e-06,
-        "open_interest": 39731716.87,
-        "open_interest_change_pct": -0.652,
-        "top_trader_long_short_ratio": 1.261,
-        "top_trader_long_pct": 55.77,
-        "top_trader_short_pct": 44.23
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 470239910.0,
+        "open_interest_change_pct": 0.205,
+        "top_trader_long_short_ratio": 1.818,
+        "top_trader_long_pct": 64.51,
+        "top_trader_short_pct": 35.49
       },
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "PUMP/USDT": {
+        "funding_rate": 3.9e-05,
+        "open_interest": 15451431546.0,
+        "open_interest_change_pct": -1.101,
+        "top_trader_long_short_ratio": 2.627,
+        "top_trader_long_pct": 72.43,
+        "top_trader_short_pct": 27.57
       }
     },
     "top_news": [
       {
         "source": "CoinTelegraph",
-        "title": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch",
-        "published": "Mon, 30 Nov 2026 22:16:24 +0000"
+        "title": "New CFTC picks, old hurdles: Can bipartisan leadership deliver for crypto?",
+        "published": "Tue, 01 Dec 2026 20:23:20 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Anthropic plans announcement on post-quantum encryption security: Reuters",
-        "published": "Mon, 30 Nov 2026 21:08:37 +0000"
+        "title": "Cypherpunk brings Zcash mining home with $8M data center deal",
+        "published": "Tue, 01 Dec 2026 19:26:48 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds",
-        "published": "Mon, 30 Nov 2026 19:26:45 +0000"
+        "title": "Nvidia CEO faces closed-door congressional panel over China security concerns",
+        "published": "Tue, 01 Dec 2026 17:19:37 +0000"
       },
       {
         "source": "CoinDesk",
-        "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-        "published": "Mon, 30 Nov 2026 20:38:01 +0000"
+        "title": "WLFI surges as Trump-backed World Liberty Financial cuts ties with Dolomite lending pool",
+        "published": "Tue, 01 Dec 2026 16:50:53 +0000"
       },
       {
         "source": "CoinDesk",
-        "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
-        "published": "Mon, 30 Nov 2026 19:09:31 +0000"
+        "title": "Binance executive handled funds linked to drug traffickers after $4.3 billion U.S. settlement: Report",
+        "published": "Tue, 01 Dec 2026 16:17:59 +0000"
       }
     ]
   }
