@@ -53,6 +53,9 @@ class Config:
     gemini_api_key: str = field(
         default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip()
     )
+    gemini_web_api_key: str = field(
+        default_factory=lambda: os.getenv("GEMINI_WEB_API_KEY", "").strip()
+    )
     gemini_model: str = field(
         default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
     )

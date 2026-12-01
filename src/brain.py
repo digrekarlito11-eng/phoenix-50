@@ -170,6 +170,9 @@ class PhoenixBrain:
             self.client = genai.Client(api_key=config.gemini_api_key)
         else:
             self.client = None
+        self.web_client = self.client
+        if client is None and config.gemini_web_api_key and config.gemini_web_api_key != config.gemini_api_key:
+            self.web_client = genai.Client(api_key=config.gemini_web_api_key)
 
     def _build_system_prompt(
         self,
@@ -220,7 +223,7 @@ class PhoenixBrain:
         intel_snapshot: Dict[str, Any],
     ) -> Tuple[str, TokenUsage]:
         """Exécute une investigation web synthétique via Google Search Grounding (`google_search`)."""
-        if self.client is None:
+        if self.web_client is None:
             return "Veille web indisponible (clé Gemini absente).", TokenUsage(0, 0)
 
         try:
@@ -232,7 +235,7 @@ class PhoenixBrain:
                 "Produis un briefing factuel et ultra-concis (5 lignes maximum) sur les catalyseurs immédiats "
                 "et le sentiment global du marché."
             )
-            response = self.client.models.generate_content(
+            response = self.web_client.models.generate_content(
                 model=self.config.gemini_model,
                 contents=prompt,
                 config=types.GenerateContentConfig(
