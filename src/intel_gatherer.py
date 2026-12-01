@@ -9,6 +9,8 @@ PHOENIX-50 continue de trader EXCLUSIVEMENT en Spot.
 from __future__ import annotations
 
 import logging
+import math
+from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
@@ -33,7 +35,7 @@ BINANCE_ANNOUNCEMENTS_URL = (
     "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"
     "?type=1&catalogId=48&pageNo=1&pageSize=5"
 )
-REDDIT_CRYPTO_URL = "https://www.reddit.com/r/CryptoCurrency/hot.json?limit=5"
+NEWS_REFRESH_INTERVAL = timedelta(hours=2)
 
 
 def _proxies(config: Config) -> Optional[Dict[str, str]]:
@@ -182,40 +184,17 @@ def _fetch_binance_announcements(limit: int = 3) -> List[Dict[str, str]]:
     return items[:limit]
 
 
-def _fetch_reddit_hot(limit: int = 3) -> List[Dict[str, str]]:
-    items: List[Dict[str, str]] = []
-    try:
-        resp = requests.get(REDDIT_CRYPTO_URL, headers=CLEAN_HEADERS, timeout=HTTP_TIMEOUT)
-        if not resp.ok:
-            return items
-        children = (resp.json().get("data") or {}).get("children") or []
-        for child in children:
-            post = child.get("data") or {}
-            if post.get("stickied"):
-                continue
-            title = (post.get("title") or "").strip()
-            if title:
-                items.append({"source": "r/CryptoCurrency", "title": title, "published": ""})
-            if len(items) >= limit:
-                break
-    except Exception as exc:
-        logger.debug("Reddit r/CryptoCurrency ignoré: %s", exc)
-    return items
-
-
-def fetch_crypto_news(max_items: int = 10) -> List[Dict[str, str]]:
-    """Agrège jusqu'à 10 titres récents depuis RSS (CoinTelegraph, CoinDesk), Binance et Reddit."""
-    aggregated: List[Dict[str, str]] = []
+def fetch_crypto_news(max_items: int = 5) -> List[Dict[str, str]]:
+    """Agrège les titres récents de CoinTelegraph, CoinDesk et Binance."""
+    aggregated = _fetch_binance_announcements(limit=2)
     for name, url in RSS_FEEDS:
         aggregated.extend(_fetch_rss_headlines(name, url, limit=3))
-    aggregated.extend(_fetch_binance_announcements(limit=2))
-    aggregated.extend(_fetch_reddit_hot(limit=2))
 
     # Déduplication simple par titre
     seen = set()
     unique: List[Dict[str, str]] = []
     for item in aggregated:
-        key = item["title"].lower()
+        key = " ".join(item["title"].casefold().split())
         if key not in seen:
             seen.add(key)
             unique.append(item)
@@ -224,13 +203,62 @@ def fetch_crypto_news(max_items: int = 10) -> List[Dict[str, str]]:
     return unique
 
 
+def fetch_yahoo_macro() -> Dict[str, Any]:
+    """Lit les dernières clôtures journalières de trois repères macro."""
+    try:
+        import yfinance
+    except ImportError:
+        logger.warning("Yahoo Finance indisponible : yfinance absent.")
+        return {}
+
+    readings = {}
+    for symbol in ("^GSPC", "DX-Y.NYB", "^VIX"):
+        try:
+            history = yfinance.Ticker(symbol).history(period="5d", interval="1d", timeout=HTTP_TIMEOUT)
+            closes = history["Close"].dropna()
+            if not closes.empty and math.isfinite(float(closes.iloc[-1])):
+                readings[symbol] = {
+                    "close": float(closes.iloc[-1]),
+                    "date": closes.index[-1].date().isoformat(),
+                }
+        except Exception as exc:
+            logger.debug("Yahoo Finance indisponible pour %s (%s).", symbol, type(exc).__name__)
+    return readings
+
+
 def collect_intel_snapshot(
     config: Config,
     symbols: Optional[List[str]] = None,
+    previous_intel: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Collecte complète et silencieuse des signaux externes (traders + news)."""
+    """Actualise les titres et les repères macro au plus toutes les deux heures."""
+    previous = previous_intel or {}
+    now = datetime.now(timezone.utc)
+    timestamp = previous.get("news_checked_at_utc")
+    try:
+        fresh = bool(timestamp and timedelta(0) <= now - datetime.fromisoformat(timestamp) < NEWS_REFRESH_INTERVAL)
+    except (TypeError, ValueError):
+        fresh = False
+
+    headlines = previous.get("top_news") or []
+    news_date = previous.get("news_collected_at_utc")
+    if not fresh:
+        timestamp = now.isoformat()
+        fetched = fetch_crypto_news()
+        if fetched:
+            headlines, news_date = fetched, timestamp
+
+    macro = {}
+    if config.yahoo_macro_enabled and not config.is_live:
+        macro = previous.get("yahoo_macro") or {}
+        if not fresh or "yahoo_macro" not in previous:
+            macro = fetch_yahoo_macro() or macro
+
     return {
         "collected_at_utc": utc_now_iso(),
+        "news_checked_at_utc": timestamp,
+        "news_collected_at_utc": news_date,
         "trader_positioning": fetch_trader_positioning(config, symbols=symbols),
-        "news_headlines": fetch_crypto_news(max_items=10),
+        "news_headlines": headlines[:5],
+        "yahoo_macro": macro,
     }

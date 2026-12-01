@@ -42,6 +42,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Install optional Yahoo Finance client
+        if: vars.YAHOO_MACRO_ENABLED == '1'
+        run: pip install 'yfinance>=0.2.65,<2' || echo 'Yahoo Finance unavailable'
+
       - name: Run PHOENIX-50 Heartbeat
         id: heartbeat
         env:
@@ -51,7 +55,9 @@ jobs:
           BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_WEB_API_KEY: ${{ secrets.GEMINI_WEB_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_WEB_SEARCH_ENABLED: ${{ vars.GEMINI_WEB_SEARCH_ENABLED }}
+          YAHOO_MACRO_ENABLED: ${{ vars.YAHOO_MACRO_ENABLED }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_WORKFLOW_ID: heartbeat.yml

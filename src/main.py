@@ -135,7 +135,9 @@ def run_heartbeat(
         return int(result["status"] == "LIQUIDATION_PENDING")
 
     # Collecte des sens externes (Futures lecture seule + News RSS/JSON) pour le Top N
-    intel_snapshot = collect_intel_snapshot(cfg, symbols=selected_symbols)
+    intel_snapshot = collect_intel_snapshot(
+        cfg, symbols=selected_symbols, previous_intel=intellect.get("last_intel_summary")
+    )
     total_token_usage = TokenUsage(0, 0)
 
     # 5. SURVEILLANCE STOP-LOSS D'URGENCE HARDCODÉE (-4% max)
@@ -197,14 +199,16 @@ def run_heartbeat(
     except BinanceGeoBlockedError:
         return _record_market_failure(sm, state, "Binance : accès régional indisponible (451).")
 
-    deep_research_triggered, deep_reason = should_trigger_deep_research(
-        market_data=market_snapshot,
-        intel_data=intel_snapshot,
-        state=state,
-        intellect=intellect,
-        max_interval_hours=cfg.deep_research_max_interval_hours,
-        now_utc=now_utc,
-    )
+    deep_research_triggered, deep_reason = False, "Google Search désactivé."
+    if cfg.gemini_web_search_enabled:
+        deep_research_triggered, deep_reason = should_trigger_deep_research(
+            market_data=market_snapshot,
+            intel_data=intel_snapshot,
+            state=state,
+            intellect=intellect,
+            max_interval_hours=cfg.deep_research_max_interval_hours,
+            now_utc=now_utc,
+        )
     web_briefing: Optional[str] = None
     if deep_research_triggered:
         logger.info("Deep Research Web ACTIVÉ : %s", deep_reason)
@@ -361,6 +365,9 @@ def run_heartbeat(
         "web_briefing": web_briefing,
         "trader_positioning": intel_snapshot.get("trader_positioning", {}),
         "top_news": intel_snapshot.get("news_headlines", [])[:5],
+        "news_checked_at_utc": intel_snapshot.get("news_checked_at_utc"),
+        "news_collected_at_utc": intel_snapshot.get("news_collected_at_utc"),
+        "yahoo_macro": intel_snapshot.get("yahoo_macro", {}),
     }
     sm.save_intellect(intellect)
 
