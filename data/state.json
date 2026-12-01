@@ -18,7 +18,7 @@
   "last_heartbeat_utc": "2026-11-30T22:40:42Z",
   "death_timestamp": null,
   "death_reason": null,
-  "last_error": null,
+  "last_error": "Binance : données de marché indisponibles.",
   "equity_history": [
     {
       "timestamp": "2026-01-01T00:00:00Z",
@@ -117,5 +117,6 @@
     ]
   },
   "last_cycle_deep_research": true,
-  "deep_research_count": 3
+  "deep_research_count": 3,
+  "last_failed_attempt_utc": "2026-12-01T15:12:10Z"
 }
