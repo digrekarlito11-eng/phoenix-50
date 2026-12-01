@@ -67,8 +67,7 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "heartbeat: update survival state [skip ci]"
-            git pull --rebase origin main
-            git push
+            git push origin "HEAD:${GITHUB_REF}"
           else
             echo "Aucun changement d'état à commiter."
           fi
