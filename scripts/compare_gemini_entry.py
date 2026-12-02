@@ -68,40 +68,51 @@ def main():
         stage = "contexte des deux décisions"
         intel = collect_intel_snapshot(config, symbols, intellect.get("last_intel_summary"))
         guard = RiskGuard(config)
+        failures = 0
         for label, brain_class in (("référence", PhoenixBrain), ("meilleure paire d'abord", CandidateFirstBrain)):
             stage = f"Gemini ({label})"
-            decision, usage = brain_class(config).decide(state, snapshot, memory, intel, intellect)
-            stage = f"garde-fou et exécution simulée ({label})"
-            min_notional = 0.0
-            if decision.action != "HOLD" and (
-                decision.symbol in symbols or decision.symbol in state["positions"]
-            ):
-                min_notional = client.get_symbol_filters(decision.symbol)["min_notional"]
-            verdict = guard.evaluate(
-                decision, state, trades, min_notional,
-                allowed_symbols=symbols, market_snapshot=snapshot,
-            )
-            result = {
-                "variante": label,
-                "proposition": decision.action,
-                "paire": decision.symbol,
-                "confiance": decision.confidence,
-                "raison": decision.reasoning,
-                "garde_fou": verdict.reason,
-                "tokens": usage.total_tokens,
-            }
-            if verdict.approved and decision.action == "BUY":
-                order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
-                result["achat_simulé"] = {
-                    "montant_usdt": order["cost"],
-                    "prix": order["price"],
-                    "frais_usdt": order["fee_usd"],
+            try:
+                decision, usage = brain_class(config).decide(state, snapshot, memory, intel, intellect)
+                stage = f"garde-fou et exécution simulée ({label})"
+                min_notional = 0.0
+                if decision.action != "HOLD" and (
+                    decision.symbol in symbols or decision.symbol in state["positions"]
+                ):
+                    min_notional = client.get_symbol_filters(decision.symbol)["min_notional"]
+                verdict = guard.evaluate(
+                    decision, state, trades, min_notional,
+                    allowed_symbols=symbols, market_snapshot=snapshot,
+                )
+                result = {
+                    "variante": label,
+                    "proposition": decision.action,
+                    "paire": decision.symbol,
+                    "confiance": decision.confidence,
+                    "raison": decision.reasoning,
+                    "garde_fou": verdict.reason,
+                    "tokens": usage.total_tokens,
                 }
-            print(json.dumps(result, ensure_ascii=False), flush=True)
+                if verdict.approved and decision.action == "BUY":
+                    order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
+                    result["achat_simulé"] = {
+                        "montant_usdt": order["cost"],
+                        "prix": order["price"],
+                        "frais_usdt": order["fee_usd"],
+                    }
+                print(json.dumps(result, ensure_ascii=False), flush=True)
+            except Exception as exc:
+                code = getattr(exc, "code", None)
+                print(json.dumps({
+                    "variante": label,
+                    "étape": stage,
+                    "erreur": type(exc).__name__,
+                    "statut_http": code if isinstance(code, int) else None,
+                }, ensure_ascii=False), flush=True)
+                failures += 1
+        return int(bool(failures))
     except Exception as exc:
         print(f"Échec à l'étape {stage} ({type(exc).__name__}).", flush=True)
         return 1
-    return 0
 
 
 if __name__ == "__main__":
