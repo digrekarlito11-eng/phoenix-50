@@ -2,9 +2,13 @@ name: PHOENIX-50 simulation tests
 
 on:
   push:
-    branches: [development/binance-live-readiness]
+    branches:
+      - development/binance-live-readiness
+      - development/phoenix-009b-unified-accounting-recovery
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - development/phoenix-009-crash-accounting-remediation
     paths:
       - "src/**"
       - "tests/**"
