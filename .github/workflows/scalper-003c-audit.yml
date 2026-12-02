@@ -1,0 +1,21 @@
+name: Scalper 003C audit
+on:
+  push:
+    branches: [audit/phoenix-scalper-003c]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: scalper_research
+        run: python3 -m unittest discover -v
+      - working-directory: scalper_research
+        run: python3 -m unittest -v audit_003c
+      - if: always()
+        working-directory: scalper_research
+        run: python3 bench_003c.py
