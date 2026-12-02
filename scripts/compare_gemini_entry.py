@@ -1,4 +1,4 @@
-"""Compare deux décisions sur un instantané Binance, sans envoyer d'ordre."""
+"""Compare deux tailles de sélection sur un instantané Binance, sans envoyer d'ordre."""
 
 import json
 import logging
@@ -36,7 +36,7 @@ def main():
             binance_api_secret="",
             gemini_web_api_key="",
             gemini_web_search_enabled=False,
-            scanner_top_n=6,
+            scanner_top_n=10,
         )
         if not config.gemini_api_key:
             print("Configuration Gemini manquante.")
@@ -57,6 +57,7 @@ def main():
         scan = scan_binance_spot_market(client, config, state["positions"])
         symbols = scan["selected_symbols"] or list(config.whitelist_symbols)
         snapshot = collect_market_snapshot(client, config, symbols)
+        shortlist = list(dict.fromkeys([*symbols[:6], *state["positions"]]))
         print(json.dumps({
             "mode": config.trading_mode,
             "scan_utc": scan["scanned_at_utc"],
@@ -69,22 +70,30 @@ def main():
         intel = collect_intel_snapshot(config, symbols, intellect.get("last_intel_summary"))
         guard = RiskGuard(config)
         failures = 0
-        for label, brain_class in (("référence", PhoenixBrain), ("meilleure paire d'abord", CandidateFirstBrain)):
+        for label, allowed in (("six paires", shortlist), ("dix paires", symbols)):
             stage = f"Gemini ({label})"
             try:
-                decision, usage = brain_class(config).decide(state, snapshot, memory, intel, intellect)
+                variant_market = {**snapshot, "assets": {s: snapshot["assets"][s] for s in allowed}}
+                positioning = intel.get("trader_positioning") or {}
+                variant_intel = {
+                    **intel, "trader_positioning": {s: positioning[s] for s in allowed if s in positioning}
+                }
+                decision, usage = CandidateFirstBrain(config).decide(
+                    state, variant_market, memory, variant_intel, intellect
+                )
                 stage = f"garde-fou et exécution simulée ({label})"
                 min_notional = 0.0
                 if decision.action != "HOLD" and (
-                    decision.symbol in symbols or decision.symbol in state["positions"]
+                    decision.symbol in allowed or decision.symbol in state["positions"]
                 ):
                     min_notional = client.get_symbol_filters(decision.symbol)["min_notional"]
                 verdict = guard.evaluate(
                     decision, state, trades, min_notional,
-                    allowed_symbols=symbols, market_snapshot=snapshot,
+                    allowed_symbols=allowed, market_snapshot=variant_market,
                 )
                 result = {
                     "variante": label,
+                    "candidats": allowed,
                     "proposition": decision.action,
                     "paire": decision.symbol,
                     "confiance": decision.confidence,
