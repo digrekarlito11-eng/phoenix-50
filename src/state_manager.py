@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import copy
 import os
 import tempfile
 import uuid
 import hashlib
+import math
+import re
+from decimal import Decimal, InvalidOperation
 try:
     import fcntl
 except ImportError:  # pragma: no cover - non-Linux platforms
@@ -104,6 +108,7 @@ class StateManager:
         self.lock_path = self.data_dir / "heartbeat.lock"
         self.intent_path = self.data_dir / "transaction_intent.json"
         self.simulated_orders_path = self.data_dir / "simulated_orders.json"
+        self.simulated_orders_lock_path = self.data_dir / "simulated_orders.lock"
         self.memory_path = self.data_dir / "memory.json"
         self.intellect_path = self.data_dir / "intellect.json"
 
@@ -113,7 +118,7 @@ class StateManager:
         fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                json.dump(payload, fh, indent=2, ensure_ascii=False)
+                json.dump(payload, fh, indent=2, ensure_ascii=False, allow_nan=False)
                 fh.write("\n")
                 fh.flush()
                 os.fsync(fh.fileno())
@@ -178,13 +183,48 @@ class StateManager:
             finally:
                 fh.close()
 
+    @contextmanager
+    def registry_lock(self):
+        if fcntl is None:
+            raise RuntimeError("Verrou noyau indisponible, registre DRY_RUN refusé.")
+        fh = self.simulated_orders_lock_path.open("a+", encoding="utf-8")
+        acquired = False
+        try:
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError("Un autre accès au registre DRY_RUN est actif.") from exc
+            acquired = True
+            yield
+        finally:
+            try:
+                if acquired:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            finally:
+                fh.close()
+
+    @staticmethod
+    def normalize_amount(value: Any) -> str:
+        if isinstance(value, bool) or value is None:
+            raise RuntimeError("Montant DRY_RUN invalide.")
+        try:
+            decimal = Decimal(str(value))
+        except (InvalidOperation, ValueError, TypeError) as exc:
+            raise RuntimeError("Montant DRY_RUN invalide.") from exc
+        if not decimal.is_finite() or decimal <= 0:
+            raise RuntimeError("Montant DRY_RUN invalide.")
+        normalized = format(decimal.normalize(), "f")
+        if "." in normalized:
+            normalized = normalized.rstrip("0").rstrip(".")
+        return normalized or "0"
+
     @staticmethod
     def _order_fingerprint(intent: Dict[str, Any]) -> str:
         fields = {
             "mode": intent.get("mode", "DRY_RUN"),
             "symbol": intent.get("symbol"),
             "side": intent.get("side"),
-            "requested_amount": intent.get("amount"),
+            "requested_amount": StateManager.normalize_amount(intent.get("amount")),
             "event_id": intent.get("event_id"),
             "client_order_id": intent.get("client_order_id"),
         }
@@ -199,13 +239,64 @@ class StateManager:
                 data = json.load(fh)
         except (OSError, ValueError) as exc:
             raise RuntimeError("Registre DRY_RUN illisible.") from exc
-        if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("orders"), dict):
-            raise RuntimeError("Registre DRY_RUN mal formé.")
+        self._validate_simulated_orders(data)
         return data
 
-    def save_simulated_orders(self, data: Dict[str, Any]) -> None:
+    @classmethod
+    def _validate_simulated_orders(cls, data: Dict[str, Any]) -> None:
         if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("orders"), dict):
             raise RuntimeError("Registre DRY_RUN mal formé.")
+        def finite(value: Any) -> None:
+            if isinstance(value, float) and not math.isfinite(value):
+                raise RuntimeError("Valeur non finie dans le registre DRY_RUN.")
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if "secret" in str(key).lower() or "token" in str(key).lower():
+                        raise RuntimeError("Secret interdit dans le registre DRY_RUN.")
+                    finite(item)
+            elif isinstance(value, list):
+                for item in value:
+                    finite(item)
+        finite(data)
+        fingerprint_re = re.compile(r"^[0-9a-f]{64}$")
+        for key, entry in data["orders"].items():
+            if not isinstance(key, str) or not key or not isinstance(entry, dict):
+                raise RuntimeError("Entrée DRY_RUN invalide.")
+            required = ("client_order_id", "event_id", "fingerprint", "symbol", "side",
+                        "requested_amount", "created_at_utc", "status", "result")
+            if any(field not in entry for field in required):
+                raise RuntimeError("Champ obligatoire manquant dans le registre DRY_RUN.")
+            if entry["client_order_id"] != key or not isinstance(key, str) or not key:
+                raise RuntimeError("client_order_id incohérent.")
+            if not isinstance(entry["event_id"], str) or not entry["event_id"]:
+                raise RuntimeError("event_id invalide.")
+            if not isinstance(entry["fingerprint"], str) or not fingerprint_re.fullmatch(entry["fingerprint"]):
+                raise RuntimeError("Fingerprint invalide.")
+            if not isinstance(entry["symbol"], str) or not entry["symbol"]:
+                raise RuntimeError("Symbole invalide.")
+            if entry["side"] not in ("BUY", "SELL"):
+                raise RuntimeError("Côté invalide.")
+            cls.normalize_amount(entry["requested_amount"])
+            stamp = entry["created_at_utc"]
+            if not isinstance(stamp, str) or "T" not in stamp or ("Z" not in stamp and "+" not in stamp and "-" not in stamp[10:]):
+                raise RuntimeError("Timestamp DRY_RUN invalide.")
+            try:
+                parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise RuntimeError("Timestamp DRY_RUN invalide.") from exc
+            if parsed.tzinfo is None:
+                raise RuntimeError("Timestamp DRY_RUN naïf.")
+            if entry["status"] == "PREPARED":
+                if entry["result"] is not None:
+                    raise RuntimeError("PREPARED ne peut pas contenir un résultat.")
+            elif entry["status"] == "EXECUTED":
+                if not isinstance(entry["result"], dict) or not entry["result"]:
+                    raise RuntimeError("EXECUTED exige un résultat.")
+            else:
+                raise RuntimeError("État DRY_RUN inconnu.")
+
+    def save_simulated_orders(self, data: Dict[str, Any]) -> None:
+        self._validate_simulated_orders(data)
         self._atomic_write_json(self.simulated_orders_path, data)
 
     def execute_simulated_order(self, intent: Dict[str, Any], executor) -> Dict[str, Any]:
@@ -213,31 +304,32 @@ class StateManager:
         if not isinstance(client_order_id, str) or not client_order_id:
             raise RuntimeError("client_order_id DRY_RUN manquant.")
         fingerprint = self._order_fingerprint(intent)
-        data = self.load_simulated_orders()
-        existing = data["orders"].get(client_order_id)
-        if existing is not None:
-            if existing.get("fingerprint") != fingerprint:
-                raise RuntimeError("client_order_id réutilisé avec une empreinte différente.")
-            if existing.get("status") != "EXECUTED":
-                raise RuntimeError("Exécution DRY_RUN ambiguë, rapprochement requis.")
-            return existing["result"]
-        data["orders"][client_order_id] = {
+        with self.registry_lock():
+            data = self.load_simulated_orders()
+            existing = data["orders"].get(client_order_id)
+            if existing is not None:
+                if existing.get("fingerprint") != fingerprint:
+                    raise RuntimeError("client_order_id réutilisé avec une empreinte différente.")
+                if existing.get("status") != "EXECUTED":
+                    raise RuntimeError("Exécution DRY_RUN ambiguë, rapprochement requis.")
+                return copy.deepcopy(existing["result"])
+            data["orders"][client_order_id] = {
             "client_order_id": client_order_id,
             "event_id": intent.get("event_id"),
             "fingerprint": fingerprint,
             "symbol": intent.get("symbol"),
             "side": intent.get("side"),
-            "requested_amount": intent.get("amount"),
+            "requested_amount": self.normalize_amount(intent.get("amount")),
             "result": None,
             "created_at_utc": utc_now_iso(),
             "status": "PREPARED",
-        }
-        self.save_simulated_orders(data)
-        result = executor()
-        data["orders"][client_order_id]["result"] = result
-        data["orders"][client_order_id]["status"] = "EXECUTED"
-        self.save_simulated_orders(data)
-        return result
+            }
+            self.save_simulated_orders(data)
+            result = executor()
+            data["orders"][client_order_id]["result"] = copy.deepcopy(result)
+            data["orders"][client_order_id]["status"] = "EXECUTED"
+            self.save_simulated_orders(data)
+            return copy.deepcopy(result)
 
     def save_intent(self, intent: Dict[str, Any]) -> None:
         self._atomic_write_json(self.intent_path, intent)

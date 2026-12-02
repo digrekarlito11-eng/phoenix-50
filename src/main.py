@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import copy
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
@@ -162,6 +163,15 @@ def _run_heartbeat_locked(
             "mode": "DRY_RUN",
             "timestamp_utc": utc_now_iso(),
             "status": "PREPARED",
+            "recovery_context": {
+                "state_before": copy.deepcopy(state),
+                "trades_before": copy.deepcopy(trades),
+                "symbol": symbol,
+                "side": side,
+                "amount": sm.normalize_amount(amount),
+                "event_id": event_id,
+                "client_order_id": client_order_id,
+            },
         }
         intent["fingerprint"] = sm._order_fingerprint(intent)
         sm.save_intent(intent)
