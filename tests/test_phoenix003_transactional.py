@@ -44,7 +44,7 @@ def test_expired_lock_is_recoverable_and_valid_lock_cannot_be_stolen(tmp_path):
         with pytest.raises(RuntimeError):
             with manager.heartbeat_lock():
                 pass
-    assert not manager.lock_path.exists()
+    assert manager.lock_path.exists()
 
 
 def test_lock_releases_after_exception(tmp_path):

@@ -5,8 +5,6 @@ from __future__ import annotations
 import logging
 import os
 import sys
-import hashlib
-import json
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
@@ -164,10 +162,8 @@ def _run_heartbeat_locked(
             "mode": "DRY_RUN",
             "timestamp_utc": utc_now_iso(),
             "status": "PREPARED",
-            "operation_hash": hashlib.sha256(
-                json.dumps({"symbol": symbol, "side": side, "amount": amount}, sort_keys=True).encode()
-            ).hexdigest(),
         }
+        intent["fingerprint"] = sm._order_fingerprint(intent)
         sm.save_intent(intent)
         return intent
 
@@ -264,7 +260,10 @@ def _run_heartbeat_locked(
     for symbol, (action, reason) in protected_exits.items():
         try:
             active_intent = prepare_intent(symbol, "SELL", float(positions[symbol]["quantity"]))
-            order = client.place_market_sell(symbol, float(positions[symbol]["quantity"]))
+            order = sm.execute_simulated_order(
+                active_intent,
+                lambda: client.place_market_sell(symbol, float(positions[symbol]["quantity"])),
+            )
             active_intent["status"] = "SUBMITTED"
             active_intent["exchange_order_id"] = order.get("id")
             sm.save_intent(active_intent)
@@ -376,7 +375,10 @@ def _run_heartbeat_locked(
 
     if verdict.approved and decision.action == "BUY":
         active_intent = prepare_intent(decision.symbol, "BUY", verdict.adjusted_usdt_amount)
-        order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
+        order = sm.execute_simulated_order(
+            active_intent,
+            lambda: client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount),
+        )
         active_intent["status"] = "SUBMITTED"
         active_intent["exchange_order_id"] = order.get("id")
         sm.save_intent(active_intent)
@@ -418,7 +420,10 @@ def _run_heartbeat_locked(
     elif verdict.approved and decision.action == "SELL":
         pos = positions[decision.symbol]
         active_intent = prepare_intent(decision.symbol, "SELL", float(pos["quantity"]))
-        order = client.place_market_sell(decision.symbol, float(pos["quantity"]))
+        order = sm.execute_simulated_order(
+            active_intent,
+            lambda: client.place_market_sell(decision.symbol, float(pos["quantity"])),
+        )
         active_intent["status"] = "SUBMITTED"
         active_intent["exchange_order_id"] = order.get("id")
         sm.save_intent(active_intent)
