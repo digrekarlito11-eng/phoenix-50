@@ -150,19 +150,27 @@ class StateManager:
                 checkpoint = json.load(fh)
         except FileNotFoundError:
             return
-        if not isinstance(checkpoint, dict) or not isinstance(checkpoint.get("state"), dict) or not isinstance(checkpoint.get("trades"), list):
+        if not isinstance(checkpoint, dict) or checkpoint.get("version") != 1 or not isinstance(checkpoint.get("state"), dict) or not isinstance(checkpoint.get("trades"), list):
             raise RuntimeError("Checkpoint transactionnel invalide.")
         event_id = checkpoint.get("event_id")
         if not isinstance(event_id, str) or not event_id:
             raise RuntimeError("Checkpoint sans event_id.")
         if not any(isinstance(t, dict) and t.get("event_id") == event_id for t in checkpoint["trades"]):
             raise RuntimeError("Checkpoint sans preuve de trade pour event_id.")
+        expected_hash = checkpoint.get("snapshot_sha256")
+        canonical = json.dumps({"state": checkpoint["state"], "trades": checkpoint["trades"]}, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
+        if not isinstance(expected_hash, str) or hashlib.sha256(canonical).hexdigest() != expected_hash:
+            raise RuntimeError("Empreinte checkpoint invalide.")
         self.save_trades(checkpoint["trades"])
         self.save_state(checkpoint["state"])
         # Verify both durable files before deleting the recovery evidence.
         persisted = self.load_trades()
         if not any(t.get("event_id") == event_id for t in persisted):
             raise RuntimeError("Vérification checkpoint échouée.")
+        with self.state_path.open(encoding="utf-8") as fh:
+            persisted_state = json.load(fh)
+        if persisted_state != checkpoint["state"] or persisted != checkpoint["trades"]:
+            raise RuntimeError("Divergence checkpoint après application.")
         self.pending_trade_path.unlink()
 
     @contextmanager
@@ -432,7 +440,10 @@ class StateManager:
             trades[-1].setdefault("event_id", event_id)
         if not isinstance(event_id, str) or not any(t.get("event_id") == event_id for t in trades):
             raise RuntimeError("Checkpoint sans événement de transaction.")
-        self._atomic_write_json(self.pending_trade_path, {"version": 1, "event_id": event_id, "state": state, "trades": trades})
+        snapshot = {"state": copy.deepcopy(state), "trades": copy.deepcopy(trades)}
+        canonical = json.dumps(snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
+        payload = {"version": 1, "event_id": event_id, "client_order_id": None, "fingerprint": None, **snapshot, "snapshot_sha256": hashlib.sha256(canonical).hexdigest()}
+        self._atomic_write_json(self.pending_trade_path, payload)
         self.recover_trade_checkpoint()
 
     def load_state(self) -> Dict[str, Any]:
