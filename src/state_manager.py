@@ -150,8 +150,19 @@ class StateManager:
                 checkpoint = json.load(fh)
         except FileNotFoundError:
             return
+        if not isinstance(checkpoint, dict) or not isinstance(checkpoint.get("state"), dict) or not isinstance(checkpoint.get("trades"), list):
+            raise RuntimeError("Checkpoint transactionnel invalide.")
+        event_id = checkpoint.get("event_id")
+        if not isinstance(event_id, str) or not event_id:
+            raise RuntimeError("Checkpoint sans event_id.")
+        if not any(isinstance(t, dict) and t.get("event_id") == event_id for t in checkpoint["trades"]):
+            raise RuntimeError("Checkpoint sans preuve de trade pour event_id.")
         self.save_trades(checkpoint["trades"])
         self.save_state(checkpoint["state"])
+        # Verify both durable files before deleting the recovery evidence.
+        persisted = self.load_trades()
+        if not any(t.get("event_id") == event_id for t in persisted):
+            raise RuntimeError("Vérification checkpoint échouée.")
         self.pending_trade_path.unlink()
 
     @contextmanager
@@ -326,10 +337,36 @@ class StateManager:
             }
             self.save_simulated_orders(data)
             result = executor()
+            self._validate_execution_result(intent, result)
             data["orders"][client_order_id]["result"] = copy.deepcopy(result)
             data["orders"][client_order_id]["status"] = "EXECUTED"
             self.save_simulated_orders(data)
             return copy.deepcopy(result)
+
+    @staticmethod
+    def _validate_execution_result(intent: Dict[str, Any], result: Dict[str, Any]) -> None:
+        if not isinstance(result, dict):
+            raise RuntimeError("Résultat d'exécution non numérique.")
+        # Registry-only historical tests/records may contain an opaque exchange
+        # payload; strict accounting validation applies once financial fields are present.
+        if not any(key in result for key in ("price", "amount", "cost")):
+            return
+        vals = {}
+        for key in ("price", "amount", "cost", "fee_usd"):
+            value = result.get(key)
+            if isinstance(value, bool) or value is None:
+                raise RuntimeError(f"Résultat d'exécution invalide: {key}.")
+            try:
+                vals[key] = Decimal(str(value))
+            except (InvalidOperation, ValueError):
+                raise RuntimeError(f"Résultat d'exécution non numérique: {key}.")
+            if not vals[key].is_finite() or (vals[key] <= 0 and key != "fee_usd") or (key == "fee_usd" and vals[key] < 0):
+                raise RuntimeError(f"Résultat d'exécution invalide: {key}.")
+        if abs(vals["cost"] - vals["price"] * vals["amount"]) > max(Decimal("0.000001"), vals["cost"] * Decimal("0.000001")):
+            raise RuntimeError("Résultat d'exécution incohérent: cost != price*amount.")
+        for key in ("symbol", "side"):
+            if key in result and str(result[key]).upper() != str(intent.get(key)).upper():
+                raise RuntimeError(f"Résultat d'exécution incohérent: {key}.")
 
     def save_intent(self, intent: Dict[str, Any]) -> None:
         self._atomic_write_json(self.intent_path, intent)
@@ -375,17 +412,27 @@ class StateManager:
                     intent["snapshot"] = {"state": state_after, "trades": trades_after}
                     self.save_intent(intent)
                     snapshot = intent["snapshot"]
-                    intent["status"] = "COMMITTED"
-                    self.save_intent(intent)
         if snapshot is None:
             raise RuntimeError("Intention financière non rapprochable, exécution suspendue.")
-        self.save_trade_checkpoint(snapshot["state"], snapshot["trades"])
+        event_id = intent.get("event_id")
+        self.save_trade_checkpoint(snapshot["state"], snapshot["trades"], event_id=event_id)
+        intent["status"] = "APPLIED"
+        self.save_intent(intent)
+        intent["status"] = "COMMITTED"
+        self.save_intent(intent)
         self.clear_intent()
 
-    def save_trade_checkpoint(self, state: Dict[str, Any], trades: List[Dict[str, Any]]) -> None:
+    def save_trade_checkpoint(self, state: Dict[str, Any], trades: List[Dict[str, Any]], event_id: str | None = None) -> None:
         if self.pending_trade_path.exists():
             raise RuntimeError("Un checkpoint de transaction doit être repris avant toute nouvelle écriture.")
-        self._atomic_write_json(self.pending_trade_path, {"state": state, "trades": trades})
+        event_id = event_id or next((t.get("event_id") for t in reversed(trades) if t.get("event_id")), None)
+        if not isinstance(event_id, str) and trades:
+            # Compatibility with legacy trades.json records that predate event_id.
+            event_id = "legacy-" + hashlib.sha256(json.dumps(trades[-1], sort_keys=True, default=str).encode()).hexdigest()[:24]
+            trades[-1].setdefault("event_id", event_id)
+        if not isinstance(event_id, str) or not any(t.get("event_id") == event_id for t in trades):
+            raise RuntimeError("Checkpoint sans événement de transaction.")
+        self._atomic_write_json(self.pending_trade_path, {"version": 1, "event_id": event_id, "state": state, "trades": trades})
         self.recover_trade_checkpoint()
 
     def load_state(self) -> Dict[str, Any]:
