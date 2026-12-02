@@ -2,8 +2,8 @@ name: PHOENIX-50 Heartbeat
 
 on:
   schedule:
-    # Battement de cœur toutes les 15 minutes (le sommeil adaptatif de l'agent filtre les réveils inutiles)
-    - cron: "7,22,37,52 * * * *"
+    # Run at :07 on even hours, with a recovery check 30 minutes later.
+    - cron: "7,37 */2 * * *"
   workflow_dispatch:
     inputs:
       force_wakeup:
@@ -21,35 +21,66 @@ concurrency:
 
 jobs:
   heartbeat:
-    # ==========================================================================
-    # COMPATIBILITÉ BINANCE (HTTP 451) :
-    # Par défaut sur ubuntu-latest (utilisez le secret BINANCE_PROXY_URL si IP US).
-    # Pour basculer sur un VPS Europe ou PC local (voir scripts/setup_runner.sh),
-    # remplacez simplement la ligne ci-dessous par : runs-on: self-hosted
-    # ==========================================================================
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
+      - name: Checkout latest branch state
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Check whether this slot needs a cycle
+        id: cadence
+        run: |
+          python - <<'PYTHON'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          state = json.loads(Path("data/state.json").read_text())
+          last = state.get("last_heartbeat_utc") or ""
+          scheduled = os.environ["GITHUB_EVENT_NAME"] == "schedule"
+          due = True
+          if scheduled:
+              now = datetime.now(timezone.utc)
+              # Shift by seven minutes so the slot opens when the primary cron is due.
+              shifted = now - timedelta(minutes=7)
+              slot = shifted.replace(hour=shifted.hour // 2 * 2, minute=7, second=0, microsecond=0)
+              if state.get("status") == "DEAD":
+                  due = False
+                  print("Cycle ignoré : la simulation a atteint son état terminal.")
+              elif last and datetime.fromisoformat(last.replace("Z", "+00:00")) >= slot:
+                  due = False
+                  print(f"Cycle déjà enregistré pour le créneau {slot.isoformat()} : {last}.")
+              else:
+                  print(f"Cycle attendu pour le créneau {slot.isoformat()}, dernier succès : {last or 'aucun'}.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              print(f"run={'true' if due else 'false'}", file=out)
+              print(f"previous_heartbeat={last}", file=out)
+          PYTHON
 
       - name: Setup Python 3.12
+        if: steps.cadence.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Install dependencies
+        if: steps.cadence.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Install optional Yahoo Finance client
-        if: vars.YAHOO_MACRO_ENABLED == '1'
+        if: steps.cadence.outputs.run == 'true' && vars.YAHOO_MACRO_ENABLED == '1'
         run: pip install 'yfinance>=0.2.65,<2' || echo 'Yahoo Finance unavailable'
 
       - name: Run PHOENIX-50 Heartbeat
         id: heartbeat
+        if: steps.cadence.outputs.run == 'true'
         env:
-          TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
+          TRADING_MODE: DRY_RUN
           BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
           BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
           BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
@@ -63,7 +94,7 @@ jobs:
           GITHUB_WORKFLOW_ID: heartbeat.yml
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FORCE_WAKEUP: ${{ github.event.inputs.force_wakeup || '0' }}
+          FORCE_WAKEUP: ${{ github.event_name == 'schedule' && '1' || inputs.force_wakeup || '0' }}
         run: python -m src.main
 
       - name: Commit & Push Updated State
@@ -78,3 +109,25 @@ jobs:
           else
             echo "Aucun changement d'état à commiter."
           fi
+
+      - name: Verify that a complete cycle was saved
+        if: github.event_name == 'schedule' && steps.heartbeat.outcome == 'success'
+        env:
+          PREVIOUS_HEARTBEAT: ${{ steps.cadence.outputs.previous_heartbeat }}
+        run: |
+          python - <<'PYTHON'
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+
+          state = json.loads(Path("data/state.json").read_text())
+          last = state.get("last_heartbeat_utc")
+          previous = os.environ["PREVIOUS_HEARTBEAT"]
+          if state.get("status") == "DEAD":
+              print("État terminal enregistré.")
+          elif not last or (previous and datetime.fromisoformat(last) <= datetime.fromisoformat(previous)):
+              raise SystemExit("Heartbeat incomplet : la date du dernier cycle réussi n'a pas avancé.")
+          else:
+              print(f"Cycle complet enregistré : {last}.")
+          PYTHON
