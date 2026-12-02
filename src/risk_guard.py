@@ -76,7 +76,8 @@ class RiskGuard:
                     ),
                 )
 
-            unique_closed = self._unique_closed_trades(trades)
+            valid_trades = [t for t in trades if self._valid_historical_trade(t, now)]
+            unique_closed = self._unique_closed_trades(valid_trades)
             if self._loss_sum(unique_closed, now - timedelta(hours=24), now) >= 0.75:
                 return GuardVerdict(False, "VETO : suspension des achats, pertes réalisées sur 24 h >= 0,75 USD.")
             if self._loss_sum(unique_closed, now - timedelta(days=7), now) >= 1.50:
@@ -89,7 +90,6 @@ class RiskGuard:
             if not isfinite(equity) or not isfinite(peak) or equity < 0 or peak <= 0:
                 return GuardVerdict(False, "VETO : sommet ou portefeuille invalide.")
             peak = max(peak, equity)
-            state["historical_highest_equity_usd"] = round(peak, 4)
             if equity <= peak * 0.95:
                 return GuardVerdict(False, "VETO : suspension des achats, drawdown du portefeuille >= 5 %.")
 
@@ -128,7 +128,9 @@ class RiskGuard:
                 )
 
             # 4. Cooldown de 2h après 2 pertes consécutives
-            closed_with_pnl = [t for t in trades if t.get("realized_pnl_usd") is not None]
+            closed_with_pnl = [
+                t for t in valid_trades if t.get("realized_pnl_usd") is not None
+            ]
             if len(closed_with_pnl) >= self.config.consecutive_losses_cooldown_threshold:
                 last_n = closed_with_pnl[-self.config.consecutive_losses_cooldown_threshold :]
                 if all(float(t["realized_pnl_usd"]) < 0 for t in last_n):
@@ -225,14 +227,27 @@ class RiskGuard:
         for trade in trades:
             if trade.get("realized_pnl_usd") is None:
                 continue
-            key = trade.get("trade_id") or trade.get("order_id") or trade.get("id")
-            if key is None:
-                key = (trade.get("timestamp"), trade.get("symbol"), trade.get("action"), trade.get("quantity"), trade.get("realized_pnl_usd"))
+            key = trade.get("event_id") or trade.get("trade_id")
+            if key is None or str(key).strip() == "":
+                result.append(trade)
+                continue
+            key = str(key)
             if key in seen:
                 continue
             seen.add(key)
             result.append(trade)
         return result
+
+    @staticmethod
+    def _valid_historical_trade(trade: Dict[str, Any], now: datetime) -> bool:
+        stamp = _parse_iso_utc(trade.get("timestamp", ""))
+        raw = trade.get("timestamp", "")
+        if stamp is None or not isinstance(raw, str) or "T" not in raw:
+            return False
+        # Aware timestamps retain an explicit UTC offset or Z.
+        if raw.endswith("Z") is False and "+" not in raw and "-" not in raw[10:]:
+            return False
+        return stamp <= now
 
     @staticmethod
     def _loss_sum(trades: List[Dict[str, Any]], start: datetime, end: datetime) -> float:
