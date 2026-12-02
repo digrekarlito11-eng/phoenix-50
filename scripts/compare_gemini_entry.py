@@ -1,0 +1,108 @@
+"""Compare deux décisions sur un instantané Binance, sans envoyer d'ordre."""
+
+import json
+import logging
+from dataclasses import replace
+
+from src.binance_client import BinanceSpotClient
+from src.brain import PhoenixBrain
+from src.config import load_config
+from src.intel_gatherer import collect_intel_snapshot
+from src.market_data import collect_market_snapshot
+from src.market_scanner import scan_binance_spot_market
+from src.risk_guard import RiskGuard
+from src.state_manager import StateManager
+
+
+class CandidateFirstBrain(PhoenixBrain):
+    def _build_system_prompt(self, state, intellect=None):
+        return super()._build_system_prompt(state, intellect) + (
+            "\nAvant de décider, identifie la meilleure paire parmi les candidates et évalue sa propre "
+            "structure technique (15m, 1h, 4h), son volume et son spread. Traite le Fear & Greed "
+            "comme un contexte, jamais comme un veto automatique. Si aucun achat n'est justifié, "
+            "nomme la meilleure paire et explique le signal concret qui invalide son entrée. "
+            "Un HOLD reste valide et aucun achat n'est imposé. Garde les règles de risque existantes."
+        )
+
+
+def main():
+    logging.disable(logging.CRITICAL)
+    stage = "configuration"
+    try:
+        config = replace(
+            load_config(),
+            trading_mode="DRY_RUN",
+            binance_api_key="",
+            binance_api_secret="",
+            gemini_web_api_key="",
+            gemini_web_search_enabled=False,
+            scanner_top_n=6,
+        )
+        if not config.gemini_api_key:
+            print("Configuration Gemini manquante.")
+            return 1
+
+        stage = "lecture du portefeuille simulé"
+        manager = StateManager(config.data_dir, config.initial_capital_usd)
+        state = manager.load_state()
+        if state.get("trading_mode") != "DRY_RUN":
+            print("Le portefeuille de référence doit provenir de la simulation.")
+            return 1
+        trades = manager.load_trades()
+        memory = manager.load_memory()
+        intellect = manager.load_intellect()
+
+        stage = "marché Binance"
+        client = BinanceSpotClient(config)
+        scan = scan_binance_spot_market(client, config, state["positions"])
+        symbols = scan["selected_symbols"] or list(config.whitelist_symbols)
+        snapshot = collect_market_snapshot(client, config, symbols)
+        print(json.dumps({
+            "mode": config.trading_mode,
+            "scan_utc": scan["scanned_at_utc"],
+            "total_filtered": scan["stats"]["liquid_filtered"],
+            "symbols": symbols,
+            "fear_and_greed": snapshot["fear_and_greed"],
+        }, ensure_ascii=False), flush=True)
+
+        stage = "contexte des deux décisions"
+        intel = collect_intel_snapshot(config, symbols, intellect.get("last_intel_summary"))
+        guard = RiskGuard(config)
+        for label, brain_class in (("référence", PhoenixBrain), ("meilleure paire d'abord", CandidateFirstBrain)):
+            stage = f"Gemini ({label})"
+            decision, usage = brain_class(config).decide(state, snapshot, memory, intel, intellect)
+            stage = f"garde-fou et exécution simulée ({label})"
+            min_notional = 0.0
+            if decision.action != "HOLD" and (
+                decision.symbol in symbols or decision.symbol in state["positions"]
+            ):
+                min_notional = client.get_symbol_filters(decision.symbol)["min_notional"]
+            verdict = guard.evaluate(
+                decision, state, trades, min_notional,
+                allowed_symbols=symbols, market_snapshot=snapshot,
+            )
+            result = {
+                "variante": label,
+                "proposition": decision.action,
+                "paire": decision.symbol,
+                "confiance": decision.confidence,
+                "raison": decision.reasoning,
+                "garde_fou": verdict.reason,
+                "tokens": usage.total_tokens,
+            }
+            if verdict.approved and decision.action == "BUY":
+                order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
+                result["achat_simulé"] = {
+                    "montant_usdt": order["cost"],
+                    "prix": order["price"],
+                    "frais_usdt": order["fee_usd"],
+                }
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+    except Exception as exc:
+        print(f"Échec à l'étape {stage} ({type(exc).__name__}).", flush=True)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

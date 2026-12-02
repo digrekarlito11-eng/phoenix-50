@@ -1,0 +1,29 @@
+name: Binance Gemini entry comparison
+
+on:
+  push:
+    branches: [diagnostic/binance-gemini-comparison]
+    paths: [.github/workflows/binance-gemini-comparison.yml, scripts/compare_gemini_entry.py]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Compare Gemini decisions on the same market snapshot
+        env:
+          TRADING_MODE: DRY_RUN
+          BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: python -m scripts.compare_gemini_entry
