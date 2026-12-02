@@ -151,7 +151,12 @@ def _run_heartbeat_locked(
 
     active_intent: Optional[Dict[str, Any]] = None
 
-    def prepare_intent(symbol: str, side: str, amount: float) -> Dict[str, Any]:
+    def prepare_intent(
+        symbol: str,
+        side: str,
+        amount: float,
+        recovery_context: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
         event_id = uuid.uuid4().hex
         client_order_id = "phoenix-" + event_id
         intent = {
@@ -173,6 +178,8 @@ def _run_heartbeat_locked(
                 "client_order_id": client_order_id,
             },
         }
+        if recovery_context:
+            intent["recovery_context"].update(copy.deepcopy(recovery_context))
         intent["fingerprint"] = sm._order_fingerprint(intent)
         sm.save_intent(intent)
         return intent
@@ -269,7 +276,10 @@ def _run_heartbeat_locked(
     failed_exits = []
     for symbol, (action, reason) in protected_exits.items():
         try:
-            active_intent = prepare_intent(symbol, "SELL", float(positions[symbol]["quantity"]))
+            active_intent = prepare_intent(
+                symbol, "SELL", float(positions[symbol]["quantity"]),
+                {"trade_template": {"reasoning": reason}},
+            )
             order = sm.execute_simulated_order(
                 active_intent,
                 lambda: client.place_market_sell(symbol, float(positions[symbol]["quantity"])),
@@ -384,7 +394,26 @@ def _run_heartbeat_locked(
     executed_action = "HOLD"
 
     if verdict.approved and decision.action == "BUY":
-        active_intent = prepare_intent(decision.symbol, "BUY", verdict.adjusted_usdt_amount)
+        active_intent = prepare_intent(
+            decision.symbol,
+            "BUY",
+            verdict.adjusted_usdt_amount,
+            {
+                "position_template": {
+                    "base": decision.symbol.split("/")[0],
+                    "opened_at_utc": utc_now_iso(),
+                    "stop_loss_pct": verdict.clamped_stop_loss_pct,
+                    "take_profit_pct": verdict.clamped_take_profit_pct,
+                },
+                "trade_template": {
+                    "stop_loss_pct": verdict.clamped_stop_loss_pct,
+                    "take_profit_pct": verdict.clamped_take_profit_pct,
+                    "confidence": decision.confidence,
+                    "realized_pnl_usd": None,
+                    "reasoning": decision.reasoning,
+                },
+            },
+        )
         order = sm.execute_simulated_order(
             active_intent,
             lambda: client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount),
@@ -429,7 +458,12 @@ def _run_heartbeat_locked(
 
     elif verdict.approved and decision.action == "SELL":
         pos = positions[decision.symbol]
-        active_intent = prepare_intent(decision.symbol, "SELL", float(pos["quantity"]))
+        active_intent = prepare_intent(
+            decision.symbol,
+            "SELL",
+            float(pos["quantity"]),
+            {"trade_template": {"reasoning": decision.reasoning, "confidence": decision.confidence}},
+        )
         order = sm.execute_simulated_order(
             active_intent,
             lambda: client.place_market_sell(decision.symbol, float(pos["quantity"])),
