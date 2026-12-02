@@ -251,6 +251,7 @@ def run_heartbeat(
         min_notional=symbol_min_notional,
         now_utc=now_utc,
         allowed_symbols=selected_symbols,
+        market_snapshot=market_snapshot,
     )
     executed_action = "HOLD"
 
