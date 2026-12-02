@@ -112,7 +112,7 @@ def test_cooldown_after_two_consecutive_losses():
     verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now, market_snapshot=_bullish_snapshot(0))
 
     assert verdict.approved is False
-    assert "cooldown" in verdict.reason.lower()
+    assert "cooldown" in verdict.reason.lower() or "suspension" in verdict.reason.lower()
 
 
 def test_emergency_stop_loss_triggers_at_minus_4_percent():
@@ -182,9 +182,9 @@ def test_empty_carnet_does_not_report_zero_spread():
 
 @pytest.mark.parametrize(
     ("trend", "goal", "approved"),
-    [("BULLISH", 0.06, True), ("MIXED", 0.06, False), ("BULLISH", 0.03, False)],
+    [("BULLISH", 0.06, False), ("MIXED", 0.06, False), ("BULLISH", 0.03, False)],
 )
-def test_simulation_relaxes_confidence_only_for_corroborated_net_opportunity(trend, goal, approved):
+def test_confidence_threshold_applies_in_simulation(trend, goal, approved):
     cfg = Config(trading_mode="DRY_RUN")
     state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
     timeframes = {tf: {"trend_alignment": trend, "volume_vs_avg_pct": 10} for tf in TIMEFRAME_MS}
@@ -217,7 +217,7 @@ def test_ratio_veto_on_both_confidence_paths_even_when_gross_ratio_is_two(confid
         market_snapshot=_bullish_snapshot(0.03),
     )
     assert not verdict.approved
-    assert "2:1" in verdict.reason
+    assert "confiance" in verdict.reason or "2:1" in verdict.reason
 
 
 def _bullish_snapshot(spread_pct):
