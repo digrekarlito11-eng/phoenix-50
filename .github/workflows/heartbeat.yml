@@ -3,7 +3,7 @@ name: PHOENIX-50 Heartbeat
 on:
   schedule:
     # Battement de cœur toutes les 15 minutes (le sommeil adaptatif de l'agent filtre les réveils inutiles)
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       force_wakeup:
