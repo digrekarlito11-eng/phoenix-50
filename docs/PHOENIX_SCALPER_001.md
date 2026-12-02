@@ -1,0 +1,2 @@
+ # PHOENIX-SCALPER-001
+Prototype isolé, quatre signaux sur clôtures fournies par appelant. Aucun ordre ni réseau. Seuils provisoires: 21 clôtures, âge <=90s, spread <=10 bps, frais 10 bps/côté, slippage 2 bps/côté. Scores heuristiques, pas des prévisions de rendement. LONG_CANDIDATE ou WAIT uniquement. Tests locaux du prototype: 10/10; CI et suites historiques non exécutées. Reproduire: cd scalper_research && python -m unittest -v test_engine. Adaptateurs, horodatages vérifiés, multi-timeframe, sorties, portefeuille, backtest et risque restent à développer. NO-GO réel.
