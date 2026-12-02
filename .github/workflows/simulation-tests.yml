@@ -1,6 +1,8 @@
 name: PHOENIX-50 simulation tests
 
 on:
+  push:
+    branches: [development/binance-live-readiness]
   pull_request:
     branches: [main]
     paths:
