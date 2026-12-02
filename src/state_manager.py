@@ -354,6 +354,29 @@ class StateManager:
             self.clear_intent()
             return
         snapshot = intent.get("snapshot")
+        if snapshot is None and intent.get("status") in ("PREPARED", "SUBMITTED"):
+            context = intent.get("recovery_context")
+            if context is not None:
+                registry = self.load_simulated_orders()
+                entry = registry["orders"].get(intent.get("client_order_id"))
+                if entry and entry.get("status") == "EXECUTED":
+                    if entry.get("fingerprint") != intent.get("fingerprint"):
+                        raise RuntimeError("Fingerprint intention-registre incohérent.")
+                    from src.transaction_recovery import reduce_transaction
+
+                    state_before = context.get("state_before")
+                    trades_before = context.get("trades_before")
+                    if not isinstance(state_before, dict) or not isinstance(trades_before, list):
+                        raise RuntimeError("Contexte de reprise incomplet.")
+                    state_after, trades_after, _ = reduce_transaction(
+                        state_before, trades_before, intent, entry["result"]
+                    )
+                    intent["status"] = "CONFIRMED"
+                    intent["snapshot"] = {"state": state_after, "trades": trades_after}
+                    self.save_intent(intent)
+                    snapshot = intent["snapshot"]
+                    intent["status"] = "COMMITTED"
+                    self.save_intent(intent)
         if snapshot is None:
             raise RuntimeError("Intention financière non rapprochable, exécution suspendue.")
         self.save_trade_checkpoint(snapshot["state"], snapshot["trades"])
