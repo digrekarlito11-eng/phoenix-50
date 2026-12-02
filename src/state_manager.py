@@ -21,6 +21,7 @@ def default_state(initial_capital_usd: float = 50.0) -> Dict[str, Any]:
         "status": "ALIVE",
         "initial_capital_usd": round(initial_capital_usd, 4),
         "real_binance_equity_usd": round(initial_capital_usd, 4),
+        "historical_highest_equity_usd": round(initial_capital_usd, 4),
         "usdt_free_usd": round(initial_capital_usd, 4),
         "positions": {},
         "cumulative_api_and_metabolism_cost_usd": 0.0,
@@ -150,7 +151,16 @@ class StateManager:
             self.save_state(state)
             return state
         with self.state_path.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+            state = json.load(fh)
+        changed = False
+        if "historical_highest_equity_usd" not in state:
+            values = [state.get("real_binance_equity_usd", self.initial_capital_usd)]
+            values.extend(item.get("equity_usd", 0) for item in state.get("equity_history", []))
+            state["historical_highest_equity_usd"] = round(max(float(v or 0) for v in values), 4)
+            changed = True
+        if changed:
+            self.save_state(state)
+        return state
 
     def save_state(self, state: Dict[str, Any]) -> None:
         self._atomic_write_json(self.state_path, state)

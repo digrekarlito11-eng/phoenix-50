@@ -123,6 +123,9 @@ def run_heartbeat(
     state["positions"] = positions
     state["real_binance_equity_usd"] = real_equity
     state["usdt_free_usd"] = usdt_free
+    state["historical_highest_equity_usd"] = round(
+        max(float(state.get("historical_highest_equity_usd", real_equity)), real_equity), 4
+    )
     if state.get("status") == "LIQUIDATION_PENDING":
         result = survival.execute_euthanasia(state, trades, memory, state["death_reason"], client, ai_brain)
         return int(result["status"] == "LIQUIDATION_PENDING")
@@ -167,6 +170,7 @@ def run_heartbeat(
         else:
             del positions[symbol]
         trade = {
+            "trade_id": order.get("id"),
             "timestamp": utc_now_iso(),
             "symbol": symbol,
             "action": action,
@@ -334,6 +338,7 @@ def run_heartbeat(
             "stop_loss_order_id": sl_order["id"] if sl_order else None,
         }
         trade_record = {
+            "trade_id": order.get("id"),
             "timestamp": utc_now_iso(),
             "symbol": decision.symbol,
             "action": "BUY",

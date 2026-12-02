@@ -76,6 +76,23 @@ class RiskGuard:
                     ),
                 )
 
+            unique_closed = self._unique_closed_trades(trades)
+            if self._loss_sum(unique_closed, now - timedelta(hours=24), now) >= 0.75:
+                return GuardVerdict(False, "VETO : suspension des achats, pertes réalisées sur 24 h >= 0,75 USD.")
+            if self._loss_sum(unique_closed, now - timedelta(days=7), now) >= 1.50:
+                return GuardVerdict(False, "VETO : suspension des achats, pertes réalisées sur 7 jours >= 1,50 USD.")
+            try:
+                equity = float(state.get("real_binance_equity_usd"))
+                peak = float(state.get("historical_highest_equity_usd", equity))
+            except (TypeError, ValueError):
+                return GuardVerdict(False, "VETO : sommet ou portefeuille invalide.")
+            if not isfinite(equity) or not isfinite(peak) or equity < 0 or peak <= 0:
+                return GuardVerdict(False, "VETO : sommet ou portefeuille invalide.")
+            peak = max(peak, equity)
+            state["historical_highest_equity_usd"] = round(peak, 4)
+            if equity <= peak * 0.95:
+                return GuardVerdict(False, "VETO : suspension des achats, drawdown du portefeuille >= 5 %.")
+
             if market_snapshot is None:
                 return GuardVerdict(approved=False, reason="VETO : données de marché indisponibles.")
             asset = market_snapshot.get("assets", {}).get(decision.symbol, {})
@@ -140,17 +157,8 @@ class RiskGuard:
             )
             clamped_tp = round(max(decision.take_profit_pct, self.config.min_take_profit_pct), 4)
 
-            # Exception simulée au seuil IA si le signal est corroboré par trois horizons.
-            relaxed = decision.confidence < self.config.min_confidence
-            if relaxed:
-                supported = (
-                    not self.config.is_live
-                    and decision.confidence >= 0.60
-                    and all(timeframes.get(tf, {}).get("trend_alignment") == "BULLISH" for tf in TIMEFRAME_MS)
-                    and timeframes["15m"].get("volume_vs_avg_pct", 0) > 0
-                )
-                if not supported:
-                    return GuardVerdict(approved=False, reason="VETO : confiance insuffisante sans signal corroboré.")
+            if not isfinite(decision.confidence) or decision.confidence < self.config.min_confidence:
+                return GuardVerdict(approved=False, reason="VETO : confiance insuffisante.")
 
             # Coût estimé par unité de notionnel : spread et frais aller-retour.
             # Au stop, les frais de sortie sont budgétés sur le notionnel initial.
@@ -190,8 +198,7 @@ class RiskGuard:
             return GuardVerdict(
                 approved=True,
                 reason=(
-                    "BUY approuvé sur signal corroboré en simulation."
-                    if relaxed else "BUY approuvé par RiskGuard."
+                    "BUY approuvé par RiskGuard."
                 ),
                 adjusted_usdt_amount=adjusted_amount,
                 clamped_stop_loss_pct=clamped_sl,
@@ -210,6 +217,37 @@ class RiskGuard:
             return GuardVerdict(approved=True, reason="SELL approuvé par RiskGuard.")
 
         return GuardVerdict(approved=False, reason=f"VETO : action inconnue {decision.action}.")
+
+    @staticmethod
+    def _unique_closed_trades(trades: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        seen = set()
+        result = []
+        for trade in trades:
+            if trade.get("realized_pnl_usd") is None:
+                continue
+            key = trade.get("trade_id") or trade.get("order_id") or trade.get("id")
+            if key is None:
+                key = (trade.get("timestamp"), trade.get("symbol"), trade.get("action"), trade.get("quantity"), trade.get("realized_pnl_usd"))
+            if key in seen:
+                continue
+            seen.add(key)
+            result.append(trade)
+        return result
+
+    @staticmethod
+    def _loss_sum(trades: List[Dict[str, Any]], start: datetime, end: datetime) -> float:
+        total = 0.0
+        for trade in trades:
+            stamp = _parse_iso_utc(trade.get("timestamp", ""))
+            if stamp is None or not start <= stamp <= end:
+                continue
+            try:
+                pnl = float(trade["realized_pnl_usd"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if isfinite(pnl) and pnl < 0:
+                total += -pnl
+        return round(total, 8)
 
     def check_emergency_stop_losses(
         self,
