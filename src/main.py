@@ -202,8 +202,10 @@ def _run_heartbeat_locked(
             active_intent["snapshot"] = {"state": state, "trades": [*trades, trade]}
             sm.save_intent(active_intent)
         trades = [*trades, trade]
-        sm.save_trade_checkpoint(state, trades)
+        sm.save_trade_checkpoint(state, trades, event_id=trade.get("event_id"))
         if active_intent is not None:
+            active_intent["status"] = "APPLIED"
+            sm.save_intent(active_intent)
             active_intent["status"] = "COMMITTED"
             sm.save_intent(active_intent)
             sm.clear_intent()
@@ -224,11 +226,13 @@ def _run_heartbeat_locked(
         if not 0 < filled <= quantity:
             raise ValueError(f"Quantité simulée incohérente pour {symbol}.")
         entry_price = float(position.get("entry_price") or order["price"])
-        entry_fee = float(position.get("entry_fee_usd", 0.0))
+        entry_fee = float(position.get("entry_fee_remaining_usd", position.get("entry_fee_usd", 0.0)))
+        fee_for_fill = entry_fee if abs(filled - quantity) <= 1e-12 else entry_fee * filled / quantity
         left = round(quantity - filled, 12)
         if left > 0:
             position.update(quantity=left, value_usd=left * position["price_usd"],
-                            entry_fee_usd=entry_fee * left / quantity)
+                            entry_fee_remaining_usd=max(0.0, entry_fee - fee_for_fill),
+                            entry_fee_usd=max(0.0, entry_fee - fee_for_fill))
         else:
             del positions[symbol]
         trade = {
@@ -242,7 +246,7 @@ def _run_heartbeat_locked(
             "cost_usd": order["cost"],
             "fee_usd": order["fee_usd"],
             "realized_pnl_usd": round(
-                order["cost"] - entry_price * filled - order["fee_usd"] - entry_fee * filled / quantity, 6
+                order["cost"] - entry_price * filled - order["fee_usd"] - fee_for_fill, 6
             ),
             "mode": cfg.trading_mode,
             "reasoning": reason,
@@ -432,6 +436,7 @@ def _run_heartbeat_locked(
             "value_usd": order["cost"],
             "entry_price": order["price"],
             "entry_fee_usd": order["fee_usd"],
+            "entry_fee_remaining_usd": order["fee_usd"],
             "stop_loss_pct": verdict.clamped_stop_loss_pct,
             "take_profit_pct": verdict.clamped_take_profit_pct,
             "stop_loss_order_id": sl_order["id"] if sl_order else None,
