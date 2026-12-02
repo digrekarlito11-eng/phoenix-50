@@ -1,0 +1,33 @@
+name: PHOENIX-50 Heartbeat recovery relay
+
+on:
+  push:
+    branches: [ops/binance-heartbeat-recovery]
+    paths: [.github/heartbeat-recovery.json]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/ops/binance-heartbeat-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the missed Heartbeat slot on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SIGNAL_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          slot=$(gh api "repos/$GH_REPO/contents/.github/heartbeat-recovery.json?ref=$SIGNAL_SHA" \
+            --jq '.content' | base64 --decode | jq -er '.slot_utc')
+          if [[ ! "$slot" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T(0[02468]|1[02468]|2[02]):07:00Z$ ]]; then
+            echo "Le signal doit désigner un créneau UTC PHOENIX-50."
+            exit 1
+          fi
+          gh workflow run heartbeat.yml --repo "$GH_REPO" --ref main \
+            -f force_wakeup=1 -f "recovery_slot=$slot"
+          echo "Demande envoyée pour le créneau $slot."

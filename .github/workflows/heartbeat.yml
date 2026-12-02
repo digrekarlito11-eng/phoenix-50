@@ -10,6 +10,10 @@ on:
         description: "Forcer le réveil immédiatement (ignorer le sommeil adaptatif)"
         required: false
         default: "1"
+      recovery_slot:
+        description: "Créneau UTC demandé par le relais de récupération"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -32,6 +36,8 @@ jobs:
 
       - name: Check whether this slot needs a cycle
         id: cadence
+        env:
+          RECOVERY_SLOT: ${{ inputs.recovery_slot }}
         run: |
           python - <<'PYTHON'
           import json
@@ -41,14 +47,18 @@ jobs:
 
           state = json.loads(Path("data/state.json").read_text())
           last = state.get("last_heartbeat_utc") or ""
-          scheduled = os.environ["GITHUB_EVENT_NAME"] == "schedule"
+          recovery_slot = os.environ.get("RECOVERY_SLOT", "")
+          scheduled = os.environ["GITHUB_EVENT_NAME"] == "schedule" or bool(recovery_slot)
           due = True
           if scheduled:
               now = datetime.now(timezone.utc)
               # Shift by seven minutes so the slot opens when the primary cron is due.
               shifted = now - timedelta(minutes=7)
               slot = shifted.replace(hour=shifted.hour // 2 * 2, minute=7, second=0, microsecond=0)
-              if state.get("status") == "DEAD":
+              if recovery_slot and recovery_slot != slot.strftime("%Y-%m-%dT%H:%M:%SZ"):
+                  due = False
+                  print(f"Demande de rattrapage hors du créneau courant {slot.isoformat()}.")
+              elif state.get("status") == "DEAD":
                   due = False
                   print("Cycle ignoré : la simulation a atteint son état terminal.")
               elif last and datetime.fromisoformat(last.replace("Z", "+00:00")) >= slot:
@@ -111,7 +121,7 @@ jobs:
           fi
 
       - name: Verify that a complete cycle was saved
-        if: github.event_name == 'schedule' && steps.heartbeat.outcome == 'success'
+        if: (github.event_name == 'schedule' || inputs.recovery_slot != '') && steps.heartbeat.outcome == 'success'
         env:
           PREVIOUS_HEARTBEAT: ${{ steps.cadence.outputs.previous_heartbeat }}
         run: |
