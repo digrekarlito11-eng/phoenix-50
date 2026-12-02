@@ -14,6 +14,7 @@ from src.binance_client import (
 )
 from src.brain import TradeDecision
 from src.config import Config
+from src.market_data import TIMEFRAME_MS
 from src.risk_guard import RiskGuard
 
 
@@ -83,13 +84,13 @@ def test_sizing_clamped_to_40_percent_and_stop_loss_clamped_to_4_percent():
     assert verdict.clamped_stop_loss_pct == 0.04
 
 
-def test_anti_overtrading_max_3_trades_per_24h():
+def test_anti_overtrading_max_3_entries_per_24h():
     guard = RiskGuard(Config())
     now = datetime(2026, 6, 1, 12, 0, tzinfo=timezone.utc)
     trades = [
-        {"timestamp": (now - timedelta(hours=1)).isoformat(), "realized_pnl_usd": 1.0},
-        {"timestamp": (now - timedelta(hours=3)).isoformat(), "realized_pnl_usd": 0.5},
-        {"timestamp": (now - timedelta(hours=5)).isoformat(), "realized_pnl_usd": 0.2},
+        {"timestamp": (now - timedelta(hours=1)).isoformat(), "action": "BUY"},
+        {"timestamp": (now - timedelta(hours=3)).isoformat(), "action": "BUY"},
+        {"timestamp": (now - timedelta(hours=5)).isoformat(), "action": "BUY"},
     ]
     state = {"real_binance_equity_usd": 50.0, "usdt_free_usd": 50.0, "positions": {}}
     verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now)
@@ -127,3 +128,76 @@ def test_emergency_stop_loss_triggers_at_minus_4_percent():
     triggered = guard.check_emergency_stop_losses(state)
     assert len(triggered) == 1
     assert triggered[0]["symbol"] == "ETH/USDT"
+
+
+def test_veto_buy_on_already_held_pair():
+    guard = RiskGuard(Config())
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 30, "positions": {"BTC/USDT": {"value_usd": 20}}}
+
+    verdict = guard.evaluate(_decision(), state, trades=[], min_notional=5)
+    assert not verdict.approved
+    assert "position déjà ouverte" in verdict.reason
+
+
+def test_sell_allowed_during_cooldown_and_after_daily_trade_limit():
+    guard = RiskGuard(Config())
+    now = datetime(2026, 6, 1, 12, 0, tzinfo=timezone.utc)
+    trades = [
+        {"timestamp": (now - timedelta(hours=3)).isoformat(), "realized_pnl_usd": None},
+        {"timestamp": (now - timedelta(hours=2)).isoformat(), "realized_pnl_usd": -1},
+        {"timestamp": (now - timedelta(hours=1)).isoformat(), "realized_pnl_usd": -1},
+    ]
+    state = {"positions": {"BTC/USDT": {"value_usd": 20}}}
+
+    verdict = guard.evaluate(_decision(action="SELL"), state, trades, min_notional=5, now_utc=now)
+    assert verdict.approved
+
+
+@pytest.mark.parametrize(
+    ("bad_candles", "spread", "reason"),
+    [(True, 0.02, "1h"), (False, None, "indisponible"), (False, 0.31, "trop élevé")],
+)
+def test_buy_requires_current_indicators_and_valid_spread(bad_candles, spread, reason):
+    guard = RiskGuard(Config(scanner_max_spread_pct=0.003))
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
+    timeframes = {timeframe: {"price": 100} for timeframe in TIMEFRAME_MS}
+    if bad_candles:
+        timeframes["1h"] = {"error": "périmée"}
+    snapshot = {"assets": {"BTC/USDT": {"timeframes": timeframes, "spread_pct": spread}}}
+
+    verdict = guard.evaluate(_decision(), state, trades=[], min_notional=5, market_snapshot=snapshot)
+    assert not verdict.approved
+    assert reason in verdict.reason
+
+
+def test_empty_carnet_does_not_report_zero_spread():
+    exchange = MagicMock()
+    exchange.fetch_order_book.return_value = {"bids": [], "asks": [[100.05, 1]]}
+    client = BinanceSpotClient(Config(), exchange=exchange)
+
+    assert client.fetch_order_book_spread_pct("BTC/USDT") is None
+
+
+@pytest.mark.parametrize(
+    ("trend", "goal", "approved"),
+    [("BULLISH", 0.06, True), ("MIXED", 0.06, False), ("BULLISH", 0.03, False)],
+)
+def test_simulation_relaxes_confidence_only_for_corroborated_net_opportunity(trend, goal, approved):
+    cfg = Config(trading_mode="DRY_RUN")
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
+    timeframes = {tf: {"trend_alignment": trend, "volume_vs_avg_pct": 10} for tf in TIMEFRAME_MS}
+    snapshot = {"assets": {"BTC/USDT": {"timeframes": timeframes, "spread_pct": 0.03}}}
+    decision = _decision(confidence=0.61, take_profit_pct=goal)
+    assert RiskGuard(cfg).evaluate(decision, state, [], 5.0, market_snapshot=snapshot).approved is approved
+
+
+def test_sales_do_not_consume_entry_quota():
+    now = datetime(2026, 6, 1, 12, tzinfo=timezone.utc)
+    orders = [{"action": "SELL", "timestamp": now.isoformat()}] * 3
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
+    assert RiskGuard(Config()).evaluate(_decision(), state, orders, 5.0, now_utc=now).approved
+
+
+def test_rejects_minimum_buy_when_fees_make_cash_insufficient():
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 5.25, "positions": {}}
+    assert not RiskGuard(Config()).evaluate(_decision(), state, [], 5.0).approved
