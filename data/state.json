@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 0.193573,
+  "cumulative_api_and_metabolism_cost_usd": 0.214336,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 49.8064,
+  "net_survival_balance_usd": 49.7857,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 5,
+  "lifespan_cycles": 6,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
-  "next_wakeup_minutes": 180,
-  "next_scheduled_wakeup_utc": "2026-12-02T11:09:51Z",
-  "last_heartbeat_utc": "2026-12-02T08:10:29Z",
+  "next_wakeup_minutes": 240,
+  "next_scheduled_wakeup_utc": "2026-12-02T22:11:10Z",
+  "last_heartbeat_utc": "2026-12-02T18:11:53Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -55,76 +55,82 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 49.8064,
       "cycle": 5
+    },
+    {
+      "timestamp": "2026-12-02T18:11:53Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 49.7857,
+      "cycle": 6
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-02T08:09:58Z",
+    "scanned_at_utc": "2026-12-02T18:11:18Z",
     "stats": {
-      "total_markets": 4748,
-      "active_usdt_spot": 535,
+      "total_markets": 4754,
+      "active_usdt_spot": 536,
       "liquid_filtered": 35,
       "selected_count": 6
     },
     "candidates": [
       {
-        "symbol": "SOXSB/USDT",
-        "price": 44.75,
-        "percentage_24h": -6.98,
-        "quote_volume_usdt": 10698487.32,
-        "spread_pct": 0.0447,
-        "range_position": 0.54,
-        "is_open_position": false,
-        "score": 85.095
-      },
-      {
-        "symbol": "ANTB/USDT",
-        "price": 107.95,
-        "percentage_24h": 5.11,
-        "quote_volume_usdt": 14503486.86,
-        "spread_pct": 0.0185,
-        "range_position": 0.552,
-        "is_open_position": false,
-        "score": 83.672
-      },
-      {
-        "symbol": "MUB/USDT",
-        "price": 717.33,
-        "percentage_24h": 2.98,
-        "quote_volume_usdt": 18170263.51,
-        "spread_pct": 0.0112,
-        "range_position": 0.585,
-        "is_open_position": false,
-        "score": 82.206
-      },
-      {
         "symbol": "SOXLB/USDT",
-        "price": 42.12,
-        "percentage_24h": 4.46,
-        "quote_volume_usdt": 44850702.11,
-        "spread_pct": 0.0238,
-        "range_position": 0.32,
+        "price": 43.55,
+        "percentage_24h": -2.98,
+        "quote_volume_usdt": 38668591.23,
+        "spread_pct": 0.023,
+        "range_position": 0.531,
         "is_open_position": false,
-        "score": 80.408
+        "score": 82.773
       },
       {
         "symbol": "ZEC/USDT",
-        "price": 811.44,
-        "percentage_24h": -3.75,
-        "quote_volume_usdt": 149333604.94,
-        "spread_pct": 0.0074,
-        "range_position": 0.233,
+        "price": 787.68,
+        "percentage_24h": -8.06,
+        "quote_volume_usdt": 117363342.39,
+        "spread_pct": 0.0051,
+        "range_position": 0.063,
         "is_open_position": false,
-        "score": 80.114
+        "score": 81.643
       },
       {
-        "symbol": "VANA/USDT",
-        "price": 0.741,
-        "percentage_24h": 5.26,
-        "quote_volume_usdt": 18164662.2,
-        "spread_pct": 0.1348,
-        "range_position": 0.337,
+        "symbol": "CRCLB/USDT",
+        "price": 50.29,
+        "percentage_24h": 2.07,
+        "quote_volume_usdt": 13089778.92,
+        "spread_pct": 0.0199,
+        "range_position": 0.69,
         "is_open_position": false,
-        "score": 79.982
+        "score": 81.179
+      },
+      {
+        "symbol": "MUB/USDT",
+        "price": 733.96,
+        "percentage_24h": 2.08,
+        "quote_volume_usdt": 24267253.92,
+        "spread_pct": 0.0204,
+        "range_position": 0.543,
+        "is_open_position": false,
+        "score": 81.038
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "price": 3.11,
+        "percentage_24h": -5.59,
+        "quote_volume_usdt": 55632211.54,
+        "spread_pct": 0.0322,
+        "range_position": 0.174,
+        "is_open_position": false,
+        "score": 79.464
+      },
+      {
+        "symbol": "NVDAB/USDT",
+        "price": 152.77,
+        "percentage_24h": -2.58,
+        "quote_volume_usdt": 30132375.31,
+        "spread_pct": 0.0065,
+        "range_position": 0.391,
+        "is_open_position": false,
+        "score": 79.014
       }
     ]
   },

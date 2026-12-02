@@ -13,12 +13,12 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-02T08:09:58Z",
+    "collected_at_utc": "2026-12-02T18:11:19Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "SOXSB/USDT": {
+      "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -26,7 +26,15 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ANTB/USDT": {
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 476095.81,
+        "open_interest_change_pct": -0.009,
+        "top_trader_long_short_ratio": 1.667,
+        "top_trader_long_pct": 62.51,
+        "top_trader_short_pct": 37.49
+      },
+      "CRCLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -42,60 +50,52 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "SOXLB/USDT": {
+      "NEAR/USDT": {
+        "funding_rate": 7.2e-05,
+        "open_interest": 45459535.0,
+        "open_interest_change_pct": 0.22,
+        "top_trader_long_short_ratio": 1.885,
+        "top_trader_long_pct": 65.33,
+        "top_trader_short_pct": 34.67
+      },
+      "NVDAB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
-      },
-      "ZEC/USDT": {
-        "funding_rate": -1.4e-05,
-        "open_interest": 473871.47,
-        "open_interest_change_pct": 1.061,
-        "top_trader_long_short_ratio": 1.68,
-        "top_trader_long_pct": 62.69,
-        "top_trader_short_pct": 37.31
-      },
-      "VANA/USDT": {
-        "funding_rate": -0.001751,
-        "open_interest": 8391696.87,
-        "open_interest_change_pct": -1.642,
-        "top_trader_long_short_ratio": 1.076,
-        "top_trader_long_pct": 51.84,
-        "top_trader_short_pct": 48.16
       }
     },
     "top_news": [
       {
         "source": "Binance",
-        "title": "Binance Will List Monad (MON) with Seed Tag Applied",
+        "title": "Binance Will Add Monad (MON) on Earn, Buy Crypto, Convert, VIP Loan & Margin",
         "published": ""
       },
       {
         "source": "Binance",
-        "title": "Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-01",
+        "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-03)",
         "published": ""
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Wed, 02 Dec 2026 06:00:00 +0000"
+        "title": "Frozen USD1 from Binance hack returned to exchange",
+        "published": "Wed, 02 Dec 2026 17:41:57 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "New York judge bars Kalshi from offering sports contracts to under-21s",
-        "published": "Wed, 02 Dec 2026 04:57:34 +0000"
+        "title": "Bitcoin drops further below $60K as Nvidia chip controversy weighs on stocks",
+        "published": "Wed, 02 Dec 2026 17:10:07 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Amazon enters open-weight AI race with first frontier model, Ergo",
-        "published": "Wed, 02 Dec 2026 01:42:59 +0000"
+        "title": "EXCLUSIVE: How THORChain reopened Ether trading after the $1.5B Bybit hack",
+        "published": "Wed, 02 Dec 2026 15:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-02T08:09:58.423418+00:00",
-    "news_collected_at_utc": "2026-12-02T08:09:58.423418+00:00",
+    "news_checked_at_utc": "2026-12-02T18:11:18.536339+00:00",
+    "news_collected_at_utc": "2026-12-02T18:11:18.536339+00:00",
     "yahoo_macro": {}
   }
 }
