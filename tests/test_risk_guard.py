@@ -24,7 +24,7 @@ def _decision(**overrides) -> TradeDecision:
         "symbol": "BTC/USDT",
         "position_size_pct": 0.30,
         "stop_loss_pct": 0.025,
-        "take_profit_pct": 0.05,
+        "take_profit_pct": 0.06,
         "confidence": 0.80,
         "reasoning": "Signal haussier propre.",
         "next_wakeup_minutes": 30,
@@ -62,25 +62,27 @@ def test_detects_http_451_geo_block():
 def test_veto_on_low_confidence():
     guard = RiskGuard(Config())
     state = {"real_binance_equity_usd": 50.0, "usdt_free_usd": 50.0, "positions": {}}
-    verdict = guard.evaluate(_decision(confidence=0.55), state, trades=[], min_notional=5.0)
+    verdict = guard.evaluate(_decision(confidence=0.55), state, trades=[], min_notional=5.0, market_snapshot=_bullish_snapshot(0))
 
     assert verdict.approved is False
     assert "confiance" in verdict.reason.lower()
 
 
-def test_sizing_clamped_to_40_percent_and_stop_loss_clamped_to_4_percent():
+def test_sizing_capped_by_estimated_loss_and_stop_clamped_to_4_percent():
     guard = RiskGuard(Config())
     state = {"real_binance_equity_usd": 50.0, "usdt_free_usd": 50.0, "positions": {}}
-    # L'IA demande 90% du capital et un stop-loss à 8% -> RiskGuard borne à 40% (20$) et 4%
+    # Le stop est ramené à 4 % et la taille est limitée par 0,25 USD de risque.
     verdict = guard.evaluate(
-        _decision(position_size_pct=0.90, stop_loss_pct=0.08),
+        _decision(position_size_pct=0.90, stop_loss_pct=0.08, take_profit_pct=0.09),
         state,
         trades=[],
         min_notional=5.0,
+        market_snapshot=_bullish_snapshot(0),
     )
 
     assert verdict.approved is True
-    assert verdict.adjusted_usdt_amount == 20.0
+    assert verdict.adjusted_usdt_amount == 5.9523
+    assert verdict.adjusted_usdt_amount * (verdict.clamped_stop_loss_pct + 0.002) <= 0.25
     assert verdict.clamped_stop_loss_pct == 0.04
 
 
@@ -93,7 +95,7 @@ def test_anti_overtrading_max_3_entries_per_24h():
         {"timestamp": (now - timedelta(hours=5)).isoformat(), "action": "BUY"},
     ]
     state = {"real_binance_equity_usd": 50.0, "usdt_free_usd": 50.0, "positions": {}}
-    verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now)
+    verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now, market_snapshot=_bullish_snapshot(0))
 
     assert verdict.approved is False
     assert "anti-overtrading" in verdict.reason.lower()
@@ -107,7 +109,7 @@ def test_cooldown_after_two_consecutive_losses():
         {"timestamp": (now - timedelta(minutes=45)).isoformat(), "realized_pnl_usd": -0.8},
     ]
     state = {"real_binance_equity_usd": 48.0, "usdt_free_usd": 48.0, "positions": {}}
-    verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now)
+    verdict = guard.evaluate(_decision(), state, trades=trades, min_notional=5.0, now_utc=now, market_snapshot=_bullish_snapshot(0))
 
     assert verdict.approved is False
     assert "cooldown" in verdict.reason.lower()
@@ -195,9 +197,72 @@ def test_sales_do_not_consume_entry_quota():
     now = datetime(2026, 6, 1, 12, tzinfo=timezone.utc)
     orders = [{"action": "SELL", "timestamp": now.isoformat()}] * 3
     state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
-    assert RiskGuard(Config()).evaluate(_decision(), state, orders, 5.0, now_utc=now).approved
+    assert RiskGuard(Config()).evaluate(_decision(), state, orders, 5.0, now_utc=now, market_snapshot=_bullish_snapshot(0)).approved
 
 
 def test_rejects_minimum_buy_when_fees_make_cash_insufficient():
     state = {"real_binance_equity_usd": 50, "usdt_free_usd": 5.25, "positions": {}}
-    assert not RiskGuard(Config()).evaluate(_decision(), state, [], 5.0).approved
+    verdict = RiskGuard(Config()).evaluate(_decision(), state, [], 5.0, market_snapshot=_bullish_snapshot(0))
+    assert not verdict.approved
+    assert "cash" in verdict.reason
+
+
+@pytest.mark.parametrize("confidence", [0.61, 0.95])
+def test_ratio_veto_on_both_confidence_paths_even_when_gross_ratio_is_two(confidence):
+    verdict = RiskGuard(Config()).evaluate(
+        _decision(confidence=confidence, take_profit_pct=0.05),
+        {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}},
+        [],
+        5,
+        market_snapshot=_bullish_snapshot(0.03),
+    )
+    assert not verdict.approved
+    assert "2:1" in verdict.reason
+
+
+def _bullish_snapshot(spread_pct):
+    return {"assets": {"BTC/USDT": {
+        "timeframes": {tf: {"trend_alignment": "BULLISH", "volume_vs_avg_pct": 10} for tf in TIMEFRAME_MS},
+        "spread_pct": spread_pct,
+    }}}
+
+
+@pytest.mark.parametrize("minimum, approved", [(5.0, True), (6.0, False)])
+def test_exchange_minimum_cannot_override_risk_budget(minimum, approved):
+    verdict = RiskGuard(Config()).evaluate(
+        _decision(position_size_pct=0.01, stop_loss_pct=0.04, take_profit_pct=0.10),
+        {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}},
+        [],
+        minimum,
+        market_snapshot=_bullish_snapshot(0.1),
+    )
+    assert verdict.approved is approved
+    if approved:
+        assert verdict.adjusted_usdt_amount == 5.25
+        assert verdict.adjusted_usdt_amount * (0.04 + 0.002 + 0.001) <= 0.25
+    else:
+        assert "0,25 USD" in verdict.reason
+
+
+def test_spread_counts_toward_risk_limited_size():
+    verdict = RiskGuard(Config()).evaluate(
+        _decision(),
+        {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}},
+        [],
+        5,
+        market_snapshot=_bullish_snapshot(0.10),
+    )
+    assert verdict.approved
+    assert verdict.adjusted_usdt_amount == 8.9285
+    assert verdict.adjusted_usdt_amount * (0.025 + 0.002 + 0.001) <= 0.25
+
+
+def test_missing_market_snapshot_cannot_assume_zero_spread():
+    verdict = RiskGuard(Config()).evaluate(
+        _decision(confidence=0.99),
+        {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}},
+        [],
+        5,
+    )
+    assert not verdict.approved
+    assert "données de marché" in verdict.reason

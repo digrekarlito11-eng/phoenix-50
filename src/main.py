@@ -27,6 +27,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("phoenix50")
 
+MAX_POSITION_HOLD_HOURS = 72
+
 
 def _parse_utc(ts: Optional[str]) -> Optional[datetime]:
     if not ts:
@@ -198,8 +200,8 @@ def run_heartbeat(
                  if t.get("symbol") == symbol and t.get("action") == "BUY"),
                 None,
             )
-        if opened_at and now_utc - opened_at >= timedelta(hours=24):
-            protected_exits.setdefault(symbol, ("SELL_TIME_LIMIT", "Durée maximale de 24 h atteinte."))
+        if opened_at and now_utc - opened_at >= timedelta(hours=MAX_POSITION_HOLD_HOURS):
+            protected_exits.setdefault(symbol, ("SELL_TIME_LIMIT", f"Durée maximale de {MAX_POSITION_HOLD_HOURS} h atteinte."))
         elif entry_price > 0 and target_pct > 0 and position["price_usd"] >= entry_price * (1 + target_pct):
             protected_exits.setdefault(symbol, ("SELL_TAKE_PROFIT", "Objectif de gain atteint."))
 
