@@ -13,7 +13,7 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-02T18:11:19Z",
+    "collected_at_utc": "2026-12-02T21:00:47Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
@@ -27,14 +27,22 @@
         "top_trader_short_pct": null
       },
       "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 476095.81,
-        "open_interest_change_pct": -0.009,
-        "top_trader_long_short_ratio": 1.667,
-        "top_trader_long_pct": 62.51,
-        "top_trader_short_pct": 37.49
+        "funding_rate": 8.6e-05,
+        "open_interest": 474888.17,
+        "open_interest_change_pct": -0.149,
+        "top_trader_long_short_ratio": 1.674,
+        "top_trader_long_pct": 62.6,
+        "top_trader_short_pct": 37.4
       },
-      "CRCLB/USDT": {
+      "MON/USDT": {
+        "funding_rate": 1.9e-05,
+        "open_interest": 1309916459.0,
+        "open_interest_change_pct": 0.188,
+        "top_trader_long_short_ratio": 1.037,
+        "top_trader_long_pct": 50.9,
+        "top_trader_short_pct": 49.1
+      },
+      "SNDKB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -42,21 +50,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "MUB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "NEAR/USDT": {
-        "funding_rate": 7.2e-05,
-        "open_interest": 45459535.0,
-        "open_interest_change_pct": 0.22,
-        "top_trader_long_short_ratio": 1.885,
-        "top_trader_long_pct": 65.33,
-        "top_trader_short_pct": 34.67
+      "TRUMP/USDT": {
+        "funding_rate": -0.000538,
+        "open_interest": 39586919.72,
+        "open_interest_change_pct": -0.049,
+        "top_trader_long_short_ratio": 1.335,
+        "top_trader_long_pct": 57.17,
+        "top_trader_short_pct": 42.83
       },
       "NVDAB/USDT": {
         "funding_rate": null,
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Frozen USD1 from Binance hack returned to exchange",
-        "published": "Wed, 02 Dec 2026 17:41:57 +0000"
+        "title": "Why Coinbase took its stablecoin rewards case to the Fed",
+        "published": "Wed, 02 Dec 2026 20:18:37 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin drops further below $60K as Nvidia chip controversy weighs on stocks",
-        "published": "Wed, 02 Dec 2026 17:10:07 +0000"
+        "title": "Metaplanet expands into US as Bitcoin treasury firms face growing pressure",
+        "published": "Wed, 02 Dec 2026 19:54:42 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "EXCLUSIVE: How THORChain reopened Ether trading after the $1.5B Bybit hack",
-        "published": "Wed, 02 Dec 2026 15:00:00 +0000"
+        "title": "South Korean parliament passes bill delaying crypto tax until 2029",
+        "published": "Wed, 02 Dec 2026 19:13:27 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-02T18:11:18.536339+00:00",
-    "news_collected_at_utc": "2026-12-02T18:11:18.536339+00:00",
+    "news_checked_at_utc": "2026-12-02T21:00:47.471983+00:00",
+    "news_collected_at_utc": "2026-12-02T21:00:47.471983+00:00",
     "yahoo_macro": {}
   }
 }
