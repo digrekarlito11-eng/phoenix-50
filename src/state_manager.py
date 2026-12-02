@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
@@ -94,6 +96,8 @@ class StateManager:
         self.state_path = self.data_dir / "state.json"
         self.trades_path = self.data_dir / "trades.json"
         self.pending_trade_path = self.data_dir / "pending_trade.json"
+        self.lock_path = self.data_dir / "heartbeat.lock"
+        self.intent_path = self.data_dir / "transaction_intent.json"
         self.memory_path = self.data_dir / "memory.json"
         self.intellect_path = self.data_dir / "intellect.json"
 
@@ -138,6 +142,75 @@ class StateManager:
         self.save_trades(checkpoint["trades"])
         self.save_state(checkpoint["state"])
         self.pending_trade_path.unlink()
+
+    @contextmanager
+    def heartbeat_lock(self, ttl_seconds: int = 1800):
+        owner = uuid.uuid4().hex
+        now = datetime.now(timezone.utc)
+        payload = {
+            "owner": owner,
+            "pid": os.getpid(),
+            "acquired_at_utc": now.isoformat().replace("+00:00", "Z"),
+            "expires_at_utc": (now.timestamp() + ttl_seconds),
+        }
+        try:
+            try:
+                fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            except FileExistsError:
+                try:
+                    with self.lock_path.open(encoding="utf-8") as fh:
+                        existing = json.load(fh)
+                    expired = float(existing.get("expires_at_utc", 0)) <= now.timestamp()
+                except (OSError, ValueError, TypeError):
+                    expired = False
+                if not expired:
+                    raise RuntimeError("Un autre heartbeat possède déjà le verrou financier.")
+                try:
+                    self.lock_path.unlink()
+                    fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                except (FileExistsError, OSError) as exc:
+                    raise RuntimeError("Verrou financier abandonné impossible à récupérer.") from exc
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump(payload, fh)
+                fh.flush()
+                os.fsync(fh.fileno())
+            yield payload
+        finally:
+            try:
+                with self.lock_path.open(encoding="utf-8") as fh:
+                    current = json.load(fh)
+                if current.get("owner") == owner:
+                    self.lock_path.unlink()
+            except (FileNotFoundError, OSError, ValueError):
+                pass
+
+    def save_intent(self, intent: Dict[str, Any]) -> None:
+        self._atomic_write_json(self.intent_path, intent)
+
+    def load_intent(self) -> Dict[str, Any] | None:
+        if not self.intent_path.exists():
+            return None
+        with self.intent_path.open(encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def clear_intent(self) -> None:
+        try:
+            self.intent_path.unlink()
+        except FileNotFoundError:
+            pass
+
+    def recover_intent(self) -> None:
+        intent = self.load_intent()
+        if intent is None:
+            return
+        if intent.get("status") == "COMMITTED":
+            self.clear_intent()
+            return
+        snapshot = intent.get("snapshot")
+        if snapshot is None:
+            raise RuntimeError("Intention financière non rapprochable, exécution suspendue.")
+        self.save_trade_checkpoint(snapshot["state"], snapshot["trades"])
+        self.clear_intent()
 
     def save_trade_checkpoint(self, state: Dict[str, Any], trades: List[Dict[str, Any]]) -> None:
         if self.pending_trade_path.exists():

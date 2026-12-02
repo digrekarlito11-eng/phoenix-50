@@ -5,6 +5,9 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import hashlib
+import json
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
@@ -54,6 +57,22 @@ def run_heartbeat(
     state_manager: Optional[StateManager] = None,
     force_wakeup: bool = False,
 ) -> int:
+    cfg = config or load_config()
+    if cfg.trading_mode != "DRY_RUN":
+        logger.error("Exécution réelle suspendue jusqu'à validation du rapprochement des ordres.")
+        return 1
+    sm = state_manager or StateManager(cfg.data_dir, cfg.initial_capital_usd)
+    with sm.heartbeat_lock():
+        return _run_heartbeat_locked(cfg, binance_client, brain, sm, force_wakeup)
+
+
+def _run_heartbeat_locked(
+    config: Optional[Config] = None,
+    binance_client: Optional[BinanceSpotClient] = None,
+    brain: Optional[PhoenixBrain] = None,
+    state_manager: Optional[StateManager] = None,
+    force_wakeup: bool = False,
+) -> int:
     """Exécute un battement de cœur complet. Retourne le code de sortie (0 = OK)."""
     cfg = config or load_config()
     if cfg.trading_mode != "DRY_RUN":
@@ -61,6 +80,7 @@ def run_heartbeat(
         return 1
     sm = state_manager or StateManager(cfg.data_dir, cfg.initial_capital_usd)
     sm.recover_trade_checkpoint()
+    sm.recover_intent()
     state = sm.load_state()
 
     # 1. VÉRIFICATION POST-MORTEM EN PREMIÈRE LIGNE (zéro appel API si DEAD)
@@ -130,6 +150,27 @@ def run_heartbeat(
         result = survival.execute_euthanasia(state, trades, memory, state["death_reason"], client, ai_brain)
         return int(result["status"] == "LIQUIDATION_PENDING")
 
+    active_intent: Optional[Dict[str, Any]] = None
+
+    def prepare_intent(symbol: str, side: str, amount: float) -> Dict[str, Any]:
+        event_id = uuid.uuid4().hex
+        client_order_id = "phoenix-" + event_id
+        intent = {
+            "event_id": event_id,
+            "client_order_id": client_order_id,
+            "symbol": symbol,
+            "side": side,
+            "amount": amount,
+            "mode": "DRY_RUN",
+            "timestamp_utc": utc_now_iso(),
+            "status": "PREPARED",
+            "operation_hash": hashlib.sha256(
+                json.dumps({"symbol": symbol, "side": side, "amount": amount}, sort_keys=True).encode()
+            ).hexdigest(),
+        }
+        sm.save_intent(intent)
+        return intent
+
     def commit_fill(trade: Dict[str, Any], cash_change: float) -> None:
         nonlocal trades, usdt_free, real_equity
         usdt_free = round(usdt_free + cash_change, 6)
@@ -143,8 +184,16 @@ def run_heartbeat(
                 real_equity - state.get("cumulative_api_and_metabolism_cost_usd", 0.0), 6
             ),
         )
+        if active_intent is not None:
+            active_intent["status"] = "CONFIRMED"
+            active_intent["snapshot"] = {"state": state, "trades": [*trades, trade]}
+            sm.save_intent(active_intent)
         trades = [*trades, trade]
         sm.save_trade_checkpoint(state, trades)
+        if active_intent is not None:
+            active_intent["status"] = "COMMITTED"
+            sm.save_intent(active_intent)
+            sm.clear_intent()
         memory["recent_trades"] = trades[-10:]
         try:
             from src.telegram_reporter import send_instant_alert
@@ -170,6 +219,7 @@ def run_heartbeat(
         else:
             del positions[symbol]
         trade = {
+            "event_id": active_intent["event_id"] if active_intent else uuid.uuid4().hex,
             "trade_id": order.get("id"),
             "timestamp": utc_now_iso(),
             "symbol": symbol,
@@ -213,7 +263,11 @@ def run_heartbeat(
     failed_exits = []
     for symbol, (action, reason) in protected_exits.items():
         try:
+            active_intent = prepare_intent(symbol, "SELL", float(positions[symbol]["quantity"]))
             order = client.place_market_sell(symbol, float(positions[symbol]["quantity"]))
+            active_intent["status"] = "SUBMITTED"
+            active_intent["exchange_order_id"] = order.get("id")
+            sm.save_intent(active_intent)
         except Exception:
             failed_exits.append(f"{symbol} ({action})")
             continue
@@ -321,7 +375,11 @@ def run_heartbeat(
     executed_action = "HOLD"
 
     if verdict.approved and decision.action == "BUY":
+        active_intent = prepare_intent(decision.symbol, "BUY", verdict.adjusted_usdt_amount)
         order = client.place_market_buy(decision.symbol, verdict.adjusted_usdt_amount)
+        active_intent["status"] = "SUBMITTED"
+        active_intent["exchange_order_id"] = order.get("id")
+        sm.save_intent(active_intent)
         stop_price = order["price"] * (1.0 - verdict.clamped_stop_loss_pct)
         sl_order = client.place_stop_loss_order(decision.symbol, order["amount"], stop_price)
 
@@ -338,6 +396,7 @@ def run_heartbeat(
             "stop_loss_order_id": sl_order["id"] if sl_order else None,
         }
         trade_record = {
+            "event_id": active_intent["event_id"] if active_intent else uuid.uuid4().hex,
             "trade_id": order.get("id"),
             "timestamp": utc_now_iso(),
             "symbol": decision.symbol,
@@ -358,7 +417,11 @@ def run_heartbeat(
 
     elif verdict.approved and decision.action == "SELL":
         pos = positions[decision.symbol]
+        active_intent = prepare_intent(decision.symbol, "SELL", float(pos["quantity"]))
         order = client.place_market_sell(decision.symbol, float(pos["quantity"]))
+        active_intent["status"] = "SUBMITTED"
+        active_intent["exchange_order_id"] = order.get("id")
+        sm.save_intent(active_intent)
         sales_to_review.append(commit_sale(decision.symbol, order, "SELL", decision.reasoning, decision.confidence))
         executed_action = "SELL"
     else:
