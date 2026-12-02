@@ -6,6 +6,11 @@ import json
 import os
 import tempfile
 import uuid
+import hashlib
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-Linux platforms
+    fcntl = None
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -98,6 +103,7 @@ class StateManager:
         self.pending_trade_path = self.data_dir / "pending_trade.json"
         self.lock_path = self.data_dir / "heartbeat.lock"
         self.intent_path = self.data_dir / "transaction_intent.json"
+        self.simulated_orders_path = self.data_dir / "simulated_orders.json"
         self.memory_path = self.data_dir / "memory.json"
         self.intellect_path = self.data_dir / "intellect.json"
 
@@ -145,44 +151,93 @@ class StateManager:
 
     @contextmanager
     def heartbeat_lock(self, ttl_seconds: int = 1800):
+        if fcntl is None:
+            raise RuntimeError("Verrou noyau indisponible, exécution financière refusée.")
         owner = uuid.uuid4().hex
         now = datetime.now(timezone.utc)
-        payload = {
-            "owner": owner,
-            "pid": os.getpid(),
-            "acquired_at_utc": now.isoformat().replace("+00:00", "Z"),
-            "expires_at_utc": (now.timestamp() + ttl_seconds),
-        }
+        payload = {"owner": owner, "pid": os.getpid(),
+                   "acquired_at_utc": now.isoformat().replace("+00:00", "Z")}
+        fh = self.lock_path.open("a+", encoding="utf-8")
+        acquired = False
         try:
             try:
-                fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-            except FileExistsError:
-                try:
-                    with self.lock_path.open(encoding="utf-8") as fh:
-                        existing = json.load(fh)
-                    expired = float(existing.get("expires_at_utc", 0)) <= now.timestamp()
-                except (OSError, ValueError, TypeError):
-                    expired = False
-                if not expired:
-                    raise RuntimeError("Un autre heartbeat possède déjà le verrou financier.")
-                try:
-                    self.lock_path.unlink()
-                    fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-                except (FileExistsError, OSError) as exc:
-                    raise RuntimeError("Verrou financier abandonné impossible à récupérer.") from exc
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                json.dump(payload, fh)
-                fh.flush()
-                os.fsync(fh.fileno())
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError("Un autre heartbeat possède déjà le verrou financier.") from exc
+            acquired = True
+            fh.seek(0)
+            fh.truncate()
+            json.dump(payload, fh)
+            fh.flush()
+            os.fsync(fh.fileno())
             yield payload
         finally:
             try:
-                with self.lock_path.open(encoding="utf-8") as fh:
-                    current = json.load(fh)
-                if current.get("owner") == owner:
-                    self.lock_path.unlink()
-            except (FileNotFoundError, OSError, ValueError):
-                pass
+                if acquired:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            finally:
+                fh.close()
+
+    @staticmethod
+    def _order_fingerprint(intent: Dict[str, Any]) -> str:
+        fields = {
+            "mode": intent.get("mode", "DRY_RUN"),
+            "symbol": intent.get("symbol"),
+            "side": intent.get("side"),
+            "requested_amount": intent.get("amount"),
+            "event_id": intent.get("event_id"),
+            "client_order_id": intent.get("client_order_id"),
+        }
+        canonical = json.dumps(fields, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def load_simulated_orders(self) -> Dict[str, Any]:
+        if not self.simulated_orders_path.exists():
+            return {"version": 1, "orders": {}}
+        try:
+            with self.simulated_orders_path.open(encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError) as exc:
+            raise RuntimeError("Registre DRY_RUN illisible.") from exc
+        if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("orders"), dict):
+            raise RuntimeError("Registre DRY_RUN mal formé.")
+        return data
+
+    def save_simulated_orders(self, data: Dict[str, Any]) -> None:
+        if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("orders"), dict):
+            raise RuntimeError("Registre DRY_RUN mal formé.")
+        self._atomic_write_json(self.simulated_orders_path, data)
+
+    def execute_simulated_order(self, intent: Dict[str, Any], executor) -> Dict[str, Any]:
+        client_order_id = intent.get("client_order_id")
+        if not isinstance(client_order_id, str) or not client_order_id:
+            raise RuntimeError("client_order_id DRY_RUN manquant.")
+        fingerprint = self._order_fingerprint(intent)
+        data = self.load_simulated_orders()
+        existing = data["orders"].get(client_order_id)
+        if existing is not None:
+            if existing.get("fingerprint") != fingerprint:
+                raise RuntimeError("client_order_id réutilisé avec une empreinte différente.")
+            if existing.get("status") != "EXECUTED":
+                raise RuntimeError("Exécution DRY_RUN ambiguë, rapprochement requis.")
+            return existing["result"]
+        data["orders"][client_order_id] = {
+            "client_order_id": client_order_id,
+            "event_id": intent.get("event_id"),
+            "fingerprint": fingerprint,
+            "symbol": intent.get("symbol"),
+            "side": intent.get("side"),
+            "requested_amount": intent.get("amount"),
+            "result": None,
+            "created_at_utc": utc_now_iso(),
+            "status": "PREPARED",
+        }
+        self.save_simulated_orders(data)
+        result = executor()
+        data["orders"][client_order_id]["result"] = result
+        data["orders"][client_order_id]["status"] = "EXECUTED"
+        self.save_simulated_orders(data)
+        return result
 
     def save_intent(self, intent: Dict[str, Any]) -> None:
         self._atomic_write_json(self.intent_path, intent)
