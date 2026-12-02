@@ -1,0 +1,16 @@
+name: Scalper 003 offline CI
+on:
+  push:
+    branches: [development/phoenix-scalper-003]
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: scalper_research
+        run: python3 -m unittest discover -v
