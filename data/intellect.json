@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-03T12:56:10Z",
+    "collected_at_utc": "2026-12-03T14:56:10Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": -2.1e-05,
+        "open_interest": 120762.73,
+        "open_interest_change_pct": -0.805,
+        "top_trader_long_short_ratio": 1.962,
+        "top_trader_long_pct": 66.24,
+        "top_trader_short_pct": 33.76
       },
       "ETH/USDT": {
-        "funding_rate": 2.7e-05,
-        "open_interest": 2729109.41,
-        "open_interest_change_pct": 0.081,
-        "top_trader_long_short_ratio": 1.93,
-        "top_trader_long_pct": 65.87,
-        "top_trader_short_pct": 34.13
+        "funding_rate": 2.2e-05,
+        "open_interest": 2670089.52,
+        "open_interest_change_pct": -1.136,
+        "top_trader_long_short_ratio": 1.862,
+        "top_trader_long_pct": 65.06,
+        "top_trader_short_pct": 34.94
       },
-      "BTC/USDT": {
-        "funding_rate": -5.1e-05,
-        "open_interest": 120761.45,
-        "open_interest_change_pct": 0.079,
-        "top_trader_long_short_ratio": 1.916,
-        "top_trader_long_pct": 65.71,
-        "top_trader_short_pct": 34.29
+      "NEAR/USDT": {
+        "funding_rate": 6.5e-05,
+        "open_interest": 45446127.0,
+        "open_interest_change_pct": -0.841,
+        "top_trader_long_short_ratio": 2.239,
+        "top_trader_long_pct": 69.12,
+        "top_trader_short_pct": 30.88
       },
-      "XRP/USDT": {
-        "funding_rate": 3.4e-05,
-        "open_interest": 293725149.4,
-        "open_interest_change_pct": 0.503,
-        "top_trader_long_short_ratio": 1.571,
-        "top_trader_long_pct": 61.1,
-        "top_trader_short_pct": 38.9
+      "SOL/USDT": {
+        "funding_rate": -0.000184,
+        "open_interest": 9219672.08,
+        "open_interest_change_pct": 0.672,
+        "top_trader_long_short_ratio": 1.716,
+        "top_trader_long_pct": 63.17,
+        "top_trader_short_pct": 36.83
       },
       "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 501987.34,
-        "open_interest_change_pct": 0.092,
-        "top_trader_long_short_ratio": 1.944,
-        "top_trader_long_pct": 66.03,
-        "top_trader_short_pct": 33.97
+        "funding_rate": 9.1e-05,
+        "open_interest": 501896.42,
+        "open_interest_change_pct": -1.716,
+        "top_trader_long_short_ratio": 1.953,
+        "top_trader_long_pct": 66.14,
+        "top_trader_short_pct": 33.86
       },
-      "DOGE/USDT": {
-        "funding_rate": 9.4e-05,
-        "open_interest": 2553842332.0,
-        "open_interest_change_pct": 0.275,
-        "top_trader_long_short_ratio": 1.746,
-        "top_trader_long_pct": 63.58,
-        "top_trader_short_pct": 36.42
+      "HYPE/USDT": {
+        "funding_rate": 2.4e-05,
+        "open_interest": 4376622.22,
+        "open_interest_change_pct": -0.756,
+        "top_trader_long_short_ratio": 2.715,
+        "top_trader_long_pct": 73.09,
+        "top_trader_short_pct": 26.91
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Anthropic, Google, Microsoft join US push for post-quantum cryptography",
-        "published": "Thu, 03 Dec 2026 09:13:18 +0000"
+        "title": "Sky co-founder resigns as foundation director after liquidity crunch",
+        "published": "Thu, 03 Dec 2026 14:19:39 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
-        "published": "Thu, 03 Dec 2026 08:21:03 +0000"
+        "title": "Crypto teams set timelines for quantum defenses after NSA warning",
+        "published": "Thu, 03 Dec 2026 13:46:01 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Thu, 03 Dec 2026 06:00:00 +0000"
+        "published": "Thu, 03 Dec 2026 13:15:52 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-03T10:56:47.181844+00:00",
-    "news_collected_at_utc": "2026-12-03T10:56:47.181844+00:00",
+    "news_checked_at_utc": "2026-12-03T14:56:10.122827+00:00",
+    "news_collected_at_utc": "2026-12-03T14:56:10.122827+00:00",
     "yahoo_macro": {}
   }
 }
