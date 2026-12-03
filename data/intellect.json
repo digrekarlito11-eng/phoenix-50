@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-03T16:56:02Z",
+    "collected_at_utc": "2026-12-03T18:56:20Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 1.9e-05,
-        "open_interest": 118748.92,
-        "open_interest_change_pct": -0.619,
-        "top_trader_long_short_ratio": 1.938,
-        "top_trader_long_pct": 65.97,
-        "top_trader_short_pct": 34.03
-      },
       "NEAR/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 45417338.0,
-        "open_interest_change_pct": -0.586,
-        "top_trader_long_short_ratio": 2.019,
-        "top_trader_long_pct": 66.88,
-        "top_trader_short_pct": 33.12
-      },
-      "SOL/USDT": {
-        "funding_rate": -7.5e-05,
-        "open_interest": 9673258.28,
-        "open_interest_change_pct": 3.371,
-        "top_trader_long_short_ratio": 1.474,
-        "top_trader_long_pct": 59.57,
-        "top_trader_short_pct": 40.43
+        "funding_rate": 9.8e-05,
+        "open_interest": 44863794.0,
+        "open_interest_change_pct": -0.71,
+        "top_trader_long_short_ratio": 1.985,
+        "top_trader_long_pct": 66.5,
+        "top_trader_short_pct": 33.5
       },
       "ETH/USDT": {
+        "funding_rate": 7.2e-05,
+        "open_interest": 2673130.49,
+        "open_interest_change_pct": 0.012,
+        "top_trader_long_short_ratio": 1.966,
+        "top_trader_long_pct": 66.29,
+        "top_trader_short_pct": 33.71
+      },
+      "SOL/USDT": {
+        "funding_rate": 7.7e-05,
+        "open_interest": 9689183.42,
+        "open_interest_change_pct": 0.565,
+        "top_trader_long_short_ratio": 1.447,
+        "top_trader_long_pct": 59.13,
+        "top_trader_short_pct": 40.87
+      },
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "BTC/USDT": {
         "funding_rate": 5.4e-05,
-        "open_interest": 2713466.56,
-        "open_interest_change_pct": 1.659,
-        "top_trader_long_short_ratio": 1.864,
-        "top_trader_long_pct": 65.09,
-        "top_trader_short_pct": 34.91
-      },
-      "ZEC/USDT": {
-        "funding_rate": 2.9e-05,
-        "open_interest": 519357.7,
-        "open_interest_change_pct": 1.649,
-        "top_trader_long_short_ratio": 1.653,
-        "top_trader_long_pct": 62.31,
-        "top_trader_short_pct": 37.69
-      },
-      "TRUMP/USDT": {
-        "funding_rate": -0.000218,
-        "open_interest": 36500799.46,
-        "open_interest_change_pct": 0.011,
-        "top_trader_long_short_ratio": 1.323,
-        "top_trader_long_pct": 56.96,
-        "top_trader_short_pct": 43.04
+        "open_interest": 120486.64,
+        "open_interest_change_pct": 0.808,
+        "top_trader_long_short_ratio": 2.03,
+        "top_trader_long_pct": 67.0,
+        "top_trader_short_pct": 33.0
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Sky co-founder resigns as foundation director after liquidity crunch",
-        "published": "Thu, 03 Dec 2026 14:19:39 +0000"
+        "title": "Crypto stocks plunge as cybersecurity shares rally on AI security fears",
+        "published": "Thu, 03 Dec 2026 18:49:01 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Crypto teams set timelines for quantum defenses after NSA warning",
-        "published": "Thu, 03 Dec 2026 13:46:01 +0000"
+        "title": "Trump Media reveals Bitcoin loan terms as sell-off pressures collateral",
+        "published": "Thu, 03 Dec 2026 18:06:57 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Thu, 03 Dec 2026 13:15:52 +0000"
+        "title": "Who gets paid when stablecoins reach Jamaica?",
+        "published": "Thu, 03 Dec 2026 17:21:49 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-03T14:56:10.122827+00:00",
-    "news_collected_at_utc": "2026-12-03T14:56:10.122827+00:00",
+    "news_checked_at_utc": "2026-12-03T18:56:20.107143+00:00",
+    "news_collected_at_utc": "2026-12-03T18:56:20.107143+00:00",
     "yahoo_macro": {}
   }
 }
