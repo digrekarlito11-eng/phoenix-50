@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 0.359577,
+  "cumulative_api_and_metabolism_cost_usd": 0.380346,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 49.6404,
+  "net_survival_balance_usd": 49.6197,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 13,
+  "lifespan_cycles": 14,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-03T18:56:01Z",
-  "last_heartbeat_utc": "2026-12-03T14:56:52Z",
+  "next_scheduled_wakeup_utc": "2026-12-03T20:55:52Z",
+  "last_heartbeat_utc": "2026-12-03T16:56:44Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -103,76 +103,82 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 49.6404,
       "cycle": 13
+    },
+    {
+      "timestamp": "2026-12-03T16:56:44Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 49.6197,
+      "cycle": 14
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-03T14:56:10Z",
+    "scanned_at_utc": "2026-12-03T16:56:02Z",
     "stats": {
       "total_markets": 4754,
       "active_usdt_spot": 536,
-      "liquid_filtered": 54,
+      "liquid_filtered": 57,
       "selected_count": 6
     },
     "candidates": [
       {
         "symbol": "BTC/USDT",
-        "price": 52952.99,
-        "percentage_24h": -11.49,
-        "quote_volume_usdt": 5094011139.91,
+        "price": 54254.43,
+        "percentage_24h": -9.29,
+        "quote_volume_usdt": 5535710510.35,
         "spread_pct": 0.0,
-        "range_position": 0.225,
+        "range_position": 0.378,
         "is_open_position": false,
-        "score": 89.712
-      },
-      {
-        "symbol": "ETH/USDT",
-        "price": 1574.28,
-        "percentage_24h": -6.17,
-        "quote_volume_usdt": 1309180285.6,
-        "spread_pct": 0.0006,
-        "range_position": 0.461,
-        "is_open_position": false,
-        "score": 89.193
+        "score": 93.708
       },
       {
         "symbol": "NEAR/USDT",
-        "price": 3.465,
-        "percentage_24h": 10.53,
-        "quote_volume_usdt": 246938657.29,
-        "spread_pct": 0.0289,
-        "range_position": 0.914,
+        "price": 3.414,
+        "percentage_24h": 9.42,
+        "quote_volume_usdt": 275292791.37,
+        "spread_pct": 0.0293,
+        "range_position": 0.771,
         "is_open_position": false,
-        "score": 88.667
+        "score": 91.533
       },
       {
         "symbol": "SOL/USDT",
-        "price": 66.55,
-        "percentage_24h": -8.22,
-        "quote_volume_usdt": 428950086.17,
-        "spread_pct": 0.015,
-        "range_position": 0.397,
+        "price": 68.57,
+        "percentage_24h": -5.43,
+        "quote_volume_usdt": 464827892.34,
+        "spread_pct": 0.0146,
+        "range_position": 0.59,
         "is_open_position": false,
-        "score": 88.376
+        "score": 88.899
+      },
+      {
+        "symbol": "ETH/USDT",
+        "price": 1618.49,
+        "percentage_24h": -3.31,
+        "quote_volume_usdt": 1415383447.99,
+        "spread_pct": 0.0006,
+        "range_position": 0.689,
+        "is_open_position": false,
+        "score": 88.76
       },
       {
         "symbol": "ZEC/USDT",
-        "price": 871.52,
-        "percentage_24h": 8.24,
-        "quote_volume_usdt": 333104174.44,
-        "spread_pct": 0.0367,
-        "range_position": 0.911,
+        "price": 894.87,
+        "percentage_24h": 13.06,
+        "quote_volume_usdt": 408288994.86,
+        "spread_pct": 0.0022,
+        "range_position": 0.904,
         "is_open_position": false,
-        "score": 87.787
+        "score": 86.6
       },
       {
-        "symbol": "HYPE/USDT",
-        "price": 64.06,
-        "percentage_24h": -5.17,
-        "quote_volume_usdt": 99939212.51,
-        "spread_pct": 0.0156,
-        "range_position": 0.652,
+        "symbol": "TRUMP/USDT",
+        "price": 0.838,
+        "percentage_24h": 7.02,
+        "quote_volume_usdt": 22435708.11,
+        "spread_pct": 0.1193,
+        "range_position": 0.719,
         "is_open_position": false,
-        "score": 87.129
+        "score": 85.223
       }
     ]
   },
