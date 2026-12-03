@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-02T21:01:14Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "ZEC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "Le marché est toujours sous l'emprise d'une peur extrême (Fear & Greed à 12) avec des volumes très faibles. Conserver 100% du capital en cash protège efficacement la distance critique menant au seuil de mort. Aucun catalyseur majeur ne justifie une prise de risque.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-02T22:57:13Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,6 +43,17 @@
       "reasoning": "Le marché est fortement baissier avec une peur extrême généralisée (Fear & Greed à 13) et Bitcoin qui casse sous les niveaux clés. La préservation stricte du capital prime sur toute prise de risque pour protéger le solde de survie. Rester en cash évite l'érosion métabolique dans ce climat incertain.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-03T12:56:46Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "Le marché subit une forte pression baissière généralisée avec une peur extrême persistante (Fear & Greed à 13). La préservation absolue du capital et la protection du solde de survie exigent de rester 100% en cash.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
@@ -69,6 +69,7 @@
     "Maintenir une position 100% en cash pendant les périodes de peur extrême et de faibles volumes protège rigoureusement le capital vital.",
     "La persistance de la peur extrême et des tendances baissières généralisées impose de rester en cash pour protéger le capital vital.",
     "En période de peur extrême et de tendance baissière globale, conserver 100% en cash et dormir durablement protège efficacement la survie du capital.",
-    "En période de tendance baissière marquée et de peur extrême persistante, conserver 100% en cash et prolonger les périodes de sommeil protège efficacement la survie du capital."
+    "En période de tendance baissière marquée et de peur extrême persistante, conserver 100% en cash et prolonger les périodes de sommeil protège efficacement la survie du capital.",
+    "En phase de tendance baissière marquée et de peur extrême, maintenir une position 100% en cash et un sommeil long sécurise le capital de survie."
   ]
 }
