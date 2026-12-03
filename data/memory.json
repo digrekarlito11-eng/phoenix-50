@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-02T08:10:29Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "ZEC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "Le marché persiste dans une zone de peur extrême avec un indice Fear & Greed à 12 et des volumes de marché globalement déprimés. Dans ce contexte délicat et incertain, maintenir une position 100% en cash protège efficacement le capital critique de survie. Aucune configuration technique actuelle ne justifie de prendre un risque de trade.",
-      "next_wakeup_minutes": 180,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-02T18:11:53Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,6 +43,17 @@
       "reasoning": "Le marché est baissier sur toutes les unités de temps principales avec un indice Fear & Greed à 13 (Peur Extrême). La priorité absolue est de préserver le capital en restant entièrement en cash pour éviter l'érosion métabolique et le risque de liquidation. Aucun catalyseur haussier fiable ne justifie une prise de position dans ce climat.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-03T08:58:10Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "Le marché est toujours plongé dans une peur extrême (Fear & Greed à 13) avec des tendances baissières généralisées et des volumes faibles. La préservation stricte du capital prime sur toute tentative de trade pour protéger le solde de survie. Rester en cash évite l'érosion métabolique et les risques inutiles.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
@@ -67,6 +67,7 @@
     "En période de peur extrême persistante et de faible volume, prolonger le sommeil et rester en cash protège efficacement le capital vital.",
     "Rester en cash lors des phases de peur extrême à faible volume garantit la préservation du capital contre les faux signaux.",
     "Maintenir une position 100% en cash pendant les périodes de peur extrême et de faibles volumes protège rigoureusement le capital vital.",
-    "La persistance de la peur extrême et des tendances baissières généralisées impose de rester en cash pour protéger le capital vital."
+    "La persistance de la peur extrême et des tendances baissières généralisées impose de rester en cash pour protéger le capital vital.",
+    "En période de peur extrême et de tendance baissière globale, conserver 100% en cash et dormir durablement protège efficacement la survie du capital."
   ]
 }
