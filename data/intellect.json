@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-04T10:14:51Z",
+    "collected_at_utc": "2026-12-04T12:56:18Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ALGO/USDT": {
-        "funding_rate": -0.000927,
-        "open_interest": 148525186.6,
-        "open_interest_change_pct": 0.303,
-        "top_trader_long_short_ratio": 0.742,
-        "top_trader_long_pct": 42.58,
-        "top_trader_short_pct": 57.42
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 4925203.75,
+        "open_interest_change_pct": 0.248,
+        "top_trader_long_short_ratio": 2.457,
+        "top_trader_long_pct": 71.07,
+        "top_trader_short_pct": 28.93
       },
-      "BTC/USDT": {
-        "funding_rate": 4e-05,
-        "open_interest": 122997.11,
-        "open_interest_change_pct": 0.397,
-        "top_trader_long_short_ratio": 1.942,
-        "top_trader_long_pct": 66.01,
-        "top_trader_short_pct": 33.99
+      "ETH/USDT": {
+        "funding_rate": 5.5e-05,
+        "open_interest": 2720844.15,
+        "open_interest_change_pct": 0.056,
+        "top_trader_long_short_ratio": 2.018,
+        "top_trader_long_pct": 66.87,
+        "top_trader_short_pct": 33.13
       },
       "NEAR/USDT": {
-        "funding_rate": -5.2e-05,
-        "open_interest": 41870660.0,
-        "open_interest_change_pct": -1.612,
-        "top_trader_long_short_ratio": 2.247,
-        "top_trader_long_pct": 69.2,
-        "top_trader_short_pct": 30.8
+        "funding_rate": -3.2e-05,
+        "open_interest": 42022037.0,
+        "open_interest_change_pct": -0.331,
+        "top_trader_long_short_ratio": 2.193,
+        "top_trader_long_pct": 68.69,
+        "top_trader_short_pct": 31.31
       },
-      "INJ/USDT": {
-        "funding_rate": -5e-06,
-        "open_interest": 3385155.2,
-        "open_interest_change_pct": 0.138,
-        "top_trader_long_short_ratio": 1.318,
-        "top_trader_long_pct": 56.86,
-        "top_trader_short_pct": 43.14
-      },
-      "XRP/USDT": {
-        "funding_rate": 5.3e-05,
-        "open_interest": 306145246.0,
-        "open_interest_change_pct": 1.043,
-        "top_trader_long_short_ratio": 1.604,
-        "top_trader_long_pct": 61.6,
-        "top_trader_short_pct": 38.4
+      "SUI/USDT": {
+        "funding_rate": 4e-05,
+        "open_interest": 94003735.6,
+        "open_interest_change_pct": -0.427,
+        "top_trader_long_short_ratio": 1.716,
+        "top_trader_long_pct": 63.19,
+        "top_trader_short_pct": 36.81
       },
       "TRUMP/USDT": {
-        "funding_rate": -4.8e-05,
-        "open_interest": 35457052.47,
-        "open_interest_change_pct": 0.176,
-        "top_trader_long_short_ratio": 1.433,
-        "top_trader_long_pct": 58.9,
-        "top_trader_short_pct": 41.1
+        "funding_rate": -7e-05,
+        "open_interest": 35588085.15,
+        "open_interest_change_pct": 1.156,
+        "top_trader_long_short_ratio": 1.419,
+        "top_trader_long_pct": 58.66,
+        "top_trader_short_pct": 41.34
+      },
+      "INJ/USDT": {
+        "funding_rate": 1.9e-05,
+        "open_interest": 3402363.7,
+        "open_interest_change_pct": -0.643,
+        "top_trader_long_short_ratio": 1.338,
+        "top_trader_long_pct": 57.23,
+        "top_trader_short_pct": 42.77
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Metaplanet drops 100K Bitcoin target, may sell about 15% of holdings",
-        "published": "Fri, 04 Dec 2026 07:52:32 +0000"
+        "title": "Gemini eyes switch to Amazon after Cloudflare CEO’s crypto warning",
+        "published": "Fri, 04 Dec 2026 12:38:40 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Ethereum’s next post-quantum test puts 65,536 validators on the clock",
-        "published": "Fri, 04 Dec 2026 07:17:55 +0000"
+        "title": "Bitcoin price tags $50K as developers pledge January quantum ‘proposals’",
+        "published": "Fri, 04 Dec 2026 10:54:21 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Fri, 04 Dec 2026 06:00:00 +0000"
+        "title": "Hardware wallet implants may share a source, Mark Karpelès says",
+        "published": "Fri, 04 Dec 2026 09:40:24 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-04T08:56:28.064108+00:00",
-    "news_collected_at_utc": "2026-12-04T08:56:28.064108+00:00",
+    "news_checked_at_utc": "2026-12-04T12:56:18.041056+00:00",
+    "news_collected_at_utc": "2026-12-04T12:56:18.041056+00:00",
     "yahoo_macro": {}
   }
 }
