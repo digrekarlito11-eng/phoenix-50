@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-03T12:56:46Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "BTC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "Le marché subit une forte pression baissière généralisée avec une peur extrême persistante (Fear & Greed à 13). La préservation absolue du capital et la protection du solde de survie exigent de rester 100% en cash.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-03T14:56:52Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,6 +43,17 @@
       "reasoning": "L'indice Fear & Greed est tombé à 6 (peur extrême absolue) et la tendance 4h reste nettement baissière sur l'ensemble des actifs. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-04T02:58:21Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "L'indice Fear & Greed s'enfonce à 6 (peur extrême absolue) dans un marché globalement orienté à la baisse sur les unités de temps majeures. La préservation stricte du capital exige de rester en cash pour protéger le solde de survie contre l'érosion métabolique.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
@@ -74,6 +74,7 @@
     "En période de peur extrême et de tendance baissière globale, conserver 100% en cash et prolonger le sommeil protège efficacement le capital.",
     "Face à une peur extrême persistante et des tendances baissières généralisées, rester en cash et prolonger les phases de sommeil protège efficacement le capital.",
     "Face à une peur extrême persistante et des tendances baissières généralisées, rester en cash et prolonger les phases de sommeil protège efficacement le capital.",
-    "Face à une peur extrême sévère et des tendances 4h baissières, maintenir 100% en cash avec un sommeil prolongé protège le capital de survie."
+    "Face à une peur extrême sévère et des tendances 4h baissières, maintenir 100% en cash avec un sommeil prolongé protège le capital de survie.",
+    "En situation de peur extrême absolue et de tendance baissière globale, maintenir 100% de liquidités et un sommeil long est indispensable pour la survie."
   ]
 }
