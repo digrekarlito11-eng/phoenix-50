@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 0.401108,
+  "cumulative_api_and_metabolism_cost_usd": 0.421874,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 49.5989,
+  "net_survival_balance_usd": 49.5781,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 15,
+  "lifespan_cycles": 16,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-03T22:56:12Z",
-  "last_heartbeat_utc": "2026-12-03T18:56:51Z",
+  "next_scheduled_wakeup_utc": "2026-12-04T05:13:35Z",
+  "last_heartbeat_utc": "2026-12-04T01:14:09Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -115,76 +115,82 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 49.5989,
       "cycle": 15
+    },
+    {
+      "timestamp": "2026-12-04T01:14:09Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 49.5781,
+      "cycle": 16
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-03T18:56:20Z",
+    "scanned_at_utc": "2026-12-04T01:13:42Z",
     "stats": {
       "total_markets": 4754,
       "active_usdt_spot": 536,
-      "liquid_filtered": 56,
+      "liquid_filtered": 59,
       "selected_count": 6
     },
     "candidates": [
       {
-        "symbol": "NEAR/USDT",
-        "price": 3.413,
-        "percentage_24h": 10.38,
-        "quote_volume_usdt": 290117220.7,
-        "spread_pct": 0.0293,
-        "range_position": 0.769,
+        "symbol": "BTC/USDT",
+        "price": 53338.83,
+        "percentage_24h": -9.94,
+        "quote_volume_usdt": 6959606671.96,
+        "spread_pct": 0.0,
+        "range_position": 0.283,
         "is_open_position": false,
-        "score": 91.813
+        "score": 92.588
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "price": 3.497,
+        "percentage_24h": 11.23,
+        "quote_volume_usdt": 284378401.39,
+        "spread_pct": 0.0286,
+        "range_position": 0.89,
+        "is_open_position": false,
+        "score": 88.08
+      },
+      {
+        "symbol": "TRUMP/USDT",
+        "price": 0.828,
+        "percentage_24h": 7.95,
+        "quote_volume_usdt": 25816598.69,
+        "spread_pct": 0.1209,
+        "range_position": 0.647,
+        "is_open_position": false,
+        "score": 87.602
       },
       {
         "symbol": "ETH/USDT",
-        "price": 1577.72,
-        "percentage_24h": -5.29,
-        "quote_volume_usdt": 1506082514.94,
+        "price": 1617.28,
+        "percentage_24h": -2.48,
+        "quote_volume_usdt": 1777515996.77,
         "spread_pct": 0.0006,
-        "range_position": 0.486,
+        "range_position": 0.719,
         "is_open_position": false,
-        "score": 88.645
+        "score": 87.187
       },
       {
-        "symbol": "SOL/USDT",
-        "price": 67.16,
-        "percentage_24h": -6.76,
-        "quote_volume_usdt": 516949413.89,
-        "spread_pct": 0.0149,
-        "range_position": 0.456,
+        "symbol": "XRP/USDT",
+        "price": 0.8686,
+        "percentage_24h": -6.6,
+        "quote_volume_usdt": 361015026.62,
+        "spread_pct": 0.0115,
+        "range_position": 0.33,
         "is_open_position": false,
-        "score": 87.908
+        "score": 84.298
       },
       {
-        "symbol": "ANTB/USDT",
-        "price": 119.47,
-        "percentage_24h": 8.82,
-        "quote_volume_usdt": 22354153.69,
-        "spread_pct": 0.0167,
-        "range_position": 0.722,
+        "symbol": "BNB/USDT",
+        "price": 523.49,
+        "percentage_24h": -6.66,
+        "quote_volume_usdt": 219009713.72,
+        "spread_pct": 0.0019,
+        "range_position": 0.365,
         "is_open_position": false,
-        "score": 87.235
-      },
-      {
-        "symbol": "SOXLB/USDT",
-        "price": 46.49,
-        "percentage_24h": 7.44,
-        "quote_volume_usdt": 75119671.08,
-        "spread_pct": 0.0215,
-        "range_position": 0.757,
-        "is_open_position": false,
-        "score": 87.034
-      },
-      {
-        "symbol": "BTC/USDT",
-        "price": 51830.89,
-        "percentage_24h": -12.82,
-        "quote_volume_usdt": 5882749094.24,
-        "spread_pct": 0.0,
-        "range_position": 0.108,
-        "is_open_position": false,
-        "score": 85.776
+        "score": 84.187
       }
     ]
   },

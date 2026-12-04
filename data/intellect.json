@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-03T18:56:20Z",
+    "collected_at_utc": "2026-12-04T01:13:42Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "BTC/USDT": {
+        "funding_rate": 9.5e-05,
+        "open_interest": 118530.14,
+        "open_interest_change_pct": 0.166,
+        "top_trader_long_short_ratio": 2.139,
+        "top_trader_long_pct": 68.14,
+        "top_trader_short_pct": 31.86
+      },
       "NEAR/USDT": {
-        "funding_rate": 9.8e-05,
-        "open_interest": 44863794.0,
-        "open_interest_change_pct": -0.71,
-        "top_trader_long_short_ratio": 1.985,
-        "top_trader_long_pct": 66.5,
-        "top_trader_short_pct": 33.5
+        "funding_rate": 0.0001,
+        "open_interest": 43661768.0,
+        "open_interest_change_pct": -0.625,
+        "top_trader_long_short_ratio": 2.077,
+        "top_trader_long_pct": 67.5,
+        "top_trader_short_pct": 32.5
+      },
+      "TRUMP/USDT": {
+        "funding_rate": -3.2e-05,
+        "open_interest": 35963922.32,
+        "open_interest_change_pct": -0.009,
+        "top_trader_long_short_ratio": 1.424,
+        "top_trader_long_pct": 58.75,
+        "top_trader_short_pct": 41.25
       },
       "ETH/USDT": {
-        "funding_rate": 7.2e-05,
-        "open_interest": 2673130.49,
-        "open_interest_change_pct": 0.012,
-        "top_trader_long_short_ratio": 1.966,
-        "top_trader_long_pct": 66.29,
-        "top_trader_short_pct": 33.71
+        "funding_rate": 0.0001,
+        "open_interest": 2674730.19,
+        "open_interest_change_pct": 0.802,
+        "top_trader_long_short_ratio": 2.103,
+        "top_trader_long_pct": 67.77,
+        "top_trader_short_pct": 32.23
       },
-      "SOL/USDT": {
-        "funding_rate": 7.7e-05,
-        "open_interest": 9689183.42,
-        "open_interest_change_pct": 0.565,
-        "top_trader_long_short_ratio": 1.447,
-        "top_trader_long_pct": 59.13,
-        "top_trader_short_pct": 40.87
+      "XRP/USDT": {
+        "funding_rate": 6e-05,
+        "open_interest": 287006962.0,
+        "open_interest_change_pct": -0.038,
+        "top_trader_long_short_ratio": 1.606,
+        "top_trader_long_pct": 61.63,
+        "top_trader_short_pct": 38.37
       },
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "BTC/USDT": {
-        "funding_rate": 5.4e-05,
-        "open_interest": 120486.64,
-        "open_interest_change_pct": 0.808,
-        "top_trader_long_short_ratio": 2.03,
-        "top_trader_long_pct": 67.0,
-        "top_trader_short_pct": 33.0
+      "BNB/USDT": {
+        "funding_rate": 3.8e-05,
+        "open_interest": 558062.55,
+        "open_interest_change_pct": -0.16,
+        "top_trader_long_short_ratio": 1.045,
+        "top_trader_long_pct": 51.11,
+        "top_trader_short_pct": 48.89
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Crypto stocks plunge as cybersecurity shares rally on AI security fears",
-        "published": "Thu, 03 Dec 2026 18:49:01 +0000"
+        "title": "Trump signs law making data centers pay their own grid costs",
+        "published": "Fri, 04 Dec 2026 00:37:19 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Trump Media reveals Bitcoin loan terms as sell-off pressures collateral",
-        "published": "Thu, 03 Dec 2026 18:06:57 +0000"
+        "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
+        "published": "Thu, 03 Dec 2026 22:27:13 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Who gets paid when stablecoins reach Jamaica?",
-        "published": "Thu, 03 Dec 2026 17:21:49 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Thu, 03 Dec 2026 22:21:25 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-03T18:56:20.107143+00:00",
-    "news_collected_at_utc": "2026-12-03T18:56:20.107143+00:00",
+    "news_checked_at_utc": "2026-12-04T01:13:42.708628+00:00",
+    "news_collected_at_utc": "2026-12-04T01:13:42.708628+00:00",
     "yahoo_macro": {}
   }
 }
