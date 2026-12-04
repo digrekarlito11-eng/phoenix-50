@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-04T04:56:34Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "BTC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "L'indice Fear & Greed reste à un niveau critique de peur extrême (6) couplé à une tendance baissière 4h sur tous les actifs. La préservation stricte du capital prime pour éviter toute perte inutile face à cette instabilité.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-04T08:57:03Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,12 +43,22 @@
       "reasoning": "L'indice Fear & Greed reste enlisé à 6 (peur extrême absolue) dans un marché globalement baissier sur les unités de temps majeures. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-04T16:59:35Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "L'indice Fear & Greed reste critique à 6 (peur extrême) et les tendances 4h demeurent baissières sur les principaux actifs. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique. Nous prolongeons le sommeil pour économiser nos ressources.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
   "winning_strategies": [],
   "lessons_learned": [
-    "En situation de peur extrême et d'indicateurs techniques surachetés, maintenir la position en cash protège efficacement le capital contre les risques de correction soudaine.",
     "En situation de peur extrême et de volumes de marché en berne, rester en cash évite l'érosion métabolique et protège le capital.",
     "En période de peur extrême persistante, rester en cash évite toute exposition inutile et protège rigoureusement le capital vital.",
     "En période de peur extrême persistante et de faible volume, prolonger le sommeil et rester en cash protège efficacement le capital vital.",
@@ -78,6 +77,7 @@
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "Face à une peur extrême sévère et des tendances baissières généralisées, conserver 100% de liquidités et maximiser la période de sommeil protège efficacement le capital de survie.",
-    "Face à une peur extrême persistante et des tendances baissières généralisées, conserver 100% de liquidité et maximiser le sommeil protège efficacement le capital."
+    "Face à une peur extrême persistante et des tendances baissières généralisées, conserver 100% de liquidité et maximiser le sommeil protège efficacement le capital.",
+    "En période de peur extrême et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie."
   ]
 }
