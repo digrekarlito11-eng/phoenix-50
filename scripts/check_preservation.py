@@ -24,8 +24,16 @@ def verify(ref: str = "HEAD") -> list[str]:
         if "DRY_RUN" not in text or "is_live" not in text: missing.append("LIVE/DRY_RUN barriers")
     return missing
 
+def verify_worktree(root: Path = Path(".")) -> list[str]:
+    missing=[p for p in CRITICAL if not (root/p).exists()]
+    reducer=root/"src/transaction_recovery.py"
+    if reducer.exists() and "def reduce_transaction" not in reducer.read_text(encoding="utf-8"): missing.append("reduce_transaction")
+    cfg=root/"src/config.py"
+    if cfg.exists() and ("DRY_RUN" not in cfg.read_text(encoding="utf-8") or "is_live" not in cfg.read_text(encoding="utf-8")): missing.append("LIVE/DRY_RUN barriers")
+    return missing
+
 def main() -> int:
-    p=argparse.ArgumentParser(); p.add_argument("--ref",default="HEAD"); args=p.parse_args(); missing=verify(args.ref)
+    p=argparse.ArgumentParser(); p.add_argument("--ref",default="HEAD"); p.add_argument("--worktree",action="store_true"); args=p.parse_args(); missing=verify_worktree() if args.worktree else verify(args.ref)
     if missing: print("PRESERVATION FAILURE: " + ", ".join(missing)); return 1
     print(f"PRESERVATION OK: {args.ref} ({len(CRITICAL)} critical paths)"); return 0
 if __name__ == "__main__": raise SystemExit(main())
