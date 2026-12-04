@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-04T08:56:28Z",
+    "collected_at_utc": "2026-12-04T10:14:51Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "ALGO/USDT": {
+        "funding_rate": -0.000927,
+        "open_interest": 148525186.6,
+        "open_interest_change_pct": 0.303,
+        "top_trader_long_short_ratio": 0.742,
+        "top_trader_long_pct": 42.58,
+        "top_trader_short_pct": 57.42
+      },
       "BTC/USDT": {
-        "funding_rate": 1.3e-05,
-        "open_interest": 121836.75,
-        "open_interest_change_pct": 0.932,
-        "top_trader_long_short_ratio": 1.991,
-        "top_trader_long_pct": 66.57,
-        "top_trader_short_pct": 33.43
+        "funding_rate": 4e-05,
+        "open_interest": 122997.11,
+        "open_interest_change_pct": 0.397,
+        "top_trader_long_short_ratio": 1.942,
+        "top_trader_long_pct": 66.01,
+        "top_trader_short_pct": 33.99
       },
       "NEAR/USDT": {
-        "funding_rate": -1.5e-05,
-        "open_interest": 42542227.0,
-        "open_interest_change_pct": 0.337,
-        "top_trader_long_short_ratio": 2.212,
-        "top_trader_long_pct": 68.87,
-        "top_trader_short_pct": 31.13
+        "funding_rate": -5.2e-05,
+        "open_interest": 41870660.0,
+        "open_interest_change_pct": -1.612,
+        "top_trader_long_short_ratio": 2.247,
+        "top_trader_long_pct": 69.2,
+        "top_trader_short_pct": 30.8
+      },
+      "INJ/USDT": {
+        "funding_rate": -5e-06,
+        "open_interest": 3385155.2,
+        "open_interest_change_pct": 0.138,
+        "top_trader_long_short_ratio": 1.318,
+        "top_trader_long_pct": 56.86,
+        "top_trader_short_pct": 43.14
       },
       "XRP/USDT": {
-        "funding_rate": 3.8e-05,
-        "open_interest": 301455824.4,
-        "open_interest_change_pct": 0.844,
-        "top_trader_long_short_ratio": 1.605,
-        "top_trader_long_pct": 61.62,
-        "top_trader_short_pct": 38.38
+        "funding_rate": 5.3e-05,
+        "open_interest": 306145246.0,
+        "open_interest_change_pct": 1.043,
+        "top_trader_long_short_ratio": 1.604,
+        "top_trader_long_pct": 61.6,
+        "top_trader_short_pct": 38.4
       },
       "TRUMP/USDT": {
-        "funding_rate": -2.8e-05,
-        "open_interest": 35046027.89,
-        "open_interest_change_pct": -1.571,
-        "top_trader_long_short_ratio": 1.387,
-        "top_trader_long_pct": 58.11,
-        "top_trader_short_pct": 41.89
-      },
-      "MSTRB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "BNB/USDT": {
-        "funding_rate": 0.0,
-        "open_interest": 565941.89,
-        "open_interest_change_pct": 0.408,
-        "top_trader_long_short_ratio": 1.062,
-        "top_trader_long_pct": 51.51,
-        "top_trader_short_pct": 48.49
+        "funding_rate": -4.8e-05,
+        "open_interest": 35457052.47,
+        "open_interest_change_pct": 0.176,
+        "top_trader_long_short_ratio": 1.433,
+        "top_trader_long_pct": 58.9,
+        "top_trader_short_pct": 41.1
       }
     },
     "top_news": [
