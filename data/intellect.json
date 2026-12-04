@@ -13,26 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-04T16:58:43Z",
+    "collected_at_utc": "2026-12-04T19:26:35Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 7.9e-05,
-        "open_interest": 122176.97,
-        "open_interest_change_pct": -0.086,
-        "top_trader_long_short_ratio": 2.006,
-        "top_trader_long_pct": 66.74,
-        "top_trader_short_pct": 33.26
-      },
-      "KORUB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ZEC/USDT": {
+        "funding_rate": 8e-05,
+        "open_interest": 500723.35,
+        "open_interest_change_pct": -1.729,
+        "top_trader_long_short_ratio": 1.519,
+        "top_trader_long_pct": 60.31,
+        "top_trader_short_pct": 39.69
       },
       "SOXSB/USDT": {
         "funding_rate": null,
@@ -42,13 +34,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "XRP/USDT": {
-        "funding_rate": 2.7e-05,
-        "open_interest": 309932609.4,
-        "open_interest_change_pct": 1.051,
-        "top_trader_long_short_ratio": 1.546,
-        "top_trader_long_pct": 60.72,
-        "top_trader_short_pct": 39.28
+      "BTC/USDT": {
+        "funding_rate": 9.9e-05,
+        "open_interest": 123362.22,
+        "open_interest_change_pct": -0.84,
+        "top_trader_long_short_ratio": 2.034,
+        "top_trader_long_pct": 67.04,
+        "top_trader_short_pct": 32.96
+      },
+      "KORUB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
       "SNDKB/USDT": {
         "funding_rate": null,
@@ -58,13 +58,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ETH/USDT": {
-        "funding_rate": 7.4e-05,
-        "open_interest": 2748373.9,
-        "open_interest_change_pct": 0.526,
-        "top_trader_long_short_ratio": 1.977,
-        "top_trader_long_pct": 66.41,
-        "top_trader_short_pct": 33.59
+      "SOL/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 10644103.03,
+        "open_interest_change_pct": 0.175,
+        "top_trader_long_short_ratio": 1.645,
+        "top_trader_long_pct": 62.19,
+        "top_trader_short_pct": 37.81
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Hyperliquid’s post-quantum technical proposal expected in Q1 2027",
-        "published": "Fri, 04 Dec 2026 13:49:00 +0000"
+        "title": "CFTC sets out public-interest test for prediction markets",
+        "published": "Fri, 04 Dec 2026 17:48:49 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Fri, 04 Dec 2026 13:27:41 +0000"
+        "title": "US economy loses 6,000 jobs in November ahead of Fed rate decision",
+        "published": "Fri, 04 Dec 2026 17:18:57 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "BlackRock says L2 fee sharing may improve Ether value accrual",
-        "published": "Fri, 04 Dec 2026 13:01:00 +0000"
+        "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
+        "published": "Fri, 04 Dec 2026 17:02:57 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-04T14:59:29.684821+00:00",
-    "news_collected_at_utc": "2026-12-04T14:59:29.684821+00:00",
+    "news_checked_at_utc": "2026-12-04T19:26:35.787223+00:00",
+    "news_collected_at_utc": "2026-12-04T19:26:35.787223+00:00",
     "yahoo_macro": {}
   }
 }
