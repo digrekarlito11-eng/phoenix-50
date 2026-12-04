@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-04T12:56:18Z",
+    "collected_at_utc": "2026-12-04T14:59:30Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "HYPE/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 4925203.75,
-        "open_interest_change_pct": 0.248,
-        "top_trader_long_short_ratio": 2.457,
-        "top_trader_long_pct": 71.07,
-        "top_trader_short_pct": 28.93
+      "ZEC/USDT": {
+        "funding_rate": 4.5e-05,
+        "open_interest": 504718.72,
+        "open_interest_change_pct": -0.062,
+        "top_trader_long_short_ratio": 1.546,
+        "top_trader_long_pct": 60.73,
+        "top_trader_short_pct": 39.27
       },
-      "ETH/USDT": {
-        "funding_rate": 5.5e-05,
-        "open_interest": 2720844.15,
-        "open_interest_change_pct": 0.056,
-        "top_trader_long_short_ratio": 2.018,
-        "top_trader_long_pct": 66.87,
-        "top_trader_short_pct": 33.13
+      "BTC/USDT": {
+        "funding_rate": 7e-05,
+        "open_interest": 122396.06,
+        "open_interest_change_pct": -0.575,
+        "top_trader_long_short_ratio": 1.964,
+        "top_trader_long_pct": 66.27,
+        "top_trader_short_pct": 33.73
       },
-      "NEAR/USDT": {
-        "funding_rate": -3.2e-05,
-        "open_interest": 42022037.0,
-        "open_interest_change_pct": -0.331,
-        "top_trader_long_short_ratio": 2.193,
-        "top_trader_long_pct": 68.69,
-        "top_trader_short_pct": 31.31
+      "STRK/USDT": {
+        "funding_rate": -0.000309,
+        "open_interest": 640881015.2,
+        "open_interest_change_pct": -2.039,
+        "top_trader_long_short_ratio": 1.634,
+        "top_trader_long_pct": 62.03,
+        "top_trader_short_pct": 37.97
       },
-      "SUI/USDT": {
-        "funding_rate": 4e-05,
-        "open_interest": 94003735.6,
-        "open_interest_change_pct": -0.427,
-        "top_trader_long_short_ratio": 1.716,
-        "top_trader_long_pct": 63.19,
-        "top_trader_short_pct": 36.81
+      "SOXSB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "TRUMP/USDT": {
-        "funding_rate": -7e-05,
-        "open_interest": 35588085.15,
-        "open_interest_change_pct": 1.156,
-        "top_trader_long_short_ratio": 1.419,
-        "top_trader_long_pct": 58.66,
-        "top_trader_short_pct": 41.34
+      "KORUB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "INJ/USDT": {
-        "funding_rate": 1.9e-05,
-        "open_interest": 3402363.7,
-        "open_interest_change_pct": -0.643,
-        "top_trader_long_short_ratio": 1.338,
-        "top_trader_long_pct": 57.23,
-        "top_trader_short_pct": 42.77
+      "XRP/USDT": {
+        "funding_rate": 2.1e-05,
+        "open_interest": 306885171.0,
+        "open_interest_change_pct": -0.731,
+        "top_trader_long_short_ratio": 1.574,
+        "top_trader_long_pct": 61.15,
+        "top_trader_short_pct": 38.85
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Gemini eyes switch to Amazon after Cloudflare CEO’s crypto warning",
-        "published": "Fri, 04 Dec 2026 12:38:40 +0000"
+        "title": "Hyperliquid’s post-quantum technical proposal expected in Q1 2027",
+        "published": "Fri, 04 Dec 2026 13:49:00 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin price tags $50K as developers pledge January quantum ‘proposals’",
-        "published": "Fri, 04 Dec 2026 10:54:21 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 04 Dec 2026 13:27:41 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Hardware wallet implants may share a source, Mark Karpelès says",
-        "published": "Fri, 04 Dec 2026 09:40:24 +0000"
+        "title": "BlackRock says L2 fee sharing may improve Ether value accrual",
+        "published": "Fri, 04 Dec 2026 13:01:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-04T12:56:18.041056+00:00",
-    "news_collected_at_utc": "2026-12-04T12:56:18.041056+00:00",
+    "news_checked_at_utc": "2026-12-04T14:59:29.684821+00:00",
+    "news_collected_at_utc": "2026-12-04T14:59:29.684821+00:00",
     "yahoo_macro": {}
   }
 }
