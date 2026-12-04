@@ -184,31 +184,26 @@ def _run_heartbeat_locked(
         sm.save_intent(intent)
         return intent
 
-    def commit_fill(trade: Dict[str, Any], cash_change: float) -> None:
-        nonlocal trades, usdt_free, real_equity
-        usdt_free = round(usdt_free + cash_change, 6)
-        real_equity = round(usdt_free + sum(p["value_usd"] for p in positions.values()), 6)
-        cumulative_fees = float(state.get("cumulative_trading_fees_usd", 0.0)) + trade["fee_usd"]
-        state.update(
-            usdt_free_usd=usdt_free,
-            real_binance_equity_usd=real_equity,
-            cumulative_trading_fees_usd=round(cumulative_fees, 6),
-            net_survival_balance_usd=round(
-                real_equity - state.get("cumulative_api_and_metabolism_cost_usd", 0.0), 6
-            ),
-        )
-        if active_intent is not None:
-            active_intent["status"] = "CONFIRMED"
-            active_intent["snapshot"] = {"state": state, "trades": [*trades, trade]}
-            sm.save_intent(active_intent)
-        trades = [*trades, trade]
-        sm.save_trade_checkpoint(state, trades, event_id=trade.get("event_id"))
-        if active_intent is not None:
-            active_intent["status"] = "APPLIED"
-            sm.save_intent(active_intent)
-            active_intent["status"] = "COMMITTED"
-            sm.save_intent(active_intent)
-            sm.clear_intent()
+    def apply_order(intent: Dict[str, Any], order: Dict[str, Any], action: str, template: Dict[str, Any]) -> Dict[str, Any]:
+        nonlocal state, trades, positions, usdt_free, real_equity
+        from src.transaction_recovery import reduce_transaction
+        intent["recovery_context"]["trade_template"] = copy.deepcopy(template)
+        next_state, next_trades, _ = reduce_transaction(state, trades, intent, order)
+        intent["status"] = "CONFIRMED"
+        intent["snapshot"] = {"state": next_state, "trades": next_trades}
+        sm.save_intent(intent)
+        state, trades = next_state, next_trades
+        positions = state.get("positions", {})
+        usdt_free = float(state["usdt_free_usd"])
+        real_equity = float(state["real_binance_equity_usd"])
+        sm.save_trade_checkpoint(state, trades, event_id=intent["event_id"])
+        intent["status"] = "APPLIED"
+        sm.save_intent(intent)
+        intent["status"] = "COMMITTED"
+        sm.save_intent(intent)
+        sm.clear_intent()
+        memory["recent_trades"] = trades[-10:]
+        return trades[-1]
         memory["recent_trades"] = trades[-10:]
         try:
             from src.telegram_reporter import send_instant_alert
@@ -217,44 +212,6 @@ def _run_heartbeat_locked(
         except Exception as exc:
             logger.warning("Alerte de transaction indisponible (%s).", type(exc).__name__)
 
-    def commit_sale(
-        symbol: str, order: Dict[str, Any], action: str, reason: str, confidence: Optional[float] = None
-    ) -> Dict[str, Any]:
-        position = positions[symbol]
-        quantity = float(position["quantity"])
-        filled = float(order["amount"])
-        if not 0 < filled <= quantity:
-            raise ValueError(f"Quantité simulée incohérente pour {symbol}.")
-        entry_price = float(position.get("entry_price") or order["price"])
-        entry_fee = float(position.get("entry_fee_remaining_usd", position.get("entry_fee_usd", 0.0)))
-        fee_for_fill = entry_fee if abs(filled - quantity) <= 1e-12 else entry_fee * filled / quantity
-        left = round(quantity - filled, 12)
-        if left > 0:
-            position.update(quantity=left, value_usd=left * position["price_usd"],
-                            entry_fee_remaining_usd=max(0.0, entry_fee - fee_for_fill),
-                            entry_fee_usd=max(0.0, entry_fee - fee_for_fill))
-        else:
-            del positions[symbol]
-        trade = {
-            "event_id": active_intent["event_id"] if active_intent else uuid.uuid4().hex,
-            "trade_id": order.get("id"),
-            "timestamp": utc_now_iso(),
-            "symbol": symbol,
-            "action": action,
-            "price": order["price"],
-            "quantity": filled,
-            "cost_usd": order["cost"],
-            "fee_usd": order["fee_usd"],
-            "realized_pnl_usd": round(
-                order["cost"] - entry_price * filled - order["fee_usd"] - fee_for_fill, 6
-            ),
-            "mode": cfg.trading_mode,
-            "reasoning": reason,
-        }
-        if confidence is not None:
-            trade["confidence"] = confidence
-        commit_fill(trade, order["cost"] - order["fee_usd"])
-        return trade
 
     total_token_usage = TokenUsage(0, 0)
     protected_exits = {
@@ -294,7 +251,7 @@ def _run_heartbeat_locked(
         except Exception:
             failed_exits.append(f"{symbol} ({action})")
             continue
-        sales_to_review.append(commit_sale(symbol, order, action, reason))
+        sales_to_review.append(apply_order(active_intent, order, action, {"action": action, "reasoning": reason}))
     if failed_exits:
         return _record_cycle_failure(sm, state, "Sorties simulées à reprendre : " + ", ".join(failed_exits))
 
@@ -428,37 +385,14 @@ def _run_heartbeat_locked(
         stop_price = order["price"] * (1.0 - verdict.clamped_stop_loss_pct)
         sl_order = client.place_stop_loss_order(decision.symbol, order["amount"], stop_price)
 
-        positions[decision.symbol] = {
-            "base": decision.symbol.split("/")[0],
-            "opened_at_utc": utc_now_iso(),
-            "quantity": order["amount"],
-            "price_usd": order["price"],
-            "value_usd": order["cost"],
-            "entry_price": order["price"],
-            "entry_fee_usd": order["fee_usd"],
-            "entry_fee_remaining_usd": order["fee_usd"],
-            "stop_loss_pct": verdict.clamped_stop_loss_pct,
+        trade_record = apply_order(active_intent, order, "BUY", {
+            "action": "BUY", "base": decision.symbol.split("/")[0],
+            "opened_at_utc": utc_now_iso(), "stop_loss_pct": verdict.clamped_stop_loss_pct,
             "take_profit_pct": verdict.clamped_take_profit_pct,
             "stop_loss_order_id": sl_order["id"] if sl_order else None,
-        }
-        trade_record = {
-            "event_id": active_intent["event_id"] if active_intent else uuid.uuid4().hex,
-            "trade_id": order.get("id"),
-            "timestamp": utc_now_iso(),
-            "symbol": decision.symbol,
-            "action": "BUY",
-            "price": order["price"],
-            "quantity": order["amount"],
-            "cost_usd": order["cost"],
-            "fee_usd": order["fee_usd"],
-            "stop_loss_pct": verdict.clamped_stop_loss_pct,
-            "take_profit_pct": verdict.clamped_take_profit_pct,
-            "confidence": decision.confidence,
-            "realized_pnl_usd": None,
-            "mode": cfg.trading_mode,
+            "confidence": decision.confidence, "realized_pnl_usd": None,
             "reasoning": decision.reasoning,
-        }
-        commit_fill(trade_record, -order["cost"] - order["fee_usd"])
+        })
         executed_action = "BUY"
 
     elif verdict.approved and decision.action == "SELL":
@@ -476,7 +410,9 @@ def _run_heartbeat_locked(
         active_intent["status"] = "SUBMITTED"
         active_intent["exchange_order_id"] = order.get("id")
         sm.save_intent(active_intent)
-        sales_to_review.append(commit_sale(decision.symbol, order, "SELL", decision.reasoning, decision.confidence))
+        sales_to_review.append(apply_order(active_intent, order, "SELL", {
+            "action": "SELL", "reasoning": decision.reasoning, "confidence": decision.confidence,
+        }))
         executed_action = "SELL"
     else:
         logger.info("Exécution : HOLD (%s)", verdict.reason)

@@ -28,7 +28,8 @@ def reduce_transaction(state_before: Dict[str, Any], trades_before: List[Dict[st
         return state, trades, {"event_id": event_id, "client_order_id": intent.get("client_order_id")}
     positions = copy.deepcopy(state.get("positions", {})); usdt = _dec(state.get("usdt_free_usd", 0), "solde")
     context = copy.deepcopy(intent.get("recovery_context") or {}); template = copy.deepcopy(context.get("trade_template") or {})
-    template.update(event_id=event_id, client_order_id=intent.get("client_order_id"), symbol=symbol, action=side, price=_money(price), quantity=_money(qty), cost_usd=_money(cost), fee_usd=_money(fee), mode="DRY_RUN")
+    template.update(event_id=event_id, client_order_id=intent.get("client_order_id"), symbol=symbol, price=_money(price), quantity=_money(qty), cost_usd=_money(cost), fee_usd=_money(fee), mode="DRY_RUN")
+    template.setdefault("action", side)
     if side == "BUY":
         if symbol in positions: raise ValueError("Position déjà présente.")
         if usdt < cost+fee: raise ValueError("Solde USDT insuffisant.")
