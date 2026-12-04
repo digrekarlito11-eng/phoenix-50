@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-04T20:57:52Z",
+    "collected_at_utc": "2026-12-04T22:56:44Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 123192.23,
-        "open_interest_change_pct": 0.081,
-        "top_trader_long_short_ratio": 2.073,
-        "top_trader_long_pct": 67.46,
-        "top_trader_short_pct": 32.54
-      },
-      "SOL/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 10808632.38,
-        "open_interest_change_pct": 1.869,
-        "top_trader_long_short_ratio": 1.665,
-        "top_trader_long_pct": 62.47,
-        "top_trader_short_pct": 37.53
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.000322,
-        "open_interest": 592690472.7,
-        "open_interest_change_pct": -0.245,
-        "top_trader_long_short_ratio": 1.636,
-        "top_trader_long_pct": 62.06,
-        "top_trader_short_pct": 37.94
-      },
-      "XRP/USDT": {
-        "funding_rate": 7.7e-05,
-        "open_interest": 314160073.1,
-        "open_interest_change_pct": -0.047,
-        "top_trader_long_short_ratio": 1.545,
-        "top_trader_long_pct": 60.71,
-        "top_trader_short_pct": 39.29
-      },
       "ZEC/USDT": {
-        "funding_rate": 6.1e-05,
-        "open_interest": 496842.58,
-        "open_interest_change_pct": 0.14,
-        "top_trader_long_short_ratio": 1.513,
-        "top_trader_long_pct": 60.21,
-        "top_trader_short_pct": 39.79
+        "funding_rate": -6e-05,
+        "open_interest": 468421.46,
+        "open_interest_change_pct": -1.142,
+        "top_trader_long_short_ratio": 1.518,
+        "top_trader_long_pct": 60.29,
+        "top_trader_short_pct": 39.71
+      },
+      "BTC/USDT": {
+        "funding_rate": 5.7e-05,
+        "open_interest": 120236.94,
+        "open_interest_change_pct": -0.493,
+        "top_trader_long_short_ratio": 2.143,
+        "top_trader_long_pct": 68.18,
+        "top_trader_short_pct": 31.82
       },
       "ETH/USDT": {
-        "funding_rate": 9.4e-05,
-        "open_interest": 2787388.85,
-        "open_interest_change_pct": 0.2,
-        "top_trader_long_short_ratio": 2.118,
-        "top_trader_long_pct": 67.93,
-        "top_trader_short_pct": 32.07
+        "funding_rate": 4e-05,
+        "open_interest": 2737866.27,
+        "open_interest_change_pct": -0.378,
+        "top_trader_long_short_ratio": 2.269,
+        "top_trader_long_pct": 69.41,
+        "top_trader_short_pct": 30.59
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 5160898.15,
+        "open_interest_change_pct": 0.714,
+        "top_trader_long_short_ratio": 2.443,
+        "top_trader_long_pct": 70.95,
+        "top_trader_short_pct": 29.05
+      },
+      "SNDKB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "NVDAB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "CFTC sets out public-interest test for prediction markets",
-        "published": "Fri, 04 Dec 2026 17:48:49 +0000"
+        "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
+        "published": "Fri, 04 Dec 2026 22:46:06 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "US economy loses 6,000 jobs in November ahead of Fed rate decision",
-        "published": "Fri, 04 Dec 2026 17:18:57 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 04 Dec 2026 22:28:34 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
-        "published": "Fri, 04 Dec 2026 17:02:57 +0000"
+        "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
+        "published": "Fri, 04 Dec 2026 21:48:33 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-04T19:26:35.787223+00:00",
-    "news_collected_at_utc": "2026-12-04T19:26:35.787223+00:00",
+    "news_checked_at_utc": "2026-12-04T22:56:43.949475+00:00",
+    "news_collected_at_utc": "2026-12-04T22:56:43.949475+00:00",
     "yahoo_macro": {}
   }
 }
