@@ -13,89 +13,89 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-02T18:11:19Z",
+    "collected_at_utc": "2026-12-04T20:57:52Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 123192.23,
+        "open_interest_change_pct": 0.081,
+        "top_trader_long_short_ratio": 2.073,
+        "top_trader_long_pct": 67.46,
+        "top_trader_short_pct": 32.54
+      },
+      "SOL/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 10808632.38,
+        "open_interest_change_pct": 1.869,
+        "top_trader_long_short_ratio": 1.665,
+        "top_trader_long_pct": 62.47,
+        "top_trader_short_pct": 37.53
+      },
+      "STRK/USDT": {
+        "funding_rate": -0.000322,
+        "open_interest": 592690472.7,
+        "open_interest_change_pct": -0.245,
+        "top_trader_long_short_ratio": 1.636,
+        "top_trader_long_pct": 62.06,
+        "top_trader_short_pct": 37.94
+      },
+      "XRP/USDT": {
+        "funding_rate": 7.7e-05,
+        "open_interest": 314160073.1,
+        "open_interest_change_pct": -0.047,
+        "top_trader_long_short_ratio": 1.545,
+        "top_trader_long_pct": 60.71,
+        "top_trader_short_pct": 39.29
       },
       "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 476095.81,
-        "open_interest_change_pct": -0.009,
-        "top_trader_long_short_ratio": 1.667,
-        "top_trader_long_pct": 62.51,
-        "top_trader_short_pct": 37.49
+        "funding_rate": 6.1e-05,
+        "open_interest": 496842.58,
+        "open_interest_change_pct": 0.14,
+        "top_trader_long_short_ratio": 1.513,
+        "top_trader_long_pct": 60.21,
+        "top_trader_short_pct": 39.79
       },
-      "CRCLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "MUB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "NEAR/USDT": {
-        "funding_rate": 7.2e-05,
-        "open_interest": 45459535.0,
-        "open_interest_change_pct": 0.22,
-        "top_trader_long_short_ratio": 1.885,
-        "top_trader_long_pct": 65.33,
-        "top_trader_short_pct": 34.67
-      },
-      "NVDAB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ETH/USDT": {
+        "funding_rate": 9.4e-05,
+        "open_interest": 2787388.85,
+        "open_interest_change_pct": 0.2,
+        "top_trader_long_short_ratio": 2.118,
+        "top_trader_long_pct": 67.93,
+        "top_trader_short_pct": 32.07
       }
     },
     "top_news": [
+      {
+        "source": "Binance",
+        "title": "Notice on New Stocks on Binance Stock Trading and Recurring Buy - 2026-12-03",
+        "published": ""
+      },
       {
         "source": "Binance",
         "title": "Binance Will Add Monad (MON) on Earn, Buy Crypto, Convert, VIP Loan & Margin",
         "published": ""
       },
       {
-        "source": "Binance",
-        "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-03)",
-        "published": ""
+        "source": "CoinTelegraph",
+        "title": "CFTC sets out public-interest test for prediction markets",
+        "published": "Fri, 04 Dec 2026 17:48:49 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Frozen USD1 from Binance hack returned to exchange",
-        "published": "Wed, 02 Dec 2026 17:41:57 +0000"
+        "title": "US economy loses 6,000 jobs in November ahead of Fed rate decision",
+        "published": "Fri, 04 Dec 2026 17:18:57 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin drops further below $60K as Nvidia chip controversy weighs on stocks",
-        "published": "Wed, 02 Dec 2026 17:10:07 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "EXCLUSIVE: How THORChain reopened Ether trading after the $1.5B Bybit hack",
-        "published": "Wed, 02 Dec 2026 15:00:00 +0000"
+        "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
+        "published": "Fri, 04 Dec 2026 17:02:57 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-02T18:11:18.536339+00:00",
-    "news_collected_at_utc": "2026-12-02T18:11:18.536339+00:00",
+    "news_checked_at_utc": "2026-12-04T19:26:35.787223+00:00",
+    "news_collected_at_utc": "2026-12-04T19:26:35.787223+00:00",
     "yahoo_macro": {}
   }
 }
