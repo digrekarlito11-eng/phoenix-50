@@ -166,6 +166,12 @@ class Config:
     # Chemins de persistance
     data_dir: Path = DATA_DIR
 
+    def __post_init__(self) -> None:
+        if self.trading_mode not in {"DRY_RUN", "LIVE"}:
+            raise ValueError("TRADING_MODE doit être DRY_RUN ou LIVE.")
+        if self.trading_mode == "DRY_RUN" and any((self.binance_api_key, self.binance_api_secret, self.binance_proxy_url)):
+            raise RuntimeError("Configuration Binance LIVE détectée en DRY_RUN.")
+
     @property
     def is_live(self) -> bool:
         return self.trading_mode == "LIVE"
