@@ -248,6 +248,14 @@ class BinanceSpotClient:
 
     def place_market_buy(self, symbol: str, usdt_amount: float) -> Dict[str, Any]:
         """Exécute un ordre d'achat Spot au marché en respectant LOT_SIZE et MIN_NOTIONAL."""
+        if not self.config.is_live:
+            price = 100.0
+            qty = round(float(usdt_amount) / price, 8)
+            if qty <= 0 or qty * price < 5.0:
+                raise ValueError("Montant DRY_RUN inférieur au minimum simulé.")
+            notional = qty * price
+            return {"id":"DRY_RUN_BUY", "symbol":symbol, "side":"buy", "price":price, "amount":qty,
+                    "cost":round(notional, 4), "fee_usd":round(notional * PAPER_FEE_RATE, 6), "simulated":True}
         price = self.fetch_ticker_price(symbol)
         filters = self.get_symbol_filters(symbol)
         raw_qty = usdt_amount / price
@@ -290,6 +298,14 @@ class BinanceSpotClient:
 
     def place_market_sell(self, symbol: str, quantity: float) -> Dict[str, Any]:
         """Exécute un ordre de vente Spot au marché."""
+        if not self.config.is_live:
+            price = 100.0
+            qty = round(float(quantity), 8)
+            if qty <= 0 or qty * price < 5.0:
+                raise ValueError("Quantité DRY_RUN inférieure au minimum simulé.")
+            notional = qty * price
+            return {"id":"DRY_RUN_SELL", "symbol":symbol, "side":"sell", "price":price, "amount":qty,
+                    "cost":round(notional, 4), "fee_usd":round(notional * PAPER_FEE_RATE, 6), "simulated":True}
         price = self.fetch_ticker_price(symbol)
         filters = self.get_symbol_filters(symbol)
         qty = self.round_quantity(symbol, quantity)
