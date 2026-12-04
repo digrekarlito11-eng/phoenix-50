@@ -10,6 +10,7 @@ Gère :
 from __future__ import annotations
 
 import logging
+import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
@@ -162,42 +163,19 @@ class SurvivalEngine:
             filled = float(fill["amount"])
             if not 0 < filled <= quantity:
                 continue
-            amount_left = round(quantity - filled, 12)
-            fee = float(fill["fee_usd"])
-            cash += float(fill["cost"]) - fee
-            fees += fee
-            entry_fee = float(position.get("entry_fee_usd", 0.0))
-            entry = float(position.get("entry_price", position["price_usd"]))
-            trade = {
-                "timestamp": utc_now_iso(),
+            from src.transaction_recovery import reduce_transaction
+            event_id = uuid.uuid4().hex
+            intent = {
+                "event_id": event_id,
+                "client_order_id": "phoenix-liquidation-" + event_id,
                 "symbol": symbol,
-                "action": "SELL_LIQUIDATION",
-                "price": fill["price"],
-                "quantity": filled,
-                "cost_usd": fill["cost"],
-                "fee_usd": fee,
-                "realized_pnl_usd": round(fill["cost"] - filled * entry - fee - entry_fee * filled / quantity, 6),
-                "mode": self.config.trading_mode,
+                "side": "SELL",
+                "recovery_context": {"trade_template": {"action": "SELL_LIQUIDATION", "reasoning": death_reason}},
             }
-            if amount_left:
-                position.update(quantity=amount_left, value_usd=amount_left * position["price_usd"],
-                                entry_fee_usd=entry_fee * amount_left / quantity)
-            else:
-                del positions[symbol]
-            state.update(
-                usdt_free_usd=round(cash, 6),
-                real_binance_equity_usd=round(cash + sum(p["value_usd"] for p in positions.values()), 6),
-                cumulative_trading_fees_usd=round(fees, 6),
-            )
-            state.update(
-                status="LIQUIDATION_PENDING",
-                death_reason=death_reason,
-                net_survival_balance_usd=round(
-                    state["real_binance_equity_usd"] - state["cumulative_api_and_metabolism_cost_usd"], 6
-                ),
-            )
-            trades = [*trades, trade]
-            self.state_manager.save_trade_checkpoint(state, trades)
+            state, trades, _ = reduce_transaction(state, trades, intent, fill)
+            positions = state.get("positions", {})
+            state.update(status="LIQUIDATION_PENDING", death_reason=death_reason)
+            self.state_manager.save_trade_checkpoint(state, trades, event_id=event_id)
 
         state["net_survival_balance_usd"] = round(
             state["real_binance_equity_usd"] - state["cumulative_api_and_metabolism_cost_usd"], 6
