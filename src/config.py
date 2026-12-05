@@ -15,6 +15,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 
 
+PAPER_FEE_RATE = 0.001
+
+
 def _env_float(name: str, default: float) -> float:
     raw = os.getenv(name)
     if raw is None or raw.strip() == "":
@@ -124,9 +127,7 @@ class Config:
 
     # Garde-fous de risque hardcodés
     whitelist_symbols: Tuple[str, ...] = ("BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT")
-    max_open_positions: int = field(
-        default_factory=lambda: _env_int("MAX_OPEN_POSITIONS", 2)
-    )
+    max_open_positions: int = 1
     min_confidence: float = 0.65
     max_position_size_pct: float = 0.40  # 40% max du solde total par position
     max_stop_loss_pct: float = 0.04      # -4% max absolu hardcodé
