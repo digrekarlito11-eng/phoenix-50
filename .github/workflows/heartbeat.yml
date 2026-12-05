@@ -91,9 +91,6 @@ jobs:
         if: steps.cadence.outputs.run == 'true'
         env:
           TRADING_MODE: DRY_RUN
-          BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
-          BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
-          BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_WEB_API_KEY: ${{ secrets.GEMINI_WEB_API_KEY }}
           GEMINI_WEB_SEARCH_ENABLED: ${{ vars.GEMINI_WEB_SEARCH_ENABLED }}
