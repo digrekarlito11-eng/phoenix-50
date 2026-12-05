@@ -14,6 +14,7 @@ from src.binance_client import (
 )
 from src.brain import TradeDecision
 from src.config import Config
+from src.market_data import TIMEFRAME_MS
 from src.risk_guard import RiskGuard
 
 
@@ -127,3 +128,51 @@ def test_emergency_stop_loss_triggers_at_minus_4_percent():
     triggered = guard.check_emergency_stop_losses(state)
     assert len(triggered) == 1
     assert triggered[0]["symbol"] == "ETH/USDT"
+
+
+def test_veto_buy_on_already_held_pair():
+    guard = RiskGuard(Config())
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 30, "positions": {"BTC/USDT": {"value_usd": 20}}}
+
+    verdict = guard.evaluate(_decision(), state, trades=[], min_notional=5)
+    assert not verdict.approved
+    assert "position déjà ouverte" in verdict.reason
+
+
+def test_sell_allowed_during_cooldown_and_after_daily_trade_limit():
+    guard = RiskGuard(Config())
+    now = datetime(2026, 6, 1, 12, 0, tzinfo=timezone.utc)
+    trades = [
+        {"timestamp": (now - timedelta(hours=3)).isoformat(), "realized_pnl_usd": None},
+        {"timestamp": (now - timedelta(hours=2)).isoformat(), "realized_pnl_usd": -1},
+        {"timestamp": (now - timedelta(hours=1)).isoformat(), "realized_pnl_usd": -1},
+    ]
+    state = {"positions": {"BTC/USDT": {"value_usd": 20}}}
+
+    verdict = guard.evaluate(_decision(action="SELL"), state, trades, min_notional=5, now_utc=now)
+    assert verdict.approved
+
+
+@pytest.mark.parametrize(
+    ("bad_candles", "spread", "reason"),
+    [(True, 0.02, "1h"), (False, None, "indisponible"), (False, 0.31, "trop élevé")],
+)
+def test_buy_requires_current_indicators_and_valid_spread(bad_candles, spread, reason):
+    guard = RiskGuard(Config(scanner_max_spread_pct=0.003))
+    state = {"real_binance_equity_usd": 50, "usdt_free_usd": 50, "positions": {}}
+    timeframes = {timeframe: {"price": 100} for timeframe in TIMEFRAME_MS}
+    if bad_candles:
+        timeframes["1h"] = {"error": "périmée"}
+    snapshot = {"assets": {"BTC/USDT": {"timeframes": timeframes, "spread_pct": spread}}}
+
+    verdict = guard.evaluate(_decision(), state, trades=[], min_notional=5, market_snapshot=snapshot)
+    assert not verdict.approved
+    assert reason in verdict.reason
+
+
+def test_empty_carnet_does_not_report_zero_spread():
+    exchange = MagicMock()
+    exchange.fetch_order_book.return_value = {"bids": [], "asks": [[100.05, 1]]}
+    client = BinanceSpotClient(Config(), exchange=exchange)
+
+    assert client.fetch_order_book_spread_pct("BTC/USDT") is None

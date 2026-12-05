@@ -184,16 +184,16 @@ class BinanceSpotClient:
     def fetch_ohlcv(self, symbol: str, timeframe: str = "15m", limit: int = 100) -> List[List[float]]:
         return self._call(self.exchange.fetch_ohlcv, symbol, timeframe=timeframe, limit=limit)
 
-    def fetch_order_book_spread_pct(self, symbol: str) -> float:
+    def fetch_order_book_spread_pct(self, symbol: str) -> Optional[float]:
         ob = self._call(self.exchange.fetch_order_book, symbol, limit=5)
         bids = ob.get("bids") or []
         asks = ob.get("asks") or []
         if not bids or not asks:
-            return 0.0
+            return None
         best_bid = float(bids[0][0])
         best_ask = float(asks[0][0])
-        if best_bid <= 0:
-            return 0.0
+        if not (math.isfinite(best_bid) and math.isfinite(best_ask) and 0 < best_bid <= best_ask):
+            return None
         return round(((best_ask - best_bid) / best_bid) * 100.0, 4)
 
     def fetch_account_equity(self) -> Tuple[float, float, Dict[str, Dict[str, float]]]:
