@@ -168,7 +168,7 @@ class SurvivalEngine:
             fees += fee
             entry_fee = float(position.get("entry_fee_usd", 0.0))
             entry = float(position.get("entry_price", position["price_usd"]))
-            trades = self.state_manager.append_trade({
+            trade = {
                 "timestamp": utc_now_iso(),
                 "symbol": symbol,
                 "action": "SELL_LIQUIDATION",
@@ -178,7 +178,7 @@ class SurvivalEngine:
                 "fee_usd": fee,
                 "realized_pnl_usd": round(fill["cost"] - filled * entry - fee - entry_fee * filled / quantity, 6),
                 "mode": self.config.trading_mode,
-            })
+            }
             if amount_left:
                 position.update(quantity=amount_left, value_usd=amount_left * position["price_usd"],
                                 entry_fee_usd=entry_fee * amount_left / quantity)
@@ -189,6 +189,15 @@ class SurvivalEngine:
                 real_binance_equity_usd=round(cash + sum(p["value_usd"] for p in positions.values()), 6),
                 cumulative_trading_fees_usd=round(fees, 6),
             )
+            state.update(
+                status="LIQUIDATION_PENDING",
+                death_reason=death_reason,
+                net_survival_balance_usd=round(
+                    state["real_binance_equity_usd"] - state["cumulative_api_and_metabolism_cost_usd"], 6
+                ),
+            )
+            trades = [*trades, trade]
+            self.state_manager.save_trade_checkpoint(state, trades)
 
         state["net_survival_balance_usd"] = round(
             state["real_binance_equity_usd"] - state["cumulative_api_and_metabolism_cost_usd"], 6
@@ -205,7 +214,11 @@ class SurvivalEngine:
         state["death_reason"] = death_reason
 
         # 4. Rédige OBITUARY.md via Gemini Flash
-        obituary_md, _ = brain.generate_obituary(state, trades, memory, death_reason)
+        try:
+            obituary_md, _ = brain.generate_obituary(state, trades, memory, death_reason)
+        except Exception as exc:
+            logger.warning("Résumé de fin indisponible (%s).", type(exc).__name__)
+            obituary_md = f"# Arrêt de PHOENIX-50\n\n{death_reason}\n"
         self.state_manager.write_obituary(obituary_md)
 
         # 5. Alerte Telegram instantanée (DEAD + extrait OBITUARY.md)
