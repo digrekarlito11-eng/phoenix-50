@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 0.69183,
+  "cumulative_api_and_metabolism_cost_usd": 0.712604,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 49.3082,
+  "net_survival_balance_usd": 49.2874,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 29,
+  "lifespan_cycles": 30,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-05T08:56:08Z",
-  "last_heartbeat_utc": "2026-12-05T04:56:43Z",
+  "next_scheduled_wakeup_utc": "2026-12-05T12:57:42Z",
+  "last_heartbeat_utc": "2026-12-05T08:58:24Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -199,10 +199,16 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 49.3082,
       "cycle": 29
+    },
+    {
+      "timestamp": "2026-12-05T08:58:24Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 49.2874,
+      "cycle": 30
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-05T04:56:14Z",
+    "scanned_at_utc": "2026-12-05T08:57:50Z",
     "stats": {
       "total_markets": 4754,
       "active_usdt_spot": 536,
@@ -211,64 +217,64 @@
     },
     "candidates": [
       {
+        "symbol": "XRP/USDT",
+        "price": 0.7535,
+        "percentage_24h": -8.71,
+        "quote_volume_usdt": 388225270.43,
+        "spread_pct": 0.0133,
+        "range_position": 0.569,
+        "is_open_position": false,
+        "score": 91.802
+      },
+      {
         "symbol": "ETH/USDT",
-        "price": 1399.25,
-        "percentage_24h": -11.29,
-        "quote_volume_usdt": 2335031660.14,
+        "price": 1409.45,
+        "percentage_24h": -9.16,
+        "quote_volume_usdt": 2269137325.66,
         "spread_pct": 0.0007,
-        "range_position": 0.333,
+        "range_position": 0.367,
         "is_open_position": false,
-        "score": 90.157
-      },
-      {
-        "symbol": "ALGO/USDT",
-        "price": 0.1044,
-        "percentage_24h": 9.43,
-        "quote_volume_usdt": 29937145.1,
-        "spread_pct": 0.0959,
-        "range_position": 0.759,
-        "is_open_position": false,
-        "score": 87.498
-      },
-      {
-        "symbol": "ZEC/USDT",
-        "price": 823.39,
-        "percentage_24h": -9.88,
-        "quote_volume_usdt": 455056795.34,
-        "spread_pct": 0.0134,
-        "range_position": 0.231,
-        "is_open_position": false,
-        "score": 86.637
+        "score": 91.424
       },
       {
         "symbol": "BTC/USDT",
-        "price": 44414.73,
-        "percentage_24h": -14.12,
-        "quote_volume_usdt": 7072716088.92,
+        "price": 45167.81,
+        "percentage_24h": -11.7,
+        "quote_volume_usdt": 6674983572.24,
         "spread_pct": 0.0,
-        "range_position": 0.224,
+        "range_position": 0.294,
         "is_open_position": false,
-        "score": 86.536
+        "score": 90.84
       },
       {
-        "symbol": "HBAR/USDT",
-        "price": 0.04455,
-        "percentage_24h": -10.04,
-        "quote_volume_usdt": 22656632.16,
-        "spread_pct": 0.0225,
-        "range_position": 0.467,
+        "symbol": "BNB/USDT",
+        "price": 445.72,
+        "percentage_24h": -11.01,
+        "quote_volume_usdt": 303406220.74,
+        "spread_pct": 0.0022,
+        "range_position": 0.413,
         "is_open_position": false,
-        "score": 86.162
+        "score": 88.582
       },
       {
-        "symbol": "XRP/USDT",
-        "price": 0.7313,
-        "percentage_24h": -13.31,
-        "quote_volume_usdt": 387928351.98,
-        "spread_pct": 0.0137,
-        "range_position": 0.409,
+        "symbol": "UNI/USDT",
+        "price": 3.832,
+        "percentage_24h": -9.94,
+        "quote_volume_usdt": 76517813.38,
+        "spread_pct": 0.0261,
+        "range_position": 0.471,
         "is_open_position": false,
-        "score": 86.088
+        "score": 88.447
+      },
+      {
+        "symbol": "SUI/USDT",
+        "price": 0.5691,
+        "percentage_24h": -10.08,
+        "quote_volume_usdt": 68303493.45,
+        "spread_pct": 0.0176,
+        "range_position": 0.474,
+        "is_open_position": false,
+        "score": 88.282
       }
     ]
   },

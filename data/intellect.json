@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-05T04:56:14Z",
+    "collected_at_utc": "2026-12-05T08:57:50Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "XRP/USDT": {
+        "funding_rate": -4.8e-05,
+        "open_interest": 279954506.9,
+        "open_interest_change_pct": -1.165,
+        "top_trader_long_short_ratio": 1.274,
+        "top_trader_long_pct": 56.02,
+        "top_trader_short_pct": 43.98
+      },
       "ETH/USDT": {
-        "funding_rate": 6.1e-05,
-        "open_interest": 2735894.39,
-        "open_interest_change_pct": -0.095,
-        "top_trader_long_short_ratio": 2.164,
-        "top_trader_long_pct": 68.4,
-        "top_trader_short_pct": 31.6
-      },
-      "ALGO/USDT": {
-        "funding_rate": -0.000447,
-        "open_interest": 131001519.7,
-        "open_interest_change_pct": -0.978,
-        "top_trader_long_short_ratio": 0.666,
-        "top_trader_long_pct": 39.97,
-        "top_trader_short_pct": 60.03
-      },
-      "ZEC/USDT": {
-        "funding_rate": 9.4e-05,
-        "open_interest": 473053.83,
-        "open_interest_change_pct": -1.012,
-        "top_trader_long_short_ratio": 1.452,
-        "top_trader_long_pct": 59.23,
-        "top_trader_short_pct": 40.77
+        "funding_rate": -3e-06,
+        "open_interest": 2745625.93,
+        "open_interest_change_pct": 0.342,
+        "top_trader_long_short_ratio": 2.067,
+        "top_trader_long_pct": 67.4,
+        "top_trader_short_pct": 32.6
       },
       "BTC/USDT": {
-        "funding_rate": 3.9e-05,
-        "open_interest": 114303.54,
-        "open_interest_change_pct": -0.217,
-        "top_trader_long_short_ratio": 2.241,
-        "top_trader_long_pct": 69.14,
-        "top_trader_short_pct": 30.86
+        "funding_rate": -5e-06,
+        "open_interest": 114910.74,
+        "open_interest_change_pct": 0.121,
+        "top_trader_long_short_ratio": 2.108,
+        "top_trader_long_pct": 67.83,
+        "top_trader_short_pct": 32.17
       },
-      "HBAR/USDT": {
-        "funding_rate": -8.7e-05,
-        "open_interest": 411058946.0,
-        "open_interest_change_pct": -0.746,
-        "top_trader_long_short_ratio": 1.88,
-        "top_trader_long_pct": 65.27,
-        "top_trader_short_pct": 34.73
+      "BNB/USDT": {
+        "funding_rate": 0.0,
+        "open_interest": 581669.0,
+        "open_interest_change_pct": -0.559,
+        "top_trader_long_short_ratio": 1.032,
+        "top_trader_long_pct": 50.78,
+        "top_trader_short_pct": 49.22
       },
-      "XRP/USDT": {
-        "funding_rate": 5.7e-05,
-        "open_interest": 289281048.4,
-        "open_interest_change_pct": -0.629,
-        "top_trader_long_short_ratio": 1.38,
-        "top_trader_long_pct": 57.99,
-        "top_trader_short_pct": 42.01
+      "UNI/USDT": {
+        "funding_rate": 6.4e-05,
+        "open_interest": 16368550.0,
+        "open_interest_change_pct": -0.401,
+        "top_trader_long_short_ratio": 2.306,
+        "top_trader_long_pct": 69.75,
+        "top_trader_short_pct": 30.25
+      },
+      "SUI/USDT": {
+        "funding_rate": -0.000237,
+        "open_interest": 91839136.0,
+        "open_interest_change_pct": -0.117,
+        "top_trader_long_short_ratio": 1.509,
+        "top_trader_long_pct": 60.14,
+        "top_trader_short_pct": 39.86
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+        "published": "Sat, 05 Dec 2026 07:46:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
         "published": "Fri, 04 Dec 2026 22:46:06 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Fri, 04 Dec 2026 22:28:34 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
-        "published": "Fri, 04 Dec 2026 21:48:33 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-05T04:56:14.847264+00:00",
-    "news_collected_at_utc": "2026-12-05T04:56:14.847264+00:00",
+    "news_checked_at_utc": "2026-12-05T08:57:50.111109+00:00",
+    "news_collected_at_utc": "2026-12-05T08:57:50.111109+00:00",
     "yahoo_macro": {}
   }
 }
