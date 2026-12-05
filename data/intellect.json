@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-05T12:56:19Z",
+    "collected_at_utc": "2026-12-05T15:00:41Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "STRK/USDT": {
-        "funding_rate": -0.000129,
-        "open_interest": 624972489.5,
-        "open_interest_change_pct": 1.709,
-        "top_trader_long_short_ratio": 1.641,
-        "top_trader_long_pct": 62.14,
-        "top_trader_short_pct": 37.86
+      "XRP/USDT": {
+        "funding_rate": 9e-05,
+        "open_interest": 266213475.4,
+        "open_interest_change_pct": -3.323,
+        "top_trader_long_short_ratio": 1.397,
+        "top_trader_long_pct": 58.28,
+        "top_trader_short_pct": 41.72
       },
-      "SOXSB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ASTER/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 131873928.0,
+        "open_interest_change_pct": -0.229,
+        "top_trader_long_short_ratio": 2.833,
+        "top_trader_long_pct": 73.91,
+        "top_trader_short_pct": 26.09
+      },
+      "HBAR/USDT": {
+        "funding_rate": -4e-06,
+        "open_interest": 402077727.0,
+        "open_interest_change_pct": -0.691,
+        "top_trader_long_short_ratio": 1.916,
+        "top_trader_long_pct": 65.7,
+        "top_trader_short_pct": 34.3
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 5174619.87,
+        "open_interest_change_pct": 0.536,
+        "top_trader_long_short_ratio": 2.248,
+        "top_trader_long_pct": 69.21,
+        "top_trader_short_pct": 30.79
       },
       "XLM/USDT": {
-        "funding_rate": -0.000166,
-        "open_interest": 229296371.0,
-        "open_interest_change_pct": 0.661,
-        "top_trader_long_short_ratio": 0.94,
-        "top_trader_long_pct": 48.44,
-        "top_trader_short_pct": 51.56
+        "funding_rate": -7.8e-05,
+        "open_interest": 222010264.0,
+        "open_interest_change_pct": -1.104,
+        "top_trader_long_short_ratio": 0.971,
+        "top_trader_long_pct": 49.26,
+        "top_trader_short_pct": 50.74
       },
-      "XRP/USDT": {
-        "funding_rate": 5.2e-05,
-        "open_interest": 272302025.0,
-        "open_interest_change_pct": -0.615,
-        "top_trader_long_short_ratio": 1.263,
-        "top_trader_long_pct": 55.82,
-        "top_trader_short_pct": 44.18
-      },
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 464430.71,
+        "open_interest_change_pct": -0.301,
+        "top_trader_long_short_ratio": 1.631,
+        "top_trader_long_pct": 61.99,
+        "top_trader_short_pct": 38.01
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Here’s what happened in crypto today",
+        "published": "Sat, 05 Dec 2026 14:31:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Binance announces post-quantum upgrade for blockchain security",
+        "published": "Sat, 05 Dec 2026 14:23:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
         "published": "Sat, 05 Dec 2026 10:23:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
-        "published": "Sat, 05 Dec 2026 07:46:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
-        "published": "Fri, 04 Dec 2026 22:46:06 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-05T12:56:19.440540+00:00",
-    "news_collected_at_utc": "2026-12-05T12:56:19.440540+00:00",
+    "news_checked_at_utc": "2026-12-05T15:00:40.874893+00:00",
+    "news_collected_at_utc": "2026-12-05T15:00:40.874893+00:00",
     "yahoo_macro": {}
   }
 }
