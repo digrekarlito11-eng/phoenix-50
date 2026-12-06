@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-06T01:53:40Z",
+    "collected_at_utc": "2026-12-06T10:15:57Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "XRP/USDT": {
-        "funding_rate": 3e-06,
-        "open_interest": 248777494.5,
-        "open_interest_change_pct": -0.582,
-        "top_trader_long_short_ratio": 1.209,
-        "top_trader_long_pct": 54.73,
-        "top_trader_short_pct": 45.27
-      },
-      "ENA/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 415124372.0,
-        "open_interest_change_pct": 0.575,
-        "top_trader_long_short_ratio": 1.33,
-        "top_trader_long_pct": 57.09,
-        "top_trader_short_pct": 42.91
+      "HBAR/USDT": {
+        "funding_rate": -4.3e-05,
+        "open_interest": 401095412.0,
+        "open_interest_change_pct": 0.496,
+        "top_trader_long_short_ratio": 1.73,
+        "top_trader_long_pct": 63.37,
+        "top_trader_short_pct": 36.63
       },
       "XLM/USDT": {
-        "funding_rate": -6.5e-05,
-        "open_interest": 217132408.0,
-        "open_interest_change_pct": -0.409,
-        "top_trader_long_short_ratio": 0.885,
-        "top_trader_long_pct": 46.95,
-        "top_trader_short_pct": 53.05
-      },
-      "TRUMP/USDT": {
-        "funding_rate": 2.6e-05,
-        "open_interest": 31816968.89,
-        "open_interest_change_pct": -0.4,
-        "top_trader_long_short_ratio": 1.319,
-        "top_trader_long_pct": 56.89,
-        "top_trader_short_pct": 43.11
-      },
-      "BNB/USDT": {
-        "funding_rate": 0.0,
-        "open_interest": 581199.7,
-        "open_interest_change_pct": -0.274,
-        "top_trader_long_short_ratio": 0.959,
-        "top_trader_long_pct": 48.95,
-        "top_trader_short_pct": 51.05
+        "funding_rate": -0.000254,
+        "open_interest": 212252282.0,
+        "open_interest_change_pct": 0.007,
+        "top_trader_long_short_ratio": 0.871,
+        "top_trader_long_pct": 46.55,
+        "top_trader_short_pct": 53.45
       },
       "SOL/USDT": {
-        "funding_rate": -7.2e-05,
-        "open_interest": 10312440.64,
-        "open_interest_change_pct": -0.208,
-        "top_trader_long_short_ratio": 1.26,
-        "top_trader_long_pct": 55.74,
-        "top_trader_short_pct": 44.26
+        "funding_rate": 7.3e-05,
+        "open_interest": 10309775.3,
+        "open_interest_change_pct": -0.001,
+        "top_trader_long_short_ratio": 1.169,
+        "top_trader_long_pct": 53.91,
+        "top_trader_short_pct": 46.09
+      },
+      "LTC/USDT": {
+        "funding_rate": 4.9e-05,
+        "open_interest": 1031798.5,
+        "open_interest_change_pct": -0.235,
+        "top_trader_long_short_ratio": 2.091,
+        "top_trader_long_pct": 67.65,
+        "top_trader_short_pct": 32.35
+      },
+      "GRAM/USDT": {
+        "funding_rate": 1e-05,
+        "open_interest": 12607201.7,
+        "open_interest_change_pct": -0.094,
+        "top_trader_long_short_ratio": 1.724,
+        "top_trader_long_pct": 63.3,
+        "top_trader_short_pct": 36.7
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 5134578.07,
+        "open_interest_change_pct": 0.296,
+        "top_trader_long_short_ratio": 2.184,
+        "top_trader_long_pct": 68.59,
+        "top_trader_short_pct": 31.41
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
+        "published": "Sun, 06 Dec 2026 07:40:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Sat, 05 Dec 2026 14:31:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Binance announces post-quantum upgrade for blockchain security",
         "published": "Sat, 05 Dec 2026 14:23:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
-        "published": "Sat, 05 Dec 2026 10:23:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-06T01:53:40.249309+00:00",
-    "news_collected_at_utc": "2026-12-06T01:53:40.249309+00:00",
+    "news_checked_at_utc": "2026-12-06T10:15:57.436210+00:00",
+    "news_collected_at_utc": "2026-12-06T10:15:57.436210+00:00",
     "yahoo_macro": {}
   }
 }
