@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-06T10:15:57Z",
+    "collected_at_utc": "2026-12-06T18:52:06Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "HBAR/USDT": {
-        "funding_rate": -4.3e-05,
-        "open_interest": 401095412.0,
-        "open_interest_change_pct": 0.496,
-        "top_trader_long_short_ratio": 1.73,
-        "top_trader_long_pct": 63.37,
-        "top_trader_short_pct": 36.63
-      },
-      "XLM/USDT": {
-        "funding_rate": -0.000254,
-        "open_interest": 212252282.0,
-        "open_interest_change_pct": 0.007,
-        "top_trader_long_short_ratio": 0.871,
-        "top_trader_long_pct": 46.55,
-        "top_trader_short_pct": 53.45
+      "BTC/USDT": {
+        "funding_rate": -7.6e-05,
+        "open_interest": 112163.52,
+        "open_interest_change_pct": -0.336,
+        "top_trader_long_short_ratio": 1.917,
+        "top_trader_long_pct": 65.72,
+        "top_trader_short_pct": 34.28
       },
       "SOL/USDT": {
-        "funding_rate": 7.3e-05,
-        "open_interest": 10309775.3,
-        "open_interest_change_pct": -0.001,
-        "top_trader_long_short_ratio": 1.169,
-        "top_trader_long_pct": 53.91,
-        "top_trader_short_pct": 46.09
+        "funding_rate": 5.1e-05,
+        "open_interest": 10219735.96,
+        "open_interest_change_pct": 0.687,
+        "top_trader_long_short_ratio": 1.147,
+        "top_trader_long_pct": 53.43,
+        "top_trader_short_pct": 46.57
       },
-      "LTC/USDT": {
-        "funding_rate": 4.9e-05,
-        "open_interest": 1031798.5,
-        "open_interest_change_pct": -0.235,
-        "top_trader_long_short_ratio": 2.091,
-        "top_trader_long_pct": 67.65,
-        "top_trader_short_pct": 32.35
+      "ETH/USDT": {
+        "funding_rate": -1.4e-05,
+        "open_interest": 2699429.0,
+        "open_interest_change_pct": -0.112,
+        "top_trader_long_short_ratio": 1.925,
+        "top_trader_long_pct": 65.81,
+        "top_trader_short_pct": 34.19
       },
-      "GRAM/USDT": {
-        "funding_rate": 1e-05,
-        "open_interest": 12607201.7,
-        "open_interest_change_pct": -0.094,
-        "top_trader_long_short_ratio": 1.724,
-        "top_trader_long_pct": 63.3,
-        "top_trader_short_pct": 36.7
+      "ALGO/USDT": {
+        "funding_rate": -0.000777,
+        "open_interest": 136151069.5,
+        "open_interest_change_pct": 0.27,
+        "top_trader_long_short_ratio": 0.869,
+        "top_trader_long_pct": 46.5,
+        "top_trader_short_pct": 53.5
       },
-      "HYPE/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 5134578.07,
-        "open_interest_change_pct": 0.296,
-        "top_trader_long_short_ratio": 2.184,
-        "top_trader_long_pct": 68.59,
-        "top_trader_short_pct": 31.41
+      "HBAR/USDT": {
+        "funding_rate": -0.000136,
+        "open_interest": 421620184.0,
+        "open_interest_change_pct": 1.322,
+        "top_trader_long_short_ratio": 1.449,
+        "top_trader_long_pct": 59.17,
+        "top_trader_short_pct": 40.83
+      },
+      "TAO/USDT": {
+        "funding_rate": -8.6e-05,
+        "open_interest": 216234.57,
+        "open_interest_change_pct": -0.277,
+        "top_trader_long_short_ratio": 1.675,
+        "top_trader_long_pct": 62.62,
+        "top_trader_short_pct": 37.38
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
-        "published": "Sun, 06 Dec 2026 07:40:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Sat, 05 Dec 2026 14:31:00 +0000"
+        "published": "Sun, 06 Dec 2026 14:20:00 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Binance announces post-quantum upgrade for blockchain security",
-        "published": "Sat, 05 Dec 2026 14:23:00 +0000"
+        "title": "Payward wins conditional OCC approval for US national trust bank",
+        "published": "Sun, 06 Dec 2026 14:08:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "France’s DeFi liability proposal could leave platforms paying",
+        "published": "Sun, 06 Dec 2026 14:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-06T10:15:57.436210+00:00",
-    "news_collected_at_utc": "2026-12-06T10:15:57.436210+00:00",
+    "news_checked_at_utc": "2026-12-06T18:52:05.686521+00:00",
+    "news_collected_at_utc": "2026-12-06T18:52:05.686521+00:00",
     "yahoo_macro": {}
   }
 }

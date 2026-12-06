@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-05T16:56:43Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "BTC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "L'indice Fear & Greed reste à un niveau de peur extrême critique (9) et les tendances 4h demeurent baissières. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique. Nous prolongeons le sommeil pour économiser nos ressources.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-05T18:58:40Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,12 +43,22 @@
       "reasoning": "L'indice Fear & Greed reste à un niveau de peur extrême critique (8) et les tendances 4h de tous les actifs candidats demeurent baissières. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique. Nous prolongeons le sommeil pour économiser nos ressources.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-06T18:52:36Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "L'indice Fear & Greed reste à un niveau de peur extrême (8) et les tendances 4h demeurent globalement baissières ou incertaines. La préservation stricte du capital prime pour protéger le solde de survie contre l'érosion métabolique. Nous maintenons le mode HOLD avec un sommeil prolongé.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
   "winning_strategies": [],
   "lessons_learned": [
-    "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "Face à une peur extrême sévère et des tendances baissières généralisées, conserver 100% de liquidités et maximiser la période de sommeil protège efficacement le capital de survie.",
     "Face à une peur extrême persistante et des tendances baissières généralisées, conserver 100% de liquidité et maximiser le sommeil protège efficacement le capital.",
@@ -78,6 +77,7 @@
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
     "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
-    "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie."
+    "En période de peur extrême persistante et de tendance baissière globale, conserver 100% de liquidités avec un sommeil prolongé sécurise le capital de survie.",
+    "En période de peur extrême et de tendance baissière 4h, la conservation intégrale du capital via un sommeil long est la meilleure stratégie de survie."
   ]
 }
