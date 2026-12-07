@@ -13,89 +13,89 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-07T01:51:48Z",
+    "collected_at_utc": "2026-12-07T11:26:57Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "BTC/USDT": {
-        "funding_rate": -2.2e-05,
-        "open_interest": 110009.49,
-        "open_interest_change_pct": 0.227,
-        "top_trader_long_short_ratio": 1.83,
-        "top_trader_long_pct": 64.66,
-        "top_trader_short_pct": 35.34
+        "funding_rate": -9.7e-05,
+        "open_interest": 111542.81,
+        "open_interest_change_pct": -0.794,
+        "top_trader_long_short_ratio": 1.627,
+        "top_trader_long_pct": 61.94,
+        "top_trader_short_pct": 38.06
       },
       "ETH/USDT": {
-        "funding_rate": 6e-05,
-        "open_interest": 2665686.1,
-        "open_interest_change_pct": 0.435,
-        "top_trader_long_short_ratio": 1.86,
-        "top_trader_long_pct": 65.03,
-        "top_trader_short_pct": 34.97
+        "funding_rate": -3e-06,
+        "open_interest": 2655938.16,
+        "open_interest_change_pct": -0.432,
+        "top_trader_long_short_ratio": 1.728,
+        "top_trader_long_pct": 63.35,
+        "top_trader_short_pct": 36.65
       },
-      "DOGE/USDT": {
-        "funding_rate": 9e-05,
-        "open_interest": 2347770644.0,
-        "open_interest_change_pct": -0.11,
-        "top_trader_long_short_ratio": 1.734,
-        "top_trader_long_pct": 63.43,
-        "top_trader_short_pct": 36.57
+      "XRP/USDT": {
+        "funding_rate": -8.1e-05,
+        "open_interest": 249678568.4,
+        "open_interest_change_pct": -0.469,
+        "top_trader_long_short_ratio": 1.131,
+        "top_trader_long_pct": 53.07,
+        "top_trader_short_pct": 46.93
+      },
+      "MSTRB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "PEPE/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
       "SOL/USDT": {
-        "funding_rate": -1e-05,
-        "open_interest": 10179547.54,
-        "open_interest_change_pct": 1.124,
-        "top_trader_long_short_ratio": 1.212,
-        "top_trader_long_pct": 54.79,
-        "top_trader_short_pct": 45.21
-      },
-      "BNB/USDT": {
-        "funding_rate": 0.0,
-        "open_interest": 589519.82,
-        "open_interest_change_pct": -0.086,
-        "top_trader_long_short_ratio": 0.984,
-        "top_trader_long_pct": 49.59,
-        "top_trader_short_pct": 50.41
-      },
-      "INJ/USDT": {
-        "funding_rate": 6.9e-05,
-        "open_interest": 3131057.1,
-        "open_interest_change_pct": -0.035,
-        "top_trader_long_short_ratio": 1.061,
-        "top_trader_long_pct": 51.47,
-        "top_trader_short_pct": 48.53
+        "funding_rate": -2.9e-05,
+        "open_interest": 10030243.87,
+        "open_interest_change_pct": -0.678,
+        "top_trader_long_short_ratio": 1.167,
+        "top_trader_long_pct": 53.84,
+        "top_trader_short_pct": 46.16
       }
     },
     "top_news": [
+      {
+        "source": "Binance",
+        "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-08)",
+        "published": ""
+      },
       {
         "source": "Binance",
         "title": "Notice on New Stocks on Binance Stock Trading and Recurring Buy - 2026-12-03",
         "published": ""
       },
       {
-        "source": "Binance",
-        "title": "Binance Will Add Monad (MON) on Earn, Buy Crypto, Convert, VIP Loan & Margin",
-        "published": ""
+        "source": "CoinTelegraph",
+        "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
+        "published": "Mon, 07 Dec 2026 10:36:57 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
-        "published": "Mon, 07 Dec 2026 00:57:00 +0000"
+        "title": "UK targets near-final tokenized securities framework by mid-2028",
+        "published": "Mon, 07 Dec 2026 10:08:30 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
-        "published": "Sun, 06 Dec 2026 23:49:31 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-        "published": "Sun, 06 Dec 2026 23:18:18 +0000"
+        "title": "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
+        "published": "Mon, 07 Dec 2026 08:40:22 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-07T01:51:48.220106+00:00",
-    "news_collected_at_utc": "2026-12-07T01:51:48.220106+00:00",
+    "news_checked_at_utc": "2026-12-07T11:26:56.642562+00:00",
+    "news_collected_at_utc": "2026-12-07T11:26:56.642562+00:00",
     "yahoo_macro": {}
   }
 }
