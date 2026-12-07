@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 0.899509,
+  "cumulative_api_and_metabolism_cost_usd": 0.920284,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 49.1005,
+  "net_survival_balance_usd": 49.0797,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 39,
+  "lifespan_cycles": 40,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-06T22:51:56Z",
-  "last_heartbeat_utc": "2026-12-06T18:52:36Z",
+  "next_scheduled_wakeup_utc": "2026-12-07T05:51:40Z",
+  "last_heartbeat_utc": "2026-12-07T01:52:19Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -259,76 +259,82 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 49.1005,
       "cycle": 39
+    },
+    {
+      "timestamp": "2026-12-07T01:52:19Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 49.0797,
+      "cycle": 40
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-06T18:52:05Z",
+    "scanned_at_utc": "2026-12-07T01:51:48Z",
     "stats": {
       "total_markets": 4754,
       "active_usdt_spot": 536,
-      "liquid_filtered": 40,
+      "liquid_filtered": 41,
       "selected_count": 6
     },
     "candidates": [
       {
         "symbol": "BTC/USDT",
-        "price": 46064.39,
-        "percentage_24h": 5.67,
-        "quote_volume_usdt": 2090351940.8,
+        "price": 46277.44,
+        "percentage_24h": 6.71,
+        "quote_volume_usdt": 2025039566.78,
         "spread_pct": 0.0,
-        "range_position": 0.738,
+        "range_position": 0.74,
         "is_open_position": false,
-        "score": 93.044
-      },
-      {
-        "symbol": "SOL/USDT",
-        "price": 61.59,
-        "percentage_24h": 9.45,
-        "quote_volume_usdt": 352338032.45,
-        "spread_pct": 0.0162,
-        "range_position": 0.813,
-        "is_open_position": false,
-        "score": 92.761
+        "score": 94.252
       },
       {
         "symbol": "ETH/USDT",
-        "price": 1443.52,
-        "percentage_24h": 8.62,
-        "quote_volume_usdt": 1012539762.28,
+        "price": 1435.95,
+        "percentage_24h": 6.65,
+        "quote_volume_usdt": 937639224.12,
         "spread_pct": 0.0007,
-        "range_position": 0.871,
+        "range_position": 0.759,
         "is_open_position": false,
-        "score": 92.573
+        "score": 92.363
       },
       {
-        "symbol": "ALGO/USDT",
-        "price": 0.1326,
-        "percentage_24h": 7.72,
-        "quote_volume_usdt": 34956765.65,
-        "spread_pct": 0.0754,
-        "range_position": 0.669,
+        "symbol": "DOGE/USDT",
+        "price": 0.04867,
+        "percentage_24h": 7.94,
+        "quote_volume_usdt": 43936121.1,
+        "spread_pct": 0.0206,
+        "range_position": 0.751,
         "is_open_position": false,
-        "score": 89.259
+        "score": 88.358
       },
       {
-        "symbol": "HBAR/USDT",
-        "price": 0.05123,
-        "percentage_24h": 11.93,
-        "quote_volume_usdt": 29345095.95,
-        "spread_pct": 0.0195,
-        "range_position": 0.592,
+        "symbol": "SOL/USDT",
+        "price": 60.67,
+        "percentage_24h": 4.32,
+        "quote_volume_usdt": 340469621.82,
+        "spread_pct": 0.0165,
+        "range_position": 0.52,
         "is_open_position": false,
-        "score": 88.573
+        "score": 87.256
       },
       {
-        "symbol": "TAO/USDT",
-        "price": 155.1,
-        "percentage_24h": 9.92,
-        "quote_volume_usdt": 16073269.33,
-        "spread_pct": 0.0645,
-        "range_position": 0.779,
+        "symbol": "BNB/USDT",
+        "price": 457.14,
+        "percentage_24h": 5.66,
+        "quote_volume_usdt": 96744352.81,
+        "spread_pct": 0.0022,
+        "range_position": 0.753,
         "is_open_position": false,
-        "score": 88.251
+        "score": 87.055
+      },
+      {
+        "symbol": "INJ/USDT",
+        "price": 5.245,
+        "percentage_24h": 7.59,
+        "quote_volume_usdt": 14211786.29,
+        "spread_pct": 0.0191,
+        "range_position": 0.584,
+        "is_open_position": false,
+        "score": 86.531
       }
     ]
   },
