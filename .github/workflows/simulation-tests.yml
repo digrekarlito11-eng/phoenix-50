@@ -1,0 +1,37 @@
+name: PHOENIX-50 simulation tests
+
+on:
+  push:
+    branches:
+      - development/binance-live-readiness
+      - development/phoenix-009b-unified-accounting-recovery
+  pull_request:
+    branches:
+      - main
+      - development/phoenix-009-crash-accounting-remediation
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "requirements.txt"
+      - ".github/workflows/simulation-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TRADING_MODE: DRY_RUN
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
