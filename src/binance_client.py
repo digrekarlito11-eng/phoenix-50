@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import ccxt
 
-from src.config import Config
+from src.config import PAPER_FEE_RATE, Config
 
 logger = logging.getLogger(__name__)
 
@@ -184,16 +184,16 @@ class BinanceSpotClient:
     def fetch_ohlcv(self, symbol: str, timeframe: str = "15m", limit: int = 100) -> List[List[float]]:
         return self._call(self.exchange.fetch_ohlcv, symbol, timeframe=timeframe, limit=limit)
 
-    def fetch_order_book_spread_pct(self, symbol: str) -> float:
+    def fetch_order_book_spread_pct(self, symbol: str) -> Optional[float]:
         ob = self._call(self.exchange.fetch_order_book, symbol, limit=5)
         bids = ob.get("bids") or []
         asks = ob.get("asks") or []
         if not bids or not asks:
-            return 0.0
+            return None
         best_bid = float(bids[0][0])
         best_ask = float(asks[0][0])
-        if best_bid <= 0:
-            return 0.0
+        if not (math.isfinite(best_bid) and math.isfinite(best_ask) and 0 < best_bid <= best_ask):
+            return None
         return round(((best_ask - best_bid) / best_bid) * 100.0, 4)
 
     def fetch_account_equity(self) -> Tuple[float, float, Dict[str, Dict[str, float]]]:
@@ -260,7 +260,7 @@ class BinanceSpotClient:
             )
 
         if not self.config.is_live:
-            fee_usd = round(notional * 0.001, 6)
+            fee_usd = round(notional * PAPER_FEE_RATE, 6)
             return {
                 "id": "DRY_RUN_BUY",
                 "symbol": symbol,
@@ -301,7 +301,7 @@ class BinanceSpotClient:
             )
 
         if not self.config.is_live:
-            fee_usd = round(notional * 0.001, 6)
+            fee_usd = round(notional * PAPER_FEE_RATE, 6)
             return {
                 "id": "DRY_RUN_SELL",
                 "symbol": symbol,
