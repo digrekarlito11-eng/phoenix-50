@@ -2,21 +2,25 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from src.brain import TokenUsage, TradeDecision
 from src.config import Config
 from src.main import run_heartbeat
+from src.market_data import TIMEFRAME_MS
 from src.state_manager import StateManager
 
 
-def _fake_ohlcv(n: int = 80, start_price: float = 100.0):
+def _fake_ohlcv(timeframe: str, n: int = 80, start_price: float = 100.0):
+    duration = TIMEFRAME_MS[timeframe]
+    current_open = int(datetime.now(timezone.utc).timestamp() * 1000) // duration * duration
     rows = []
     price = start_price
     for i in range(n):
         price += 0.5
-        rows.append([1700000000000 + i * 900_000, price - 0.3, price + 0.6, price - 0.5, price, 1000.0 + i * 10])
+        rows.append([current_open - (n - i) * duration, price - 0.3, price + 0.6, price - 0.5, price, 1000.0 + i * 10])
     return rows
 
 
@@ -41,7 +45,7 @@ def test_full_heartbeat_cycle_mock_dry_run(tmp_path: Path):
     mock_binance.fetch_all_tickers.return_value = {
         "BTC/USDT": {"last": 60000.0, "bid": 59995.0, "ask": 60005.0, "quoteVolume": 500_000_000.0, "percentage": 4.5, "high": 61000.0, "low": 58000.0},
     }
-    mock_binance.fetch_ohlcv.side_effect = lambda symbol, timeframe="15m", limit=100: _fake_ohlcv()
+    mock_binance.fetch_ohlcv.side_effect = lambda symbol, timeframe="15m", limit=100: _fake_ohlcv(timeframe)
     mock_binance.fetch_order_book_spread_pct.return_value = 0.02
     mock_binance.place_market_buy.return_value = {
         "id": "DRY_RUN_BUY",

@@ -184,6 +184,15 @@ def build_daily_report(
     delta_24h_usd = round(equity - eq_24h_ago, 2)
     delta_24h_pct = round(((equity - eq_24h_ago) / eq_24h_ago) * 100.0, 2) if eq_24h_ago > 0 else 0.0
 
+    net_history = [float(point["net_survival_balance_usd"]) for point in history
+                   if point.get("net_survival_balance_usd") is not None]
+    peak = max_drawdown_pct = 0.0
+    for balance in [*net_history, net_bal]:
+        peak = max(peak, balance)
+        if peak > 0:
+            max_drawdown_pct = max(max_drawdown_pct, 100 * (peak - balance) / peak)
+    drawdown = f"{max_drawdown_pct:.2f} %" if net_history else "indisponible"
+
     # Activité 24h
     decisions_24h = [
         d for d in (memory.get("recent_decisions") or [])
@@ -211,6 +220,8 @@ def build_daily_report(
         f"• Équité du portefeuille : <b>{equity:.2f} $</b> (Solde net survie : {net_bal:.2f} $)",
         f"• Variation 24h : <b>{delta_24h_usd:+.2f} $ ({delta_24h_pct:+.2f} %)</b>",
         f"• PnL global (depuis {initial:.2f} $) : <b>{pnl_pct:+.2f} %</b>",
+        f"• Résultat net après frais et métabolisme : <b>{net_bal - initial:+.2f} $</b>",
+        f"• Baisse maximale du solde net (historique disponible) : <b>{drawdown}</b>",
         f"• Marge avant la mort ({config.death_threshold_usd:.2f} $) : <b>{margin_death:+.2f} $</b>",
         "",
         "<b>2. MÉTABOLISME &amp; ACTIVITÉ (24H)</b>",
