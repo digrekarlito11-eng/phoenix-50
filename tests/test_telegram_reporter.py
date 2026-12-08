@@ -135,3 +135,19 @@ def test_daily_report_propagates_failed_delivery(tmp_path: Path):
         sm.save_state(state)
         assert run_daily_report(config=cfg, state_manager=sm) == 1
         assert not sm.load_state().get("death_report_sent")
+
+
+def test_report_shows_net_result_and_peak_to_trough_drawdown():
+    state = _sample_state()
+    state["net_survival_balance_usd"] = 52
+    state["equity_history"] = [
+        {"timestamp": "2026-06-01T12:00:00Z", "net_survival_balance_usd": 50},
+        {"timestamp": "2026-06-01T13:00:00Z", "net_survival_balance_usd": 55},
+        {"timestamp": "2026-06-01T14:00:00Z", "net_survival_balance_usd": 49.5},
+    ]
+
+    report = "\n".join(build_daily_report(
+        state, [], {}, {}, Config(), now_utc=datetime(2026, 6, 1, 16, tzinfo=timezone.utc)
+    ))
+    assert "Résultat net après frais et métabolisme : <b>+2.00 $" in report
+    assert "Baisse maximale du solde net (historique disponible) : <b>10.00 %" in report
