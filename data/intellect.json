@@ -13,27 +13,11 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-08T23:00:19Z",
+    "collected_at_utc": "2026-12-09T00:40:57Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "WIN/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "ZEC/USDT": {
-        "funding_rate": 5.7e-05,
-        "open_interest": 474737.3,
-        "open_interest_change_pct": 0.178,
-        "top_trader_long_short_ratio": 1.759,
-        "top_trader_long_pct": 63.75,
-        "top_trader_short_pct": 36.25
-      },
       "PEPE/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -42,7 +26,23 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "SPCXB/USDT": {
+      "ZEC/USDT": {
+        "funding_rate": 4.4e-05,
+        "open_interest": 474893.27,
+        "open_interest_change_pct": -0.294,
+        "top_trader_long_short_ratio": 1.753,
+        "top_trader_long_pct": 63.68,
+        "top_trader_short_pct": 36.32
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 5125372.14,
+        "open_interest_change_pct": -0.315,
+        "top_trader_long_short_ratio": 1.937,
+        "top_trader_long_pct": 65.95,
+        "top_trader_short_pct": 34.05
+      },
+      "WIN/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -50,21 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "HYPE/USDT": {
+      "FF/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 5155602.84,
-        "open_interest_change_pct": 0.144,
-        "top_trader_long_short_ratio": 1.947,
-        "top_trader_long_pct": 66.07,
-        "top_trader_short_pct": 33.93
+        "open_interest": 428092322.0,
+        "open_interest_change_pct": 0.24,
+        "top_trader_long_short_ratio": 2.594,
+        "top_trader_long_pct": 72.18,
+        "top_trader_short_pct": 27.82
       },
-      "AAVE/USDT": {
-        "funding_rate": 1.1e-05,
-        "open_interest": 424022.7,
-        "open_interest_change_pct": -0.089,
-        "top_trader_long_short_ratio": 1.364,
-        "top_trader_long_pct": 57.69,
-        "top_trader_short_pct": 42.31
+      "SPCXB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
