@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-09T06:58:53Z",
+    "collected_at_utc": "2026-12-09T14:43:34Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "WIN/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": 3.9e-05,
+        "open_interest": 111539.39,
+        "open_interest_change_pct": 0.478,
+        "top_trader_long_short_ratio": 1.558,
+        "top_trader_long_pct": 60.9,
+        "top_trader_short_pct": 39.1
       },
       "ENA/USDT": {
-        "funding_rate": 2.4e-05,
-        "open_interest": 525358921.0,
-        "open_interest_change_pct": 1.183,
-        "top_trader_long_short_ratio": 1.564,
-        "top_trader_long_pct": 61.0,
-        "top_trader_short_pct": 39.0
+        "funding_rate": -2.7e-05,
+        "open_interest": 542749329.0,
+        "open_interest_change_pct": 0.049,
+        "top_trader_long_short_ratio": 1.577,
+        "top_trader_long_pct": 61.2,
+        "top_trader_short_pct": 38.8
       },
-      "ZEC/USDT": {
-        "funding_rate": 1.6e-05,
-        "open_interest": 478518.81,
-        "open_interest_change_pct": 0.161,
-        "top_trader_long_short_ratio": 1.796,
-        "top_trader_long_pct": 64.24,
-        "top_trader_short_pct": 35.76
-      },
-      "INIT/USDT": {
+      "HYPE/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 81929129.0,
-        "open_interest_change_pct": -0.083,
-        "top_trader_long_short_ratio": 1.742,
-        "top_trader_long_pct": 63.53,
-        "top_trader_short_pct": 36.47
-      },
-      "FF/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 435000431.0,
-        "open_interest_change_pct": 0.688,
-        "top_trader_long_short_ratio": 3.093,
-        "top_trader_long_pct": 75.57,
-        "top_trader_short_pct": 24.43
+        "open_interest": 5008043.85,
+        "open_interest_change_pct": -0.197,
+        "top_trader_long_short_ratio": 2.19,
+        "top_trader_long_pct": 68.65,
+        "top_trader_short_pct": 31.35
       },
       "ETH/USDT": {
-        "funding_rate": -4.4e-05,
-        "open_interest": 2637061.67,
-        "open_interest_change_pct": 0.377,
-        "top_trader_long_short_ratio": 2.014,
-        "top_trader_long_pct": 66.83,
-        "top_trader_short_pct": 33.17
+        "funding_rate": 1.9e-05,
+        "open_interest": 2618409.95,
+        "open_interest_change_pct": -0.088,
+        "top_trader_long_short_ratio": 1.93,
+        "top_trader_long_pct": 65.87,
+        "top_trader_short_pct": 34.13
+      },
+      "ZEC/USDT": {
+        "funding_rate": 3.4e-05,
+        "open_interest": 469787.11,
+        "open_interest_change_pct": -0.818,
+        "top_trader_long_short_ratio": 1.868,
+        "top_trader_long_pct": 65.13,
+        "top_trader_short_pct": 34.87
+      },
+      "SOL/USDT": {
+        "funding_rate": -6.6e-05,
+        "open_interest": 9710352.63,
+        "open_interest_change_pct": 0.01,
+        "top_trader_long_short_ratio": 1.43,
+        "top_trader_long_pct": 58.85,
+        "top_trader_short_pct": 41.15
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Wed, 09 Dec 2026 06:00:00 +0000"
+        "title": "Google researchers’ Bitcoin quantum attack scenario needs up to 37 machines",
+        "published": "Wed, 09 Dec 2026 14:16:46 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Ethereum’s post-quantum testnet hums along 18 hours after launch",
-        "published": "Wed, 09 Dec 2026 05:44:07 +0000"
+        "title": "Bitcoin’s race to PQAI: Will it upgrade in time?",
+        "published": "Wed, 09 Dec 2026 13:30:00 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
-        "published": "Wed, 09 Dec 2026 03:20:41 +0000"
+        "title": "Ethereum Foundation, Bitmine back decentralization policy group as regulators debate DeFi",
+        "published": "Wed, 09 Dec 2026 13:30:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-09T06:58:52.812042+00:00",
-    "news_collected_at_utc": "2026-12-09T06:58:52.812042+00:00",
+    "news_checked_at_utc": "2026-12-09T14:43:33.699476+00:00",
+    "news_collected_at_utc": "2026-12-09T14:43:33.699476+00:00",
     "yahoo_macro": {}
   }
 }
