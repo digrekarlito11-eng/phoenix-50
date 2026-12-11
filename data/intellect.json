@@ -13,18 +13,50 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-10T22:59:30Z",
+    "collected_at_utc": "2026-12-11T01:00:25Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "BTC/USDT": {
-        "funding_rate": 7.9e-05,
-        "open_interest": 112067.35,
-        "open_interest_change_pct": -0.058,
-        "top_trader_long_short_ratio": 1.66,
-        "top_trader_long_pct": 62.41,
-        "top_trader_short_pct": 37.59
+        "funding_rate": 6.1e-05,
+        "open_interest": 112008.84,
+        "open_interest_change_pct": -0.125,
+        "top_trader_long_short_ratio": 1.665,
+        "top_trader_long_pct": 62.48,
+        "top_trader_short_pct": 37.52
+      },
+      "EDEN/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 213240469.0,
+        "open_interest_change_pct": -0.348,
+        "top_trader_long_short_ratio": 1.17,
+        "top_trader_long_pct": 53.91,
+        "top_trader_short_pct": 46.09
+      },
+      "ETH/USDT": {
+        "funding_rate": 4.4e-05,
+        "open_interest": 2605482.45,
+        "open_interest_change_pct": -0.118,
+        "top_trader_long_short_ratio": 1.947,
+        "top_trader_long_pct": 66.07,
+        "top_trader_short_pct": 33.93
+      },
+      "ALGO/USDT": {
+        "funding_rate": -0.000208,
+        "open_interest": 157849442.4,
+        "open_interest_change_pct": -0.833,
+        "top_trader_long_short_ratio": 1.157,
+        "top_trader_long_pct": 53.64,
+        "top_trader_short_pct": 46.36
+      },
+      "SOL/USDT": {
+        "funding_rate": 2e-05,
+        "open_interest": 9999848.98,
+        "open_interest_change_pct": -0.263,
+        "top_trader_long_short_ratio": 1.591,
+        "top_trader_long_pct": 61.4,
+        "top_trader_short_pct": 38.6
       },
       "NVDAB/USDT": {
         "funding_rate": null,
@@ -33,38 +65,6 @@
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
-      },
-      "EDEN/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 210513301.0,
-        "open_interest_change_pct": -0.393,
-        "top_trader_long_short_ratio": 1.159,
-        "top_trader_long_pct": 53.69,
-        "top_trader_short_pct": 46.31
-      },
-      "SOL/USDT": {
-        "funding_rate": 8.9e-05,
-        "open_interest": 10016594.25,
-        "open_interest_change_pct": 0.113,
-        "top_trader_long_short_ratio": 1.594,
-        "top_trader_long_pct": 61.45,
-        "top_trader_short_pct": 38.55
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.000153,
-        "open_interest": 694627796.8,
-        "open_interest_change_pct": 0.253,
-        "top_trader_long_short_ratio": 1.727,
-        "top_trader_long_pct": 63.33,
-        "top_trader_short_pct": 36.67
-      },
-      "ETH/USDT": {
-        "funding_rate": 5.9e-05,
-        "open_interest": 2606540.12,
-        "open_interest_change_pct": -0.144,
-        "top_trader_long_short_ratio": 1.892,
-        "top_trader_long_pct": 65.42,
-        "top_trader_short_pct": 34.58
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+        "published": "Fri, 11 Dec 2026 00:11:47 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
+        "published": "Thu, 10 Dec 2026 23:16:48 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Thu, 10 Dec 2026 21:51:43 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-        "published": "Thu, 10 Dec 2026 21:29:16 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "US regulators push ahead with crypto rules before Democrats take control",
-        "published": "Thu, 10 Dec 2026 21:14:54 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-10T22:59:30.115861+00:00",
-    "news_collected_at_utc": "2026-12-10T22:59:30.115861+00:00",
+    "news_checked_at_utc": "2026-12-11T01:00:25.369587+00:00",
+    "news_collected_at_utc": "2026-12-11T01:00:25.369587+00:00",
     "yahoo_macro": {}
   }
 }
