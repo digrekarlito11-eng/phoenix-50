@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 1.273157,
+  "cumulative_api_and_metabolism_cost_usd": 1.2939,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 48.7268,
+  "net_survival_balance_usd": 48.7061,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 57,
+  "lifespan_cycles": 58,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-11T18:56:07Z",
-  "last_heartbeat_utc": "2026-12-11T14:56:51Z",
+  "next_scheduled_wakeup_utc": "2026-12-11T22:58:04Z",
+  "last_heartbeat_utc": "2026-12-11T18:58:48Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -367,76 +367,82 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 48.7268,
       "cycle": 57
+    },
+    {
+      "timestamp": "2026-12-11T18:58:48Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 48.7061,
+      "cycle": 58
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-11T14:56:16Z",
+    "scanned_at_utc": "2026-12-11T18:58:12Z",
     "stats": {
       "total_markets": 4763,
       "active_usdt_spot": 540,
-      "liquid_filtered": 35,
+      "liquid_filtered": 34,
       "selected_count": 6
     },
     "candidates": [
       {
-        "symbol": "ALGO/USDT",
-        "price": 0.0984,
-        "percentage_24h": 6.03,
-        "quote_volume_usdt": 14449468.85,
-        "spread_pct": 0.1016,
-        "range_position": 0.538,
-        "is_open_position": false,
-        "score": 84.412
-      },
-      {
         "symbol": "SOXLB/USDT",
-        "price": 31.87,
-        "percentage_24h": -14.3,
-        "quote_volume_usdt": 64777119.19,
-        "spread_pct": 0.0628,
-        "range_position": 0.397,
+        "price": 34.4,
+        "percentage_24h": 8.83,
+        "quote_volume_usdt": 75053624.24,
+        "spread_pct": 0.0291,
+        "range_position": 0.946,
         "is_open_position": false,
-        "score": 84.055
-      },
-      {
-        "symbol": "SOXSB/USDT",
-        "price": 52.95,
-        "percentage_24h": 14.07,
-        "quote_volume_usdt": 10010707.79,
-        "spread_pct": 0.0569,
-        "range_position": 0.513,
-        "is_open_position": false,
-        "score": 83.092
+        "score": 87.13
       },
       {
         "symbol": "LTC/USDT",
-        "price": 36.92,
-        "percentage_24h": 2.96,
-        "quote_volume_usdt": 26954472.73,
-        "spread_pct": 0.0271,
-        "range_position": 0.709,
+        "price": 40.27,
+        "percentage_24h": 12.77,
+        "quote_volume_usdt": 32998462.79,
+        "spread_pct": 0.0248,
+        "range_position": 0.916,
         "is_open_position": false,
-        "score": 82.976
+        "score": 84.248
       },
       {
-        "symbol": "BTC/USDT",
-        "price": 45850.01,
-        "percentage_24h": -5.05,
-        "quote_volume_usdt": 1306878186.0,
-        "spread_pct": 0.0,
-        "range_position": 0.035,
+        "symbol": "STRK/USDT",
+        "price": 0.04042,
+        "percentage_24h": -9.07,
+        "quote_volume_usdt": 20781926.42,
+        "spread_pct": 0.0247,
+        "range_position": 0.202,
         "is_open_position": false,
-        "score": 81.76
+        "score": 81.938
       },
       {
-        "symbol": "NVDAB/USDT",
-        "price": 125.55,
-        "percentage_24h": -5.09,
-        "quote_volume_usdt": 76158409.33,
-        "spread_pct": 0.0239,
-        "range_position": 0.296,
+        "symbol": "ZEC/USDT",
+        "price": 701.76,
+        "percentage_24h": -6.89,
+        "quote_volume_usdt": 131585023.28,
+        "spread_pct": 0.0014,
+        "range_position": 0.143,
         "is_open_position": false,
-        "score": 81.611
+        "score": 81.648
+      },
+      {
+        "symbol": "ALGO/USDT",
+        "price": 0.1008,
+        "percentage_24h": 3.28,
+        "quote_volume_usdt": 15794244.56,
+        "spread_pct": 0.0993,
+        "range_position": 0.558,
+        "is_open_position": false,
+        "score": 81.588
+      },
+      {
+        "symbol": "SHELL/USDT",
+        "price": 0.03086,
+        "percentage_24h": -6.26,
+        "quote_volume_usdt": 14878004.13,
+        "spread_pct": 0.1625,
+        "range_position": 0.314,
+        "is_open_position": false,
+        "score": 80.171
       }
     ]
   },

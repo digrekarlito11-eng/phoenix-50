@@ -13,19 +13,11 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-11T14:56:17Z",
+    "collected_at_utc": "2026-12-11T18:58:12Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ALGO/USDT": {
-        "funding_rate": -0.000166,
-        "open_interest": 162907702.7,
-        "open_interest_change_pct": -0.091,
-        "top_trader_long_short_ratio": 1.149,
-        "top_trader_long_pct": 53.46,
-        "top_trader_short_pct": 46.54
-      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -34,37 +26,45 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "SOXSB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
       "LTC/USDT": {
-        "funding_rate": 5.1e-05,
-        "open_interest": 1059267.42,
-        "open_interest_change_pct": 0.087,
-        "top_trader_long_short_ratio": 1.706,
-        "top_trader_long_pct": 63.04,
-        "top_trader_short_pct": 36.96
+        "funding_rate": 2.6e-05,
+        "open_interest": 1061974.61,
+        "open_interest_change_pct": -0.735,
+        "top_trader_long_short_ratio": 1.677,
+        "top_trader_long_pct": 62.65,
+        "top_trader_short_pct": 37.35
       },
-      "BTC/USDT": {
-        "funding_rate": 3e-06,
-        "open_interest": 111723.83,
-        "open_interest_change_pct": -0.16,
-        "top_trader_long_short_ratio": 1.606,
-        "top_trader_long_pct": 61.63,
-        "top_trader_short_pct": 38.37
+      "STRK/USDT": {
+        "funding_rate": -0.000427,
+        "open_interest": 696860469.9,
+        "open_interest_change_pct": 0.29,
+        "top_trader_long_short_ratio": 1.647,
+        "top_trader_long_pct": 62.22,
+        "top_trader_short_pct": 37.78
       },
-      "NVDAB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 485092.32,
+        "open_interest_change_pct": -0.423,
+        "top_trader_long_short_ratio": 2.058,
+        "top_trader_long_pct": 67.3,
+        "top_trader_short_pct": 32.7
+      },
+      "ALGO/USDT": {
+        "funding_rate": -0.000273,
+        "open_interest": 170222857.3,
+        "open_interest_change_pct": 0.164,
+        "top_trader_long_short_ratio": 1.148,
+        "top_trader_long_pct": 53.44,
+        "top_trader_short_pct": 46.56
+      },
+      "SHELL/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 200588980.0,
+        "open_interest_change_pct": -2.653,
+        "top_trader_long_short_ratio": 1.865,
+        "top_trader_long_pct": 65.1,
+        "top_trader_short_pct": 34.9
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
+        "published": "Fri, 11 Dec 2026 17:43:44 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
+        "published": "Fri, 11 Dec 2026 17:05:44 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Fri, 11 Dec 2026 13:38:21 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Robinhood event contracts increase 117% as crypto trading volume nearly halves",
-        "published": "Fri, 11 Dec 2026 13:15:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
-        "published": "Fri, 11 Dec 2026 12:41:31 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-11T14:56:16.737009+00:00",
-    "news_collected_at_utc": "2026-12-11T14:56:16.737009+00:00",
+    "news_checked_at_utc": "2026-12-11T18:58:12.593430+00:00",
+    "news_collected_at_utc": "2026-12-11T18:58:12.593430+00:00",
     "yahoo_macro": {}
   }
 }
