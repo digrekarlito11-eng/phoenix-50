@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-12T12:56:38Z",
+    "collected_at_utc": "2026-12-12T20:59:25Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "AT/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 208345016.0,
-        "open_interest_change_pct": -0.404,
-        "top_trader_long_short_ratio": 1.381,
-        "top_trader_long_pct": 58.0,
-        "top_trader_short_pct": 42.0
+      "BTC/USDT": {
+        "funding_rate": 8e-05,
+        "open_interest": 106573.41,
+        "open_interest_change_pct": -0.245,
+        "top_trader_long_short_ratio": 1.587,
+        "top_trader_long_pct": 61.34,
+        "top_trader_short_pct": 38.66
       },
-      "EDEN/USDT": {
-        "funding_rate": -9.9e-05,
-        "open_interest": 180812716.0,
-        "open_interest_change_pct": -1.994,
-        "top_trader_long_short_ratio": 1.462,
-        "top_trader_long_pct": 59.38,
-        "top_trader_short_pct": 40.62
+      "SOL/USDT": {
+        "funding_rate": 3.7e-05,
+        "open_interest": 9834879.17,
+        "open_interest_change_pct": 0.417,
+        "top_trader_long_short_ratio": 1.558,
+        "top_trader_long_pct": 60.91,
+        "top_trader_short_pct": 39.09
       },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "GIGGLE/USDT": {
+        "funding_rate": -4.2e-05,
+        "open_interest": 365104.97,
+        "open_interest_change_pct": 0.413,
+        "top_trader_long_short_ratio": 1.792,
+        "top_trader_long_pct": 64.18,
+        "top_trader_short_pct": 35.82
       },
-      "PREDICT/USDT": {
-        "funding_rate": 3.9e-05,
-        "open_interest": 11299821.0,
-        "open_interest_change_pct": -0.195,
-        "top_trader_long_short_ratio": 1.485,
-        "top_trader_long_pct": 59.76,
-        "top_trader_short_pct": 40.24
+      "ZEC/USDT": {
+        "funding_rate": 9.5e-05,
+        "open_interest": 468403.8,
+        "open_interest_change_pct": -0.099,
+        "top_trader_long_short_ratio": 1.936,
+        "top_trader_long_pct": 65.94,
+        "top_trader_short_pct": 34.06
       },
       "LTC/USDT": {
-        "funding_rate": -6.4e-05,
-        "open_interest": 1040232.72,
-        "open_interest_change_pct": 0.317,
-        "top_trader_long_short_ratio": 1.73,
-        "top_trader_long_pct": 63.37,
-        "top_trader_short_pct": 36.63
+        "funding_rate": -1.6e-05,
+        "open_interest": 1029342.67,
+        "open_interest_change_pct": 0.028,
+        "top_trader_long_short_ratio": 1.675,
+        "top_trader_long_pct": 62.62,
+        "top_trader_short_pct": 37.38
       },
-      "BTC/USDT": {
-        "funding_rate": 0.0,
-        "open_interest": 107921.05,
-        "open_interest_change_pct": 0.146,
-        "top_trader_long_short_ratio": 1.563,
-        "top_trader_long_pct": 60.98,
-        "top_trader_short_pct": 39.02
+      "BARD/USDT": {
+        "funding_rate": -0.001945,
+        "open_interest": 66618484.0,
+        "open_interest_change_pct": -2.659,
+        "top_trader_long_short_ratio": 1.114,
+        "top_trader_long_pct": 52.69,
+        "top_trader_short_pct": 47.31
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Here’s what happened in crypto today",
+        "published": "Sat, 12 Dec 2026 13:19:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
         "published": "Sat, 12 Dec 2026 12:02:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
         "published": "Sat, 12 Dec 2026 09:13:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
-        "published": "Sat, 12 Dec 2026 06:44:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-12T12:56:37.971210+00:00",
-    "news_collected_at_utc": "2026-12-12T12:56:37.971210+00:00",
+    "news_checked_at_utc": "2026-12-12T20:59:24.610817+00:00",
+    "news_collected_at_utc": "2026-12-12T20:59:24.610817+00:00",
     "yahoo_macro": {}
   }
 }
