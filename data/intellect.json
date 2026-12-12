@@ -13,26 +13,42 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-12T02:56:58Z",
+    "collected_at_utc": "2026-12-12T08:11:53Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 473889.28,
-        "open_interest_change_pct": -0.354,
-        "top_trader_long_short_ratio": 1.927,
-        "top_trader_long_pct": 65.83,
-        "top_trader_short_pct": 34.17
+      "ENA/USDT": {
+        "funding_rate": 6e-06,
+        "open_interest": 491514183.0,
+        "open_interest_change_pct": -0.008,
+        "top_trader_long_short_ratio": 1.235,
+        "top_trader_long_pct": 55.26,
+        "top_trader_short_pct": 44.74
       },
-      "XLM/USDT": {
-        "funding_rate": 4e-05,
-        "open_interest": 189947353.0,
-        "open_interest_change_pct": -0.248,
-        "top_trader_long_short_ratio": 0.768,
-        "top_trader_long_pct": 43.43,
-        "top_trader_short_pct": 56.57
+      "BTC/USDT": {
+        "funding_rate": 2.4e-05,
+        "open_interest": 107745.58,
+        "open_interest_change_pct": 0.042,
+        "top_trader_long_short_ratio": 1.612,
+        "top_trader_long_pct": 61.71,
+        "top_trader_short_pct": 38.29
+      },
+      "LTC/USDT": {
+        "funding_rate": -1.6e-05,
+        "open_interest": 1038709.03,
+        "open_interest_change_pct": 0.167,
+        "top_trader_long_short_ratio": 1.777,
+        "top_trader_long_pct": 63.99,
+        "top_trader_short_pct": 36.01
+      },
+      "ZEC/USDT": {
+        "funding_rate": 4.6e-05,
+        "open_interest": 475942.38,
+        "open_interest_change_pct": 0.013,
+        "top_trader_long_short_ratio": 1.859,
+        "top_trader_long_pct": 65.03,
+        "top_trader_short_pct": 34.97
       },
       "ANTB/USDT": {
         "funding_rate": null,
@@ -42,29 +58,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "LTC/USDT": {
-        "funding_rate": 7e-06,
-        "open_interest": 1029579.05,
-        "open_interest_change_pct": -0.38,
-        "top_trader_long_short_ratio": 1.782,
-        "top_trader_long_pct": 64.06,
-        "top_trader_short_pct": 35.94
-      },
-      "WOO/USDT": {
-        "funding_rate": -0.000676,
-        "open_interest": 335643625.0,
-        "open_interest_change_pct": 0.893,
-        "top_trader_long_short_ratio": 0.816,
-        "top_trader_long_pct": 44.95,
-        "top_trader_short_pct": 55.05
-      },
-      "SPCXB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "UNI/USDT": {
+        "funding_rate": -5.6e-05,
+        "open_interest": 17333217.0,
+        "open_interest_change_pct": -0.216,
+        "top_trader_long_short_ratio": 2.513,
+        "top_trader_long_pct": 71.53,
+        "top_trader_short_pct": 28.47
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
+        "published": "Sat, 12 Dec 2026 06:44:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Fri, 11 Dec 2026 21:57:21 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "US lawmaker moves to block CFTC’s prediction market framework",
         "published": "Fri, 11 Dec 2026 21:52:25 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network",
-        "published": "Fri, 11 Dec 2026 21:32:38 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-12T00:59:24.937734+00:00",
-    "news_collected_at_utc": "2026-12-12T00:59:24.937734+00:00",
+    "news_checked_at_utc": "2026-12-12T08:11:52.784580+00:00",
+    "news_collected_at_utc": "2026-12-12T08:11:52.784580+00:00",
     "yahoo_macro": {}
   }
 }
