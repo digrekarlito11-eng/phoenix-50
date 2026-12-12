@@ -13,44 +13,28 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-12T08:11:53Z",
+    "collected_at_utc": "2026-12-12T12:56:38Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ENA/USDT": {
-        "funding_rate": 6e-06,
-        "open_interest": 491514183.0,
-        "open_interest_change_pct": -0.008,
-        "top_trader_long_short_ratio": 1.235,
-        "top_trader_long_pct": 55.26,
-        "top_trader_short_pct": 44.74
+      "AT/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 208345016.0,
+        "open_interest_change_pct": -0.404,
+        "top_trader_long_short_ratio": 1.381,
+        "top_trader_long_pct": 58.0,
+        "top_trader_short_pct": 42.0
       },
-      "BTC/USDT": {
-        "funding_rate": 2.4e-05,
-        "open_interest": 107745.58,
-        "open_interest_change_pct": 0.042,
-        "top_trader_long_short_ratio": 1.612,
-        "top_trader_long_pct": 61.71,
-        "top_trader_short_pct": 38.29
+      "EDEN/USDT": {
+        "funding_rate": -9.9e-05,
+        "open_interest": 180812716.0,
+        "open_interest_change_pct": -1.994,
+        "top_trader_long_short_ratio": 1.462,
+        "top_trader_long_pct": 59.38,
+        "top_trader_short_pct": 40.62
       },
-      "LTC/USDT": {
-        "funding_rate": -1.6e-05,
-        "open_interest": 1038709.03,
-        "open_interest_change_pct": 0.167,
-        "top_trader_long_short_ratio": 1.777,
-        "top_trader_long_pct": 63.99,
-        "top_trader_short_pct": 36.01
-      },
-      "ZEC/USDT": {
-        "funding_rate": 4.6e-05,
-        "open_interest": 475942.38,
-        "open_interest_change_pct": 0.013,
-        "top_trader_long_short_ratio": 1.859,
-        "top_trader_long_pct": 65.03,
-        "top_trader_short_pct": 34.97
-      },
-      "ANTB/USDT": {
+      "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -58,13 +42,29 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "UNI/USDT": {
-        "funding_rate": -5.6e-05,
-        "open_interest": 17333217.0,
-        "open_interest_change_pct": -0.216,
-        "top_trader_long_short_ratio": 2.513,
-        "top_trader_long_pct": 71.53,
-        "top_trader_short_pct": 28.47
+      "PREDICT/USDT": {
+        "funding_rate": 3.9e-05,
+        "open_interest": 11299821.0,
+        "open_interest_change_pct": -0.195,
+        "top_trader_long_short_ratio": 1.485,
+        "top_trader_long_pct": 59.76,
+        "top_trader_short_pct": 40.24
+      },
+      "LTC/USDT": {
+        "funding_rate": -6.4e-05,
+        "open_interest": 1040232.72,
+        "open_interest_change_pct": 0.317,
+        "top_trader_long_short_ratio": 1.73,
+        "top_trader_long_pct": 63.37,
+        "top_trader_short_pct": 36.63
+      },
+      "BTC/USDT": {
+        "funding_rate": 0.0,
+        "open_interest": 107921.05,
+        "open_interest_change_pct": 0.146,
+        "top_trader_long_short_ratio": 1.563,
+        "top_trader_long_pct": 60.98,
+        "top_trader_short_pct": 39.02
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+        "published": "Sat, 12 Dec 2026 12:02:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+        "published": "Sat, 12 Dec 2026 09:13:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
         "published": "Sat, 12 Dec 2026 06:44:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Fri, 11 Dec 2026 21:57:21 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "US lawmaker moves to block CFTC’s prediction market framework",
-        "published": "Fri, 11 Dec 2026 21:52:25 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-12T08:11:52.784580+00:00",
-    "news_collected_at_utc": "2026-12-12T08:11:52.784580+00:00",
+    "news_checked_at_utc": "2026-12-12T12:56:37.971210+00:00",
+    "news_collected_at_utc": "2026-12-12T12:56:37.971210+00:00",
     "yahoo_macro": {}
   }
 }
