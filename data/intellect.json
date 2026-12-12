@@ -13,11 +13,27 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-11T18:58:12Z",
+    "collected_at_utc": "2026-12-12T00:59:25Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 475896.59,
+        "open_interest_change_pct": -0.222,
+        "top_trader_long_short_ratio": 1.918,
+        "top_trader_long_pct": 65.73,
+        "top_trader_short_pct": 34.27
+      },
+      "XLM/USDT": {
+        "funding_rate": 2.9e-05,
+        "open_interest": 190332188.0,
+        "open_interest_change_pct": 0.045,
+        "top_trader_long_short_ratio": 0.751,
+        "top_trader_long_pct": 42.88,
+        "top_trader_short_pct": 57.12
+      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -26,45 +42,29 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "LTC/USDT": {
-        "funding_rate": 2.6e-05,
-        "open_interest": 1061974.61,
-        "open_interest_change_pct": -0.735,
-        "top_trader_long_short_ratio": 1.677,
-        "top_trader_long_pct": 62.65,
-        "top_trader_short_pct": 37.35
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.000427,
-        "open_interest": 696860469.9,
-        "open_interest_change_pct": 0.29,
-        "top_trader_long_short_ratio": 1.647,
-        "top_trader_long_pct": 62.22,
-        "top_trader_short_pct": 37.78
-      },
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 485092.32,
-        "open_interest_change_pct": -0.423,
-        "top_trader_long_short_ratio": 2.058,
-        "top_trader_long_pct": 67.3,
-        "top_trader_short_pct": 32.7
-      },
       "ALGO/USDT": {
-        "funding_rate": -0.000273,
-        "open_interest": 170222857.3,
-        "open_interest_change_pct": 0.164,
-        "top_trader_long_short_ratio": 1.148,
-        "top_trader_long_pct": 53.44,
-        "top_trader_short_pct": 46.56
+        "funding_rate": -8.4e-05,
+        "open_interest": 170473946.6,
+        "open_interest_change_pct": 0.776,
+        "top_trader_long_short_ratio": 1.181,
+        "top_trader_long_pct": 54.16,
+        "top_trader_short_pct": 45.84
       },
-      "SHELL/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 200588980.0,
-        "open_interest_change_pct": -2.653,
-        "top_trader_long_short_ratio": 1.865,
-        "top_trader_long_pct": 65.1,
-        "top_trader_short_pct": 34.9
+      "LTC/USDT": {
+        "funding_rate": 4.5e-05,
+        "open_interest": 1035992.03,
+        "open_interest_change_pct": -0.659,
+        "top_trader_long_short_ratio": 1.75,
+        "top_trader_long_pct": 63.64,
+        "top_trader_short_pct": 36.36
+      },
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
-        "published": "Fri, 11 Dec 2026 17:43:44 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-        "published": "Fri, 11 Dec 2026 17:05:44 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Fri, 11 Dec 2026 13:38:21 +0000"
+        "published": "Fri, 11 Dec 2026 21:57:21 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "US lawmaker moves to block CFTC’s prediction market framework",
+        "published": "Fri, 11 Dec 2026 21:52:25 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network",
+        "published": "Fri, 11 Dec 2026 21:32:38 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-11T18:58:12.593430+00:00",
-    "news_collected_at_utc": "2026-12-11T18:58:12.593430+00:00",
+    "news_checked_at_utc": "2026-12-12T00:59:24.937734+00:00",
+    "news_collected_at_utc": "2026-12-12T00:59:24.937734+00:00",
     "yahoo_macro": {}
   }
 }
