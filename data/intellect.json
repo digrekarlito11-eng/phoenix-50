@@ -13,28 +13,28 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-12T00:59:25Z",
+    "collected_at_utc": "2026-12-12T02:56:58Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 475896.59,
-        "open_interest_change_pct": -0.222,
-        "top_trader_long_short_ratio": 1.918,
-        "top_trader_long_pct": 65.73,
-        "top_trader_short_pct": 34.27
+        "open_interest": 473889.28,
+        "open_interest_change_pct": -0.354,
+        "top_trader_long_short_ratio": 1.927,
+        "top_trader_long_pct": 65.83,
+        "top_trader_short_pct": 34.17
       },
       "XLM/USDT": {
-        "funding_rate": 2.9e-05,
-        "open_interest": 190332188.0,
-        "open_interest_change_pct": 0.045,
-        "top_trader_long_short_ratio": 0.751,
-        "top_trader_long_pct": 42.88,
-        "top_trader_short_pct": 57.12
+        "funding_rate": 4e-05,
+        "open_interest": 189947353.0,
+        "open_interest_change_pct": -0.248,
+        "top_trader_long_short_ratio": 0.768,
+        "top_trader_long_pct": 43.43,
+        "top_trader_short_pct": 56.57
       },
-      "SOXLB/USDT": {
+      "ANTB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -42,23 +42,23 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ALGO/USDT": {
-        "funding_rate": -8.4e-05,
-        "open_interest": 170473946.6,
-        "open_interest_change_pct": 0.776,
-        "top_trader_long_short_ratio": 1.181,
-        "top_trader_long_pct": 54.16,
-        "top_trader_short_pct": 45.84
-      },
       "LTC/USDT": {
-        "funding_rate": 4.5e-05,
-        "open_interest": 1035992.03,
-        "open_interest_change_pct": -0.659,
-        "top_trader_long_short_ratio": 1.75,
-        "top_trader_long_pct": 63.64,
-        "top_trader_short_pct": 36.36
+        "funding_rate": 7e-06,
+        "open_interest": 1029579.05,
+        "open_interest_change_pct": -0.38,
+        "top_trader_long_short_ratio": 1.782,
+        "top_trader_long_pct": 64.06,
+        "top_trader_short_pct": 35.94
       },
-      "ANTB/USDT": {
+      "WOO/USDT": {
+        "funding_rate": -0.000676,
+        "open_interest": 335643625.0,
+        "open_interest_change_pct": 0.893,
+        "top_trader_long_short_ratio": 0.816,
+        "top_trader_long_pct": 44.95,
+        "top_trader_short_pct": 55.05
+      },
+      "SPCXB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
