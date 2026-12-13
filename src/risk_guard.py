@@ -4,10 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from math import ceil, floor, isfinite
 from typing import Any, Dict, List, Optional
 
 from src.brain import TradeDecision
-from src.config import Config
+from src.config import PAPER_FEE_RATE, Config
+from src.market_data import TIMEFRAME_MS
+
+MAX_ESTIMATED_LOSS_USD = 0.25
+MIN_NET_REWARD_RISK = 2.0
 
 
 @dataclass(frozen=True)
@@ -42,6 +47,8 @@ class RiskGuard:
         min_notional: float,
         now_utc: Optional[datetime] = None,
         allowed_symbols: Optional[List[str]] = None,
+        *,
+        market_snapshot: Optional[Dict[str, Any]] = None,
     ) -> GuardVerdict:
         now = now_utc or datetime.now(timezone.utc)
 
@@ -50,60 +57,17 @@ class RiskGuard:
 
         # 1. Validation dynamique des candidats du cycle (ou positions ouvertes)
         open_positions = state.get("positions", {}) or {}
-        valid_symbols = set(allowed_symbols or self.config.whitelist_symbols) | set(open_positions.keys())
+        valid_symbols = set(self.config.whitelist_symbols if allowed_symbols is None else allowed_symbols) | set(open_positions.keys())
         if decision.symbol not in valid_symbols:
             return GuardVerdict(
                 approved=False,
                 reason=f"VETO : symbole {decision.symbol} hors candidats du scanner et hors positions ouvertes.",
             )
 
-        # 2. Seuil de confiance minimal
-        if decision.confidence < self.config.min_confidence:
-            return GuardVerdict(
-                approved=False,
-                reason=(
-                    f"VETO : confiance insuffisante ({decision.confidence:.2f} < "
-                    f"{self.config.min_confidence:.2f})."
-                ),
-            )
-
-        # 3. Anti-overtrading : max 3 trades par 24h
-        cutoff_24h = now - timedelta(hours=24)
-        recent_24h = [
-            t for t in trades
-            if (dt := _parse_iso_utc(t.get("timestamp", ""))) is not None and dt >= cutoff_24h
-        ]
-        if len(recent_24h) >= self.config.max_trades_per_24h:
-            return GuardVerdict(
-                approved=False,
-                reason=(
-                    f"VETO : limite anti-overtrading atteinte ({len(recent_24h)}/"
-                    f"{self.config.max_trades_per_24h} trades sur 24h)."
-                ),
-            )
-
-        # 4. Cooldown de 2h après 2 pertes consécutives
-        closed_with_pnl = [t for t in trades if t.get("realized_pnl_usd") is not None]
-        if len(closed_with_pnl) >= self.config.consecutive_losses_cooldown_threshold:
-            last_n = closed_with_pnl[-self.config.consecutive_losses_cooldown_threshold :]
-            if all(float(t["realized_pnl_usd"]) < 0 for t in last_n):
-                last_loss_dt = _parse_iso_utc(last_n[-1].get("timestamp", ""))
-                if last_loss_dt is not None:
-                    elapsed = now - last_loss_dt
-                    cooldown = timedelta(hours=self.config.cooldown_hours_after_losses)
-                    if elapsed < cooldown:
-                        remaining_min = int((cooldown - elapsed).total_seconds() // 60) + 1
-                        return GuardVerdict(
-                            approved=False,
-                            reason=(
-                                f"VETO : cooldown actif après {self.config.consecutive_losses_cooldown_threshold} "
-                                f"pertes consécutives ({remaining_min} min restantes)."
-                            ),
-                        )
-
-        # 5. Règles spécifiques BUY
         if decision.action == "BUY":
-            if decision.symbol not in open_positions and len(open_positions) >= self.config.max_open_positions:
+            if decision.symbol in open_positions:
+                return GuardVerdict(approved=False, reason="VETO : position déjà ouverte sur cette paire.")
+            if len(open_positions) >= self.config.max_open_positions:
                 return GuardVerdict(
                     approved=False,
                     reason=(
@@ -112,43 +76,126 @@ class RiskGuard:
                     ),
                 )
 
+            if market_snapshot is None:
+                return GuardVerdict(approved=False, reason="VETO : données de marché indisponibles.")
+            asset = market_snapshot.get("assets", {}).get(decision.symbol, {})
+            timeframes = asset.get("timeframes", {})
+            for timeframe in TIMEFRAME_MS:
+                indicators = timeframes.get(timeframe)
+                if not indicators or "error" in indicators:
+                    return GuardVerdict(
+                        approved=False,
+                        reason=f"VETO : données de bougies {timeframe} indisponibles ou périmées.",
+                    )
+            spread = asset.get("spread_pct")
+            if spread is None or not isfinite(spread) or spread < 0:
+                return GuardVerdict(approved=False, reason="VETO : spread du carnet indisponible.")
+            if spread > self.config.scanner_max_spread_pct * 100:
+                return GuardVerdict(approved=False, reason="VETO : spread du carnet trop élevé.")
+
+            # 3. Limite d’entrées sur 24 h, distincte des sorties
+            cutoff_24h = now - timedelta(hours=24)
+            recent_24h = [
+                t for t in trades
+                if t.get("action") == "BUY"
+                and (dt := _parse_iso_utc(t.get("timestamp", ""))) is not None
+                and cutoff_24h <= dt <= now
+            ]
+            if len(recent_24h) >= self.config.max_trades_per_24h:
+                return GuardVerdict(
+                    approved=False,
+                    reason=(
+                        f"VETO : limite anti-overtrading atteinte ({len(recent_24h)}/"
+                        f"{self.config.max_trades_per_24h} achats sur 24h)."
+                    ),
+                )
+
+            # 4. Cooldown de 2h après 2 pertes consécutives
+            closed_with_pnl = [t for t in trades if t.get("realized_pnl_usd") is not None]
+            if len(closed_with_pnl) >= self.config.consecutive_losses_cooldown_threshold:
+                last_n = closed_with_pnl[-self.config.consecutive_losses_cooldown_threshold :]
+                if all(float(t["realized_pnl_usd"]) < 0 for t in last_n):
+                    last_loss_dt = _parse_iso_utc(last_n[-1].get("timestamp", ""))
+                    if last_loss_dt is not None:
+                        elapsed = now - last_loss_dt
+                        cooldown = timedelta(hours=self.config.cooldown_hours_after_losses)
+                        if elapsed < cooldown:
+                            remaining_min = int((cooldown - elapsed).total_seconds() // 60) + 1
+                            return GuardVerdict(
+                                approved=False,
+                                reason=(
+                                    f"VETO : cooldown actif après {self.config.consecutive_losses_cooldown_threshold} "
+                                    f"pertes consécutives ({remaining_min} min restantes)."
+                                ),
+                            )
+
             if decision.stop_loss_pct <= 0 or decision.take_profit_pct <= 0:
                 return GuardVerdict(
                     approved=False,
                     reason="VETO : stop_loss_pct et take_profit_pct sont obligatoires sur tout BUY.",
                 )
 
-            clamped_sl = min(max(decision.stop_loss_pct, self.config.min_stop_loss_pct), self.config.max_stop_loss_pct)
-            clamped_tp = max(decision.take_profit_pct, self.config.min_take_profit_pct)
+            clamped_sl = round(
+                min(max(decision.stop_loss_pct, self.config.min_stop_loss_pct), self.config.max_stop_loss_pct), 4
+            )
+            clamped_tp = round(max(decision.take_profit_pct, self.config.min_take_profit_pct), 4)
+
+            # Exception simulée au seuil IA si le signal est corroboré par trois horizons.
+            relaxed = decision.confidence < self.config.min_confidence
+            if relaxed:
+                supported = (
+                    not self.config.is_live
+                    and decision.confidence >= 0.60
+                    and all(timeframes.get(tf, {}).get("trend_alignment") == "BULLISH" for tf in TIMEFRAME_MS)
+                    and timeframes["15m"].get("volume_vs_avg_pct", 0) > 0
+                )
+                if not supported:
+                    return GuardVerdict(approved=False, reason="VETO : confiance insuffisante sans signal corroboré.")
+
+            # Coût estimé par unité de notionnel : spread et frais aller-retour.
+            # Au stop, les frais de sortie sont budgétés sur le notionnel initial.
+            round_trip_cost = 2 * PAPER_FEE_RATE + spread / 100
+            estimated_loss_rate = clamped_sl + round_trip_cost
+            net_reward_rate = clamped_tp - round_trip_cost - PAPER_FEE_RATE * clamped_tp
+            if net_reward_rate < MIN_NET_REWARD_RISK * estimated_loss_rate:
+                return GuardVerdict(approved=False, reason="VETO : ratio gain/risque net inférieur à 2:1.")
 
             total_equity = float(state.get("real_binance_equity_usd", 0.0))
             usdt_free = float(state.get("usdt_free_usd", 0.0))
+            if not (isfinite(total_equity) and isfinite(usdt_free)):
+                return GuardVerdict(approved=False, reason="VETO : solde invalide.")
             max_allowed_usd = total_equity * self.config.max_position_size_pct
 
             requested_pct = min(decision.position_size_pct, self.config.max_position_size_pct)
-            target_usd = min(usdt_free * requested_pct, max_allowed_usd)
-
-            # Respect du MIN_NOTIONAL Binance (ajustement au minimum viable si <= 40% et <= usdt_free)
-            min_viable = round(min_notional * 1.05, 2)
-            if target_usd < min_viable:
-                if min_viable <= max_allowed_usd and min_viable <= usdt_free:
-                    target_usd = min_viable
-                else:
-                    return GuardVerdict(
-                        approved=False,
-                        reason=(
-                            f"VETO : taille calculée ({target_usd:.2f} $) < MIN_NOTIONAL viable "
-                            f"({min_viable:.2f} $) et impossible d'ajuster sans dépasser 40% d'exposition "
-                            f"({max_allowed_usd:.2f} $) ou le solde USDT libre ({usdt_free:.2f} $)."
-                        ),
-                    )
+            cash_for_order = (usdt_free - 0.000001) / (1 + PAPER_FEE_RATE)
+            risk_order_limit = MAX_ESTIMATED_LOSS_USD / estimated_loss_rate
+            max_order = min(max_allowed_usd, cash_for_order, risk_order_limit)
+            if requested_pct <= 0 or not isfinite(min_notional) or min_notional <= 0:
+                return GuardVerdict(approved=False, reason="VETO : taille ou minimum Binance invalide.")
+            # Marge de 5 % au-dessus du minimum, arrondie au centime supérieur.
+            min_viable = ceil(min_notional * 1.05 * 100) / 100
+            if min_viable > risk_order_limit:
+                return GuardVerdict(
+                    approved=False,
+                    reason="VETO : minimum Binance incompatible avec le risque estimé de 0,25 USD.",
+                )
+            if min_viable > max_order:
+                return GuardVerdict(
+                    approved=False,
+                    reason="VETO : minimum Binance incompatible avec l’exposition ou le cash disponible.",
+                )
+            target_usd = min(max(usdt_free * requested_pct, min_viable), max_order)
+            adjusted_amount = max(min_viable, floor(target_usd * 10000) / 10000)
 
             return GuardVerdict(
                 approved=True,
-                reason="BUY approuvé par RiskGuard.",
-                adjusted_usdt_amount=round(target_usd, 4),
-                clamped_stop_loss_pct=round(clamped_sl, 4),
-                clamped_take_profit_pct=round(clamped_tp, 4),
+                reason=(
+                    "BUY approuvé sur signal corroboré en simulation."
+                    if relaxed else "BUY approuvé par RiskGuard."
+                ),
+                adjusted_usdt_amount=adjusted_amount,
+                clamped_stop_loss_pct=clamped_sl,
+                clamped_take_profit_pct=clamped_tp,
             )
 
         # 6. Règles spécifiques SELL

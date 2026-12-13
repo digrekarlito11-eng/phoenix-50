@@ -33,7 +33,7 @@ def default_state(initial_capital_usd: float = 50.0) -> Dict[str, Any]:
         "offspring_generated": False,
         "next_wakeup_minutes": 15,
         "next_scheduled_wakeup_utc": now,
-        "last_heartbeat_utc": now,
+        "last_heartbeat_utc": None,
         "death_timestamp": None,
         "death_reason": None,
         "last_error": None,
@@ -92,6 +92,7 @@ class StateManager:
         self.initial_capital_usd = initial_capital_usd
         self.state_path = self.data_dir / "state.json"
         self.trades_path = self.data_dir / "trades.json"
+        self.pending_trade_path = self.data_dir / "pending_trade.json"
         self.memory_path = self.data_dir / "memory.json"
         self.intellect_path = self.data_dir / "intellect.json"
 
@@ -125,6 +126,23 @@ class StateManager:
             if os.path.exists(tmp_name):
                 os.unlink(tmp_name)
             raise
+
+    def recover_trade_checkpoint(self) -> None:
+        """Rejoue un instantané complet après une interruption entre deux écritures."""
+        try:
+            with self.pending_trade_path.open(encoding="utf-8") as fh:
+                checkpoint = json.load(fh)
+        except FileNotFoundError:
+            return
+        self.save_trades(checkpoint["trades"])
+        self.save_state(checkpoint["state"])
+        self.pending_trade_path.unlink()
+
+    def save_trade_checkpoint(self, state: Dict[str, Any], trades: List[Dict[str, Any]]) -> None:
+        if self.pending_trade_path.exists():
+            raise RuntimeError("Un checkpoint de transaction doit être repris avant toute nouvelle écriture.")
+        self._atomic_write_json(self.pending_trade_path, {"state": state, "trades": trades})
+        self.recover_trade_checkpoint()
 
     def load_state(self) -> Dict[str, Any]:
         if not self.state_path.exists():
