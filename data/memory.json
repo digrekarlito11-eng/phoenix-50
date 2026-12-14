@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-13T16:56:58Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "BTC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "L'indice Fear & Greed reste ancré dans une zone de peur extrême (7) et la tendance générale du marché demeure fragile. La préservation stricte du capital prime pour assurer notre survie face au seuil critique de mort. Nous maintenons la position HOLD en prolongeant le sommeil pour économiser le métabolisme.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-13T19:00:25Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,12 +43,22 @@
       "reasoning": "L indice Fear and Greed indique une peur extreme a 6 et les tendances des principaux actifs restent globalement baissieres ou incertaines. La priorite absolue demeure la preservation stricte du capital face au seuil de mort. Nous maintenons la position HOLD en prolongeant le sommeil pour economiser le metabolisme.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-14T19:02:28Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "BTC/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "L indice Fear and Greed persiste dans une zone de peur extreme a 6 et Bitcoin glisse sous 47K sans signal de retournement valide. La preservation absolue du capital prime pour eloigner le seuil de mort. Nous prolongeons le sommeil pour economiser le metabolisme.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
   "winning_strategies": [],
   "lessons_learned": [
-    "En période de peur extrême et de tendance baissière globale, le maintien du mode HOLD avec un sommeil long protège efficacement le capital de survie.",
     "En période de peur extrême et de tendance baissière globale, le maintien du mode HOLD avec un sommeil long protège efficacement le capital de survie.",
     "En periode de peur extreme et de tendance baissiere globale, le maintien du mode HOLD avec un sommeil long protege efficacement le capital de survie.",
     "En periode de peur extreme et de tendance baissiere globale, le maintien du mode HOLD avec un sommeil long protege efficacement le capital de survie.",
@@ -78,6 +77,7 @@
     "En periode de peur extreme et de faible volume, maintenir un sommeil long en HOLD protege durablement le capital de survie.",
     "En periode de peur extreme et de faible volume, maintenir un sommeil long en HOLD protege durablement le capital de survie.",
     "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
-    "En periode de peur extreme et de tendance baissiere, maintenir un sommeil long en HOLD protege efficacement le capital de survie."
+    "En periode de peur extreme et de tendance baissiere, maintenir un sommeil long en HOLD protege efficacement le capital de survie.",
+    "Face a une peur extreme et un marche baissier sans volume, le maintien du HOLD protege imperativement le capital de survie."
   ]
 }
