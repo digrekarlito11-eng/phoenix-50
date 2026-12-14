@@ -13,34 +13,34 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-13T23:00:28Z",
+    "collected_at_utc": "2026-12-14T04:59:50Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "UNI/USDT": {
-        "funding_rate": 1e-05,
-        "open_interest": 16966879.0,
-        "open_interest_change_pct": 0.118,
-        "top_trader_long_short_ratio": 2.386,
-        "top_trader_long_pct": 70.47,
-        "top_trader_short_pct": 29.53
-      },
-      "ETC/USDT": {
-        "funding_rate": 1.2e-05,
-        "open_interest": 3020089.23,
-        "open_interest_change_pct": 0.3,
-        "top_trader_long_short_ratio": 1.423,
-        "top_trader_long_pct": 58.74,
-        "top_trader_short_pct": 41.26
-      },
-      "HYPE/USDT": {
+      "ENA/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 4822468.91,
-        "open_interest_change_pct": -0.134,
-        "top_trader_long_short_ratio": 2.265,
-        "top_trader_long_pct": 69.37,
-        "top_trader_short_pct": 30.63
+        "open_interest": 499347525.0,
+        "open_interest_change_pct": 1.015,
+        "top_trader_long_short_ratio": 1.157,
+        "top_trader_long_pct": 53.63,
+        "top_trader_short_pct": 46.37
+      },
+      "WLD/USDT": {
+        "funding_rate": -7.7e-05,
+        "open_interest": 209289494.0,
+        "open_interest_change_pct": -0.106,
+        "top_trader_long_short_ratio": 1.338,
+        "top_trader_long_pct": 57.23,
+        "top_trader_short_pct": 42.77
+      },
+      "STRK/USDT": {
+        "funding_rate": -0.000771,
+        "open_interest": 734190056.6,
+        "open_interest_change_pct": 0.608,
+        "top_trader_long_short_ratio": 1.708,
+        "top_trader_long_pct": 63.08,
+        "top_trader_short_pct": 36.92
       },
       "PEPE/USDT": {
         "funding_rate": null,
@@ -50,21 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "INIT/USDT": {
-        "funding_rate": 4.1e-05,
-        "open_interest": 72731908.0,
-        "open_interest_change_pct": -1.41,
-        "top_trader_long_short_ratio": 2.007,
-        "top_trader_long_pct": 66.74,
-        "top_trader_short_pct": 33.26
+      "ETC/USDT": {
+        "funding_rate": -5.9e-05,
+        "open_interest": 3019326.44,
+        "open_interest_change_pct": 0.092,
+        "top_trader_long_short_ratio": 1.46,
+        "top_trader_long_pct": 59.35,
+        "top_trader_short_pct": 40.65
       },
-      "ENA/USDT": {
-        "funding_rate": 3.5e-05,
-        "open_interest": 483664356.0,
-        "open_interest_change_pct": -0.178,
-        "top_trader_long_short_ratio": 1.177,
-        "top_trader_long_pct": 54.06,
-        "top_trader_short_pct": 45.94
+      "BNB/USDT": {
+        "funding_rate": 0.0,
+        "open_interest": 546559.12,
+        "open_interest_change_pct": 0.217,
+        "top_trader_long_short_ratio": 1.049,
+        "top_trader_long_pct": 51.2,
+        "top_trader_short_pct": 48.8
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Sun, 13 Dec 2026 14:25:00 +0000"
+        "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
+        "published": "Mon, 14 Dec 2026 02:25:13 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Sports betting reportedly linked to increases in US bankruptcy, suicide",
-        "published": "Sun, 13 Dec 2026 12:15:00 +0000"
+        "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
+        "published": "Mon, 14 Dec 2026 00:02:43 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
-        "published": "Sun, 13 Dec 2026 10:11:00 +0000"
+        "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
+        "published": "Sun, 13 Dec 2026 23:16:27 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-13T23:00:28.401887+00:00",
-    "news_collected_at_utc": "2026-12-13T23:00:28.401887+00:00",
+    "news_checked_at_utc": "2026-12-14T04:59:49.761700+00:00",
+    "news_collected_at_utc": "2026-12-14T04:59:49.761700+00:00",
     "yahoo_macro": {}
   }
 }
