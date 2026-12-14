@@ -13,36 +13,44 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-14T04:59:50Z",
+    "collected_at_utc": "2026-12-14T08:59:17Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ENA/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 499347525.0,
-        "open_interest_change_pct": 1.015,
-        "top_trader_long_short_ratio": 1.157,
-        "top_trader_long_pct": 53.63,
-        "top_trader_short_pct": 46.37
+        "open_interest": 500074002.0,
+        "open_interest_change_pct": -0.043,
+        "top_trader_long_short_ratio": 1.163,
+        "top_trader_long_pct": 53.76,
+        "top_trader_short_pct": 46.24
       },
-      "WLD/USDT": {
-        "funding_rate": -7.7e-05,
-        "open_interest": 209289494.0,
-        "open_interest_change_pct": -0.106,
-        "top_trader_long_short_ratio": 1.338,
-        "top_trader_long_pct": 57.23,
-        "top_trader_short_pct": 42.77
+      "BTC/USDT": {
+        "funding_rate": 2.2e-05,
+        "open_interest": 104508.39,
+        "open_interest_change_pct": 0.025,
+        "top_trader_long_short_ratio": 1.714,
+        "top_trader_long_pct": 63.16,
+        "top_trader_short_pct": 36.84
+      },
+      "INIT/USDT": {
+        "funding_rate": -0.000258,
+        "open_interest": 81587344.0,
+        "open_interest_change_pct": -2.455,
+        "top_trader_long_short_ratio": 1.512,
+        "top_trader_long_pct": 60.2,
+        "top_trader_short_pct": 39.8
       },
       "STRK/USDT": {
-        "funding_rate": -0.000771,
-        "open_interest": 734190056.6,
-        "open_interest_change_pct": 0.608,
-        "top_trader_long_short_ratio": 1.708,
-        "top_trader_long_pct": 63.08,
-        "top_trader_short_pct": 36.92
+        "funding_rate": -0.000477,
+        "open_interest": 723199598.8,
+        "open_interest_change_pct": -1.646,
+        "top_trader_long_short_ratio": 1.683,
+        "top_trader_long_pct": 62.72,
+        "top_trader_short_pct": 37.28
       },
-      "PEPE/USDT": {
+      "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -50,21 +58,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ETC/USDT": {
-        "funding_rate": -5.9e-05,
-        "open_interest": 3019326.44,
-        "open_interest_change_pct": 0.092,
-        "top_trader_long_short_ratio": 1.46,
-        "top_trader_long_pct": 59.35,
-        "top_trader_short_pct": 40.65
-      },
-      "BNB/USDT": {
-        "funding_rate": 0.0,
-        "open_interest": 546559.12,
-        "open_interest_change_pct": 0.217,
-        "top_trader_long_short_ratio": 1.049,
-        "top_trader_long_pct": 51.2,
-        "top_trader_short_pct": 48.8
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 474987.65,
+        "open_interest_change_pct": 0.695,
+        "top_trader_long_short_ratio": 1.949,
+        "top_trader_long_pct": 66.09,
+        "top_trader_short_pct": 33.91
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
-        "published": "Mon, 14 Dec 2026 02:25:13 +0000"
+        "title": "Worst December in 13 years? Three things to know in Bitcoin this week",
+        "published": "Mon, 14 Dec 2026 08:13:59 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
-        "published": "Mon, 14 Dec 2026 00:02:43 +0000"
+        "title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+        "published": "Mon, 14 Dec 2026 07:36:02 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-        "published": "Sun, 13 Dec 2026 23:16:27 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Mon, 14 Dec 2026 05:54:37 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-14T04:59:49.761700+00:00",
-    "news_collected_at_utc": "2026-12-14T04:59:49.761700+00:00",
+    "news_checked_at_utc": "2026-12-14T08:59:17.186170+00:00",
+    "news_collected_at_utc": "2026-12-14T08:59:17.186170+00:00",
     "yahoo_macro": {}
   }
 }
