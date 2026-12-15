@@ -13,18 +13,42 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-15T08:57:12Z",
+    "collected_at_utc": "2026-12-15T21:34:32Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "STRK/USDT": {
-        "funding_rate": -0.000304,
-        "open_interest": 712720615.3,
-        "open_interest_change_pct": 1.355,
-        "top_trader_long_short_ratio": 1.935,
-        "top_trader_long_pct": 65.93,
-        "top_trader_short_pct": 34.07
+        "funding_rate": -0.00017,
+        "open_interest": 757725973.2,
+        "open_interest_change_pct": 0.404,
+        "top_trader_long_short_ratio": 1.93,
+        "top_trader_long_pct": 65.87,
+        "top_trader_short_pct": 34.13
+      },
+      "BTC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 109918.5,
+        "open_interest_change_pct": 0.315,
+        "top_trader_long_short_ratio": 1.983,
+        "top_trader_long_pct": 66.48,
+        "top_trader_short_pct": 33.52
+      },
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 471844.66,
+        "open_interest_change_pct": 0.104,
+        "top_trader_long_short_ratio": 1.657,
+        "top_trader_long_pct": 62.36,
+        "top_trader_short_pct": 37.64
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 4778455.18,
+        "open_interest_change_pct": 0.174,
+        "top_trader_long_short_ratio": 1.835,
+        "top_trader_long_pct": 64.72,
+        "top_trader_short_pct": 35.28
       },
       "ANTB/USDT": {
         "funding_rate": null,
@@ -34,68 +58,44 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "BTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 110439.6,
-        "open_interest_change_pct": 0.868,
-        "top_trader_long_short_ratio": 1.993,
-        "top_trader_long_pct": 66.59,
-        "top_trader_short_pct": 33.41
-      },
-      "ETH/USDT": {
-        "funding_rate": 4.8e-05,
-        "open_interest": 2708289.58,
-        "open_interest_change_pct": 0.245,
-        "top_trader_long_short_ratio": 2.061,
-        "top_trader_long_pct": 67.33,
-        "top_trader_short_pct": 32.67
-      },
-      "SOXSB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 472477.5,
-        "open_interest_change_pct": -0.219,
-        "top_trader_long_short_ratio": 1.87,
-        "top_trader_long_pct": 65.15,
-        "top_trader_short_pct": 34.85
+      "INIT/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 74023219.0,
+        "open_interest_change_pct": -0.349,
+        "top_trader_long_short_ratio": 1.809,
+        "top_trader_long_pct": 64.4,
+        "top_trader_short_pct": 35.6
       }
     },
     "top_news": [
+      {
+        "source": "Binance",
+        "title": "Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contract (2026-12-18)",
+        "published": ""
+      },
       {
         "source": "Binance",
         "title": "Binance Will Add Predict (PREDICT) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures",
         "published": ""
       },
       {
-        "source": "Binance",
-        "title": "Binance Will Resume Listing of Predict (PREDICT)",
-        "published": ""
+        "source": "CoinTelegraph",
+        "title": "Aave proposal seeks to scale back token borrowing as risks outweigh revenue",
+        "published": "Tue, 15 Dec 2026 21:10:26 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Tue, 15 Dec 2026 05:43:28 +0000"
+        "title": "Bank of England lays out final terms for sterling stablecoins",
+        "published": "Tue, 15 Dec 2026 20:44:48 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "‘Rip that bandaid off’: Vitalik Buterin pitches 160-bit Ethereum security",
-        "published": "Tue, 15 Dec 2026 05:38:11 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "US states sue to block CFTC’s new prediction market rule",
-        "published": "Tue, 15 Dec 2026 01:43:07 +0000"
+        "title": "Ethereum tests faster staking exits as $2B in ETH awaits withdrawal",
+        "published": "Tue, 15 Dec 2026 19:10:43 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-15T07:00:27.066639+00:00",
-    "news_collected_at_utc": "2026-12-15T07:00:27.066639+00:00",
+    "news_checked_at_utc": "2026-12-15T21:34:32.279585+00:00",
+    "news_collected_at_utc": "2026-12-15T21:34:32.279585+00:00",
     "yahoo_macro": {}
   }
 }
