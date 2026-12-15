@@ -13,7 +13,7 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-15T02:54:35Z",
+    "collected_at_utc": "2026-12-15T04:53:36Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
@@ -26,6 +26,22 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "ZEC/USDT": {
+        "funding_rate": 3.6e-05,
+        "open_interest": 472756.72,
+        "open_interest_change_pct": 0.523,
+        "top_trader_long_short_ratio": 1.904,
+        "top_trader_long_pct": 65.56,
+        "top_trader_short_pct": 34.44
+      },
+      "BTC/USDT": {
+        "funding_rate": 4.7e-05,
+        "open_interest": 109285.16,
+        "open_interest_change_pct": 0.273,
+        "top_trader_long_short_ratio": 1.795,
+        "top_trader_long_pct": 64.23,
+        "top_trader_short_pct": 35.77
+      },
       "SOXSB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -34,37 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "INIT/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 77270655.0,
-        "open_interest_change_pct": -0.267,
-        "top_trader_long_short_ratio": 1.794,
-        "top_trader_long_pct": 64.2,
-        "top_trader_short_pct": 35.8
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 49839812.0,
+        "open_interest_change_pct": -0.077,
+        "top_trader_long_short_ratio": 1.41,
+        "top_trader_long_pct": 58.5,
+        "top_trader_short_pct": 41.5
       },
       "ETH/USDT": {
-        "funding_rate": -0.000145,
-        "open_interest": 2688161.79,
-        "open_interest_change_pct": 0.071,
-        "top_trader_long_short_ratio": 2.022,
-        "top_trader_long_pct": 66.9,
-        "top_trader_short_pct": 33.1
-      },
-      "ZEC/USDT": {
-        "funding_rate": -2e-06,
-        "open_interest": 474131.01,
-        "open_interest_change_pct": -0.057,
-        "top_trader_long_short_ratio": 1.996,
-        "top_trader_long_pct": 66.62,
-        "top_trader_short_pct": 33.38
-      },
-      "BTC/USDT": {
-        "funding_rate": -1e-06,
-        "open_interest": 108472.74,
-        "open_interest_change_pct": 0.538,
-        "top_trader_long_short_ratio": 1.837,
-        "top_trader_long_pct": 64.75,
-        "top_trader_short_pct": 35.25
+        "funding_rate": -9.3e-05,
+        "open_interest": 2678865.06,
+        "open_interest_change_pct": 0.176,
+        "top_trader_long_short_ratio": 1.976,
+        "top_trader_long_pct": 66.4,
+        "top_trader_short_pct": 33.6
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "US states sue to block CFTC’s new prediction market rule",
+        "published": "Tue, 15 Dec 2026 01:43:07 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Trezor says more data leaked from Skladon, affecting 114K customers",
         "published": "Mon, 14 Dec 2026 23:39:02 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Mon, 14 Dec 2026 22:52:54 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Massachusetts top court upholds ban on Kalshi sports contracts",
-        "published": "Mon, 14 Dec 2026 22:29:25 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-15T01:03:20.976050+00:00",
-    "news_collected_at_utc": "2026-12-15T01:03:20.976050+00:00",
+    "news_checked_at_utc": "2026-12-15T04:53:35.975314+00:00",
+    "news_collected_at_utc": "2026-12-15T04:53:35.975314+00:00",
     "yahoo_macro": {}
   }
 }
