@@ -13,52 +13,52 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-16T05:01:26Z",
+    "collected_at_utc": "2026-12-16T08:55:17Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "LTC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 1055759.87,
+        "open_interest_change_pct": -0.073,
+        "top_trader_long_short_ratio": 1.554,
+        "top_trader_long_pct": 60.84,
+        "top_trader_short_pct": 39.16
+      },
       "HYPE/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 4755095.55,
-        "open_interest_change_pct": 0.269,
-        "top_trader_long_short_ratio": 1.868,
-        "top_trader_long_pct": 65.14,
-        "top_trader_short_pct": 34.86
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.000359,
-        "open_interest": 757466099.2,
-        "open_interest_change_pct": 1.851,
-        "top_trader_long_short_ratio": 2.017,
-        "top_trader_long_pct": 66.85,
-        "top_trader_short_pct": 33.15
-      },
-      "ETH/USDT": {
-        "funding_rate": 4.1e-05,
-        "open_interest": 2698570.4,
-        "open_interest_change_pct": 0.078,
-        "top_trader_long_short_ratio": 1.937,
-        "top_trader_long_pct": 65.95,
-        "top_trader_short_pct": 34.05
+        "open_interest": 4773268.0,
+        "open_interest_change_pct": -0.141,
+        "top_trader_long_short_ratio": 1.858,
+        "top_trader_long_pct": 65.01,
+        "top_trader_short_pct": 34.99
       },
       "TRUMP/USDT": {
-        "funding_rate": -8.1e-05,
-        "open_interest": 44984025.37,
-        "open_interest_change_pct": -0.098,
-        "top_trader_long_short_ratio": 1.059,
-        "top_trader_long_pct": 51.43,
-        "top_trader_short_pct": 48.57
-      },
-      "LTC/USDT": {
-        "funding_rate": 9.6e-05,
-        "open_interest": 1075006.23,
-        "open_interest_change_pct": 0.542,
-        "top_trader_long_short_ratio": 1.539,
-        "top_trader_long_pct": 60.61,
-        "top_trader_short_pct": 39.39
+        "funding_rate": -9.3e-05,
+        "open_interest": 45507586.12,
+        "open_interest_change_pct": -0.064,
+        "top_trader_long_short_ratio": 1.019,
+        "top_trader_long_pct": 50.47,
+        "top_trader_short_pct": 49.53
       },
       "NVDAB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "PEPE/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "ANTB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -70,32 +70,32 @@
     "top_news": [
       {
         "source": "Binance",
-        "title": "Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-16",
+        "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-17)",
         "published": ""
       },
       {
         "source": "Binance",
-        "title": "Binance Exchange Adds New BYD Company Limited, GigaDevice Semiconductor Inc, and Pop Mart International Group Ltd bStocks Trading Pairs on Binance Spot/Convert - 2026-12-16",
+        "title": "Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-16",
         "published": ""
       },
       {
         "source": "CoinTelegraph",
-        "title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
-        "published": "Wed, 16 Dec 2026 01:55:33 +0000"
+        "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
+        "published": "Wed, 16 Dec 2026 08:43:09 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
+        "published": "Wed, 16 Dec 2026 08:07:29 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Tue, 15 Dec 2026 22:31:49 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-        "published": "Tue, 15 Dec 2026 22:02:20 +0000"
+        "published": "Wed, 16 Dec 2026 05:54:59 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-16T03:01:32.008443+00:00",
-    "news_collected_at_utc": "2026-12-16T03:01:32.008443+00:00",
+    "news_checked_at_utc": "2026-12-16T08:55:17.557014+00:00",
+    "news_collected_at_utc": "2026-12-16T08:55:17.557014+00:00",
     "yahoo_macro": {}
   }
 }
