@@ -1,17 +1,6 @@
 {
   "recent_decisions": [
     {
-      "timestamp": "2026-12-15T21:35:07Z",
-      "proposed_action": "HOLD",
-      "executed_action": "HOLD",
-      "symbol": "BTC/USDT",
-      "confidence": 0.95,
-      "guard_reason": "HOLD autorisé (préservation du capital).",
-      "reasoning": "L'indice Fear and Greed persiste dans une peur extrême à 5 et les volumes sur les marchés restent très faibles. La préservation stricte du capital prime pour s'éloigner du seuil de mort. Nous maintenons la position HOLD en prolongeant le sommeil pour économiser le métabolisme.",
-      "next_wakeup_minutes": 240,
-      "deep_research_triggered": false
-    },
-    {
       "timestamp": "2026-12-15T23:02:07Z",
       "proposed_action": "HOLD",
       "executed_action": "HOLD",
@@ -54,12 +43,22 @@
       "reasoning": "L'indice Fear and Greed stagne toujours à une peur extrême de 6 et les volumes globaux restent anémiques. La préservation stricte du capital face au seuil de mort reste notre priorité absolue. Nous maintenons la position HOLD en prolongeant le sommeil pour économiser le métabolisme.",
       "next_wakeup_minutes": 240,
       "deep_research_triggered": false
+    },
+    {
+      "timestamp": "2026-12-16T15:00:23Z",
+      "proposed_action": "HOLD",
+      "executed_action": "HOLD",
+      "symbol": "CFX/USDT",
+      "confidence": 0.95,
+      "guard_reason": "HOLD autorisé (préservation du capital).",
+      "reasoning": "L'indice Fear and Greed se maintient à une peur extrême de 6, et les volumes d'échange sur la majorité des actifs restent extrêmement faibles malgré de légères hausses techniques. La préservation stricte du capital prime pour rester en sécurité au-dessus du seuil de mort. Nous maintenons le mode HOLD avec un sommeil prolongé pour minimiser les coûts métaboliques.",
+      "next_wakeup_minutes": 240,
+      "deep_research_triggered": false
     }
   ],
   "recent_trades": [],
   "winning_strategies": [],
   "lessons_learned": [
-    "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
     "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
     "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
     "En periode de peur extreme et de faible volume, maintenir un sommeil long en HOLD protege durablement le capital de survie.",
@@ -78,6 +77,7 @@
     "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
     "En période de peur extrême et de volumes anémiques, rester en HOLD prolonge la survie en évitant les faux signaux.",
     "En période de peur extrême et de volumes anémiques, rester en HOLD prolonge la survie en évitant les faux signaux.",
-    "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie."
+    "En période de peur extrême et de faibles volumes, maintenir un sommeil long en HOLD protège durablement le capital de survie.",
+    "En période de peur extrême et de volumes anémiques, rester en HOLD prolonge la survie en évitant les faux signaux."
   ]
 }

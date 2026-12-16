@@ -13,52 +13,52 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-16T08:55:17Z",
+    "collected_at_utc": "2026-12-16T14:59:41Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "LTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 1055759.87,
-        "open_interest_change_pct": -0.073,
-        "top_trader_long_short_ratio": 1.554,
-        "top_trader_long_pct": 60.84,
-        "top_trader_short_pct": 39.16
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "HYPE/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 4773268.0,
-        "open_interest_change_pct": -0.141,
-        "top_trader_long_short_ratio": 1.858,
-        "top_trader_long_pct": 65.01,
-        "top_trader_short_pct": 34.99
+      "EDEN/USDT": {
+        "funding_rate": -0.000563,
+        "open_interest": 166562012.0,
+        "open_interest_change_pct": 0.179,
+        "top_trader_long_short_ratio": 1.298,
+        "top_trader_long_pct": 56.48,
+        "top_trader_short_pct": 43.52
       },
       "TRUMP/USDT": {
-        "funding_rate": -9.3e-05,
-        "open_interest": 45507586.12,
-        "open_interest_change_pct": -0.064,
-        "top_trader_long_short_ratio": 1.019,
-        "top_trader_long_pct": 50.47,
-        "top_trader_short_pct": 49.53
-      },
-      "NVDAB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "PEPE/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+        "funding_rate": -4.1e-05,
+        "open_interest": 42721070.03,
+        "open_interest_change_pct": -0.168,
+        "top_trader_long_short_ratio": 1.035,
+        "top_trader_long_pct": 50.87,
+        "top_trader_short_pct": 49.13
       },
       "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "CFX/USDT": {
+        "funding_rate": -0.004522,
+        "open_interest": 176744634.0,
+        "open_interest_change_pct": 1.18,
+        "top_trader_long_short_ratio": 1.139,
+        "top_trader_long_pct": 53.24,
+        "top_trader_short_pct": 46.76
+      },
+      "SOXSB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
-        "published": "Wed, 16 Dec 2026 08:43:09 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
-        "published": "Wed, 16 Dec 2026 08:07:29 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Wed, 16 Dec 2026 05:54:59 +0000"
+        "published": "Wed, 16 Dec 2026 13:44:09 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
+        "published": "Wed, 16 Dec 2026 13:15:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+        "published": "Wed, 16 Dec 2026 13:05:34 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-16T08:55:17.557014+00:00",
-    "news_collected_at_utc": "2026-12-16T08:55:17.557014+00:00",
+    "news_checked_at_utc": "2026-12-16T14:59:41.441855+00:00",
+    "news_collected_at_utc": "2026-12-16T14:59:41.441855+00:00",
     "yahoo_macro": {}
   }
 }
