@@ -13,36 +13,44 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-16T14:59:41Z",
+    "collected_at_utc": "2026-12-16T18:58:51Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "CFX/USDT": {
+        "funding_rate": -0.002395,
+        "open_interest": 168226584.0,
+        "open_interest_change_pct": -2.548,
+        "top_trader_long_short_ratio": 1.151,
+        "top_trader_long_pct": 53.51,
+        "top_trader_short_pct": 46.49
       },
       "EDEN/USDT": {
-        "funding_rate": -0.000563,
-        "open_interest": 166562012.0,
-        "open_interest_change_pct": 0.179,
-        "top_trader_long_short_ratio": 1.298,
-        "top_trader_long_pct": 56.48,
-        "top_trader_short_pct": 43.52
+        "funding_rate": -0.000375,
+        "open_interest": 166867798.0,
+        "open_interest_change_pct": 5.112,
+        "top_trader_long_short_ratio": 1.31,
+        "top_trader_long_pct": 56.72,
+        "top_trader_short_pct": 43.28
       },
-      "TRUMP/USDT": {
-        "funding_rate": -4.1e-05,
-        "open_interest": 42721070.03,
-        "open_interest_change_pct": -0.168,
-        "top_trader_long_short_ratio": 1.035,
-        "top_trader_long_pct": 50.87,
-        "top_trader_short_pct": 49.13
+      "BTC/USDT": {
+        "funding_rate": 7.5e-05,
+        "open_interest": 117612.8,
+        "open_interest_change_pct": 0.219,
+        "top_trader_long_short_ratio": 2.153,
+        "top_trader_long_pct": 68.29,
+        "top_trader_short_pct": 31.71
       },
-      "ANTB/USDT": {
+      "ETH/USDT": {
+        "funding_rate": 1.2e-05,
+        "open_interest": 2755278.15,
+        "open_interest_change_pct": -0.148,
+        "top_trader_long_short_ratio": 1.98,
+        "top_trader_long_pct": 66.44,
+        "top_trader_short_pct": 33.56
+      },
+      "SNDKB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -50,15 +58,7 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "CFX/USDT": {
-        "funding_rate": -0.004522,
-        "open_interest": 176744634.0,
-        "open_interest_change_pct": 1.18,
-        "top_trader_long_short_ratio": 1.139,
-        "top_trader_long_pct": 53.24,
-        "top_trader_short_pct": 46.76
-      },
-      "SOXSB/USDT": {
+      "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Dutch Senate passes tax reform, keeps crypto subject to unrealized gains tax",
+        "published": "Wed, 16 Dec 2026 18:17:25 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
+        "published": "Wed, 16 Dec 2026 16:24:15 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Wed, 16 Dec 2026 13:44:09 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
-        "published": "Wed, 16 Dec 2026 13:15:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-        "published": "Wed, 16 Dec 2026 13:05:34 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-16T14:59:41.441855+00:00",
-    "news_collected_at_utc": "2026-12-16T14:59:41.441855+00:00",
+    "news_checked_at_utc": "2026-12-16T18:58:50.842012+00:00",
+    "news_collected_at_utc": "2026-12-16T18:58:50.842012+00:00",
     "yahoo_macro": {}
   }
 }
