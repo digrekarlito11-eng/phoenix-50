@@ -13,34 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-17T04:54:54Z",
+    "collected_at_utc": "2026-12-17T08:21:31Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ENA/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 471907645.0,
-        "open_interest_change_pct": -0.177,
-        "top_trader_long_short_ratio": 1.117,
-        "top_trader_long_pct": 52.77,
-        "top_trader_short_pct": 47.23
-      },
-      "EDEN/USDT": {
-        "funding_rate": -0.0009,
-        "open_interest": 162134232.0,
-        "open_interest_change_pct": 0.427,
-        "top_trader_long_short_ratio": 1.282,
-        "top_trader_long_pct": 56.18,
-        "top_trader_short_pct": 43.82
-      },
-      "PUMP/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 14892791703.0,
-        "open_interest_change_pct": 0.467,
-        "top_trader_long_short_ratio": 1.98,
-        "top_trader_long_pct": 66.44,
-        "top_trader_short_pct": 33.56
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 462212.41,
+        "open_interest_change_pct": 0.091,
+        "top_trader_long_short_ratio": 1.642,
+        "top_trader_long_pct": 62.15,
+        "top_trader_short_pct": 37.85
       },
       "PEPE/USDT": {
         "funding_rate": null,
@@ -50,21 +34,37 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 473520570.0,
+        "open_interest_change_pct": -0.573,
+        "top_trader_long_short_ratio": 1.101,
+        "top_trader_long_pct": 52.41,
+        "top_trader_short_pct": 47.59
+      },
       "FF/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 430768512.0,
-        "open_interest_change_pct": -0.067,
-        "top_trader_long_short_ratio": 2.511,
-        "top_trader_long_pct": 71.52,
-        "top_trader_short_pct": 28.48
+        "open_interest": 427269656.0,
+        "open_interest_change_pct": -0.238,
+        "top_trader_long_short_ratio": 2.404,
+        "top_trader_long_pct": 70.62,
+        "top_trader_short_pct": 29.38
       },
-      "SNDKB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 14907213380.0,
+        "open_interest_change_pct": -0.214,
+        "top_trader_long_short_ratio": 1.996,
+        "top_trader_long_pct": 66.63,
+        "top_trader_short_pct": 33.37
+      },
+      "WLD/USDT": {
+        "funding_rate": -0.000285,
+        "open_interest": 218008529.0,
+        "open_interest_change_pct": -0.032,
+        "top_trader_long_short_ratio": 1.582,
+        "top_trader_long_pct": 61.28,
+        "top_trader_short_pct": 38.72
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "SEC staff says certain DeFi lending activities don’t require registration",
-        "published": "Thu, 17 Dec 2026 00:44:15 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Robinhood joins crypto firms seeking US national bank charters",
-        "published": "Wed, 16 Dec 2026 23:54:23 +0000"
+        "title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
+        "published": "Thu, 17 Dec 2026 08:17:35 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Wed, 16 Dec 2026 22:18:37 +0000"
+        "published": "Thu, 17 Dec 2026 06:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Justin Drake urges Tornado Cash users to exit ‘over the coming days’",
+        "published": "Thu, 17 Dec 2026 05:14:29 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-17T04:54:53.474079+00:00",
-    "news_collected_at_utc": "2026-12-17T04:54:53.474079+00:00",
+    "news_checked_at_utc": "2026-12-17T08:21:31.635243+00:00",
+    "news_collected_at_utc": "2026-12-17T08:21:31.635243+00:00",
     "yahoo_macro": {}
   }
 }
