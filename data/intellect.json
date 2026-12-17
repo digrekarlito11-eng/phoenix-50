@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-17T08:21:31Z",
+    "collected_at_utc": "2026-12-17T20:31:35Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ZEC/USDT": {
+      "ETH/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 462212.41,
-        "open_interest_change_pct": 0.091,
-        "top_trader_long_short_ratio": 1.642,
-        "top_trader_long_pct": 62.15,
-        "top_trader_short_pct": 37.85
+        "open_interest": 2776343.9,
+        "open_interest_change_pct": 0.351,
+        "top_trader_long_short_ratio": 1.848,
+        "top_trader_long_pct": 64.89,
+        "top_trader_short_pct": 35.11
       },
-      "PEPE/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": 4.5e-05,
+        "open_interest": 113294.01,
+        "open_interest_change_pct": -0.199,
+        "top_trader_long_short_ratio": 1.959,
+        "top_trader_long_pct": 66.2,
+        "top_trader_short_pct": 33.8
       },
-      "ENA/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 473520570.0,
-        "open_interest_change_pct": -0.573,
-        "top_trader_long_short_ratio": 1.101,
-        "top_trader_long_pct": 52.41,
-        "top_trader_short_pct": 47.59
+      "SOL/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 9291307.51,
+        "open_interest_change_pct": 1.285,
+        "top_trader_long_short_ratio": 1.923,
+        "top_trader_long_pct": 65.79,
+        "top_trader_short_pct": 34.21
       },
-      "FF/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 427269656.0,
-        "open_interest_change_pct": -0.238,
-        "top_trader_long_short_ratio": 2.404,
-        "top_trader_long_pct": 70.62,
-        "top_trader_short_pct": 29.38
+      "STRK/USDT": {
+        "funding_rate": -0.000139,
+        "open_interest": 742526600.0,
+        "open_interest_change_pct": 0.205,
+        "top_trader_long_short_ratio": 2.082,
+        "top_trader_long_pct": 67.55,
+        "top_trader_short_pct": 32.45
+      },
+      "ZEC/USDT": {
+        "funding_rate": 9.3e-05,
+        "open_interest": 444766.75,
+        "open_interest_change_pct": -0.33,
+        "top_trader_long_short_ratio": 1.648,
+        "top_trader_long_pct": 62.24,
+        "top_trader_short_pct": 37.76
       },
       "PUMP/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 14907213380.0,
-        "open_interest_change_pct": -0.214,
-        "top_trader_long_short_ratio": 1.996,
-        "top_trader_long_pct": 66.63,
-        "top_trader_short_pct": 33.37
-      },
-      "WLD/USDT": {
-        "funding_rate": -0.000285,
-        "open_interest": 218008529.0,
-        "open_interest_change_pct": -0.032,
-        "top_trader_long_short_ratio": 1.582,
-        "top_trader_long_pct": 61.28,
-        "top_trader_short_pct": 38.72
+        "open_interest": 14549296674.0,
+        "open_interest_change_pct": -0.008,
+        "top_trader_long_short_ratio": 2.022,
+        "top_trader_long_pct": 66.91,
+        "top_trader_short_pct": 33.09
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
-        "published": "Thu, 17 Dec 2026 08:17:35 +0000"
+        "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
+        "published": "Thu, 17 Dec 2026 20:05:06 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Thu, 17 Dec 2026 06:00:00 +0000"
+        "title": "Russia, Brazil move to close gaps in crypto regulation",
+        "published": "Thu, 17 Dec 2026 18:45:33 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Justin Drake urges Tornado Cash users to exit ‘over the coming days’",
-        "published": "Thu, 17 Dec 2026 05:14:29 +0000"
+        "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+        "published": "Thu, 17 Dec 2026 17:35:38 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-17T08:21:31.635243+00:00",
-    "news_collected_at_utc": "2026-12-17T08:21:31.635243+00:00",
+    "news_checked_at_utc": "2026-12-17T20:31:34.729855+00:00",
+    "news_collected_at_utc": "2026-12-17T20:31:34.729855+00:00",
     "yahoo_macro": {}
   }
 }
