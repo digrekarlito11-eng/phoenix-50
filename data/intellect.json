@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-17T20:31:35Z",
+    "collected_at_utc": "2026-12-17T23:52:18Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ETH/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 2776343.9,
-        "open_interest_change_pct": 0.351,
-        "top_trader_long_short_ratio": 1.848,
-        "top_trader_long_pct": 64.89,
-        "top_trader_short_pct": 35.11
+        "open_interest": 2785600.33,
+        "open_interest_change_pct": 0.507,
+        "top_trader_long_short_ratio": 1.842,
+        "top_trader_long_pct": 64.81,
+        "top_trader_short_pct": 35.19
       },
-      "BTC/USDT": {
-        "funding_rate": 4.5e-05,
-        "open_interest": 113294.01,
-        "open_interest_change_pct": -0.199,
-        "top_trader_long_short_ratio": 1.959,
-        "top_trader_long_pct": 66.2,
-        "top_trader_short_pct": 33.8
+      "NVDAB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "SOL/USDT": {
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "LINK/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 9291307.51,
-        "open_interest_change_pct": 1.285,
-        "top_trader_long_short_ratio": 1.923,
-        "top_trader_long_pct": 65.79,
-        "top_trader_short_pct": 34.21
+        "open_interest": 6897826.63,
+        "open_interest_change_pct": 0.347,
+        "top_trader_long_short_ratio": 1.352,
+        "top_trader_long_pct": 57.49,
+        "top_trader_short_pct": 42.51
       },
-      "STRK/USDT": {
-        "funding_rate": -0.000139,
-        "open_interest": 742526600.0,
-        "open_interest_change_pct": 0.205,
-        "top_trader_long_short_ratio": 2.082,
-        "top_trader_long_pct": 67.55,
-        "top_trader_short_pct": 32.45
+      "AAVE/USDT": {
+        "funding_rate": 3.2e-05,
+        "open_interest": 459227.7,
+        "open_interest_change_pct": 0.361,
+        "top_trader_long_short_ratio": 1.353,
+        "top_trader_long_pct": 57.5,
+        "top_trader_short_pct": 42.5
       },
-      "ZEC/USDT": {
-        "funding_rate": 9.3e-05,
-        "open_interest": 444766.75,
-        "open_interest_change_pct": -0.33,
-        "top_trader_long_short_ratio": 1.648,
-        "top_trader_long_pct": 62.24,
-        "top_trader_short_pct": 37.76
-      },
-      "PUMP/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 14549296674.0,
-        "open_interest_change_pct": -0.008,
-        "top_trader_long_short_ratio": 2.022,
-        "top_trader_long_pct": 66.91,
-        "top_trader_short_pct": 33.09
+      "WLD/USDT": {
+        "funding_rate": -2.4e-05,
+        "open_interest": 218386514.0,
+        "open_interest_change_pct": 0.208,
+        "top_trader_long_short_ratio": 1.309,
+        "top_trader_long_pct": 56.7,
+        "top_trader_short_pct": 43.3
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
-        "published": "Thu, 17 Dec 2026 20:05:06 +0000"
+        "title": "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express",
+        "published": "Thu, 17 Dec 2026 22:02:28 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Russia, Brazil move to close gaps in crypto regulation",
-        "published": "Thu, 17 Dec 2026 18:45:33 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Thu, 17 Dec 2026 21:59:21 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
-        "published": "Thu, 17 Dec 2026 17:35:38 +0000"
+        "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
+        "published": "Thu, 17 Dec 2026 21:44:08 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-17T20:31:34.729855+00:00",
-    "news_collected_at_utc": "2026-12-17T20:31:34.729855+00:00",
+    "news_checked_at_utc": "2026-12-17T23:52:18.666984+00:00",
+    "news_collected_at_utc": "2026-12-17T23:52:18.666984+00:00",
     "yahoo_macro": {}
   }
 }
