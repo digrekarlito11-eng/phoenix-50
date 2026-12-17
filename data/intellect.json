@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-16T20:57:11Z",
+    "collected_at_utc": "2026-12-17T01:24:19Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 9.3e-05,
-        "open_interest": 115798.12,
-        "open_interest_change_pct": -0.714,
-        "top_trader_long_short_ratio": 2.01,
-        "top_trader_long_pct": 66.77,
-        "top_trader_short_pct": 33.23
+      "CFX/USDT": {
+        "funding_rate": -0.001718,
+        "open_interest": 168162576.0,
+        "open_interest_change_pct": 0.571,
+        "top_trader_long_short_ratio": 1.11,
+        "top_trader_long_pct": 52.6,
+        "top_trader_short_pct": 47.4
+      },
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 462776.55,
+        "open_interest_change_pct": 0.143,
+        "top_trader_long_short_ratio": 1.6,
+        "top_trader_long_pct": 61.54,
+        "top_trader_short_pct": 38.46
       },
       "EDEN/USDT": {
-        "funding_rate": -0.000546,
-        "open_interest": 157270164.0,
-        "open_interest_change_pct": -2.654,
-        "top_trader_long_short_ratio": 1.339,
-        "top_trader_long_pct": 57.24,
-        "top_trader_short_pct": 42.76
+        "funding_rate": -0.000432,
+        "open_interest": 158375787.0,
+        "open_interest_change_pct": -0.184,
+        "top_trader_long_short_ratio": 1.289,
+        "top_trader_long_pct": 56.31,
+        "top_trader_short_pct": 43.69
       },
-      "CFX/USDT": {
-        "funding_rate": -0.001518,
-        "open_interest": 168145124.0,
-        "open_interest_change_pct": -0.283,
-        "top_trader_long_short_ratio": 1.145,
-        "top_trader_long_pct": 53.38,
-        "top_trader_short_pct": 46.62
+      "NVDAB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "ETH/USDT": {
-        "funding_rate": 5e-06,
-        "open_interest": 2738314.14,
-        "open_interest_change_pct": -0.371,
-        "top_trader_long_short_ratio": 1.857,
-        "top_trader_long_pct": 65.0,
-        "top_trader_short_pct": 35.0
+      "FF/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 431999439.0,
+        "open_interest_change_pct": 0.362,
+        "top_trader_long_short_ratio": 2.454,
+        "top_trader_long_pct": 71.05,
+        "top_trader_short_pct": 28.95
       },
       "NEAR/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 51385777.0,
-        "open_interest_change_pct": -0.075,
-        "top_trader_long_short_ratio": 1.533,
-        "top_trader_long_pct": 60.52,
-        "top_trader_short_pct": 39.48
-      },
-      "FF/USDT": {
-        "funding_rate": 9e-05,
-        "open_interest": 435187861.0,
-        "open_interest_change_pct": -1.223,
-        "top_trader_long_short_ratio": 2.388,
-        "top_trader_long_pct": 70.49,
-        "top_trader_short_pct": 29.51
+        "open_interest": 50616537.0,
+        "open_interest_change_pct": -0.412,
+        "top_trader_long_short_ratio": 1.535,
+        "top_trader_long_pct": 60.55,
+        "top_trader_short_pct": 39.45
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Dutch Senate passes tax reform, keeps crypto subject to unrealized gains tax",
-        "published": "Wed, 16 Dec 2026 18:17:25 +0000"
+        "title": "SEC staff says certain DeFi lending activities don’t require registration",
+        "published": "Thu, 17 Dec 2026 00:44:15 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
-        "published": "Wed, 16 Dec 2026 16:24:15 +0000"
+        "title": "Robinhood joins crypto firms seeking US national bank charters",
+        "published": "Wed, 16 Dec 2026 23:54:23 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Wed, 16 Dec 2026 13:44:09 +0000"
+        "published": "Wed, 16 Dec 2026 22:18:37 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-16T18:58:50.842012+00:00",
-    "news_collected_at_utc": "2026-12-16T18:58:50.842012+00:00",
+    "news_checked_at_utc": "2026-12-17T01:24:18.968159+00:00",
+    "news_collected_at_utc": "2026-12-17T01:24:18.968159+00:00",
     "yahoo_macro": {}
   }
 }
