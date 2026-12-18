@@ -13,19 +13,11 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-18T10:59:28Z",
+    "collected_at_utc": "2026-12-18T12:32:37Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "WLD/USDT": {
-        "funding_rate": -0.000201,
-        "open_interest": 216931543.0,
-        "open_interest_change_pct": 0.352,
-        "top_trader_long_short_ratio": 1.346,
-        "top_trader_long_pct": 57.37,
-        "top_trader_short_pct": 42.63
-      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -33,6 +25,14 @@
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
+      },
+      "WLD/USDT": {
+        "funding_rate": -0.000157,
+        "open_interest": 217432860.0,
+        "open_interest_change_pct": 0.049,
+        "top_trader_long_short_ratio": 1.327,
+        "top_trader_long_pct": 57.03,
+        "top_trader_short_pct": 42.97
       },
       "NVDAB/USDT": {
         "funding_rate": null,
@@ -42,60 +42,60 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "SOXSB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "LINK/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 7049516.94,
-        "open_interest_change_pct": 0.699,
-        "top_trader_long_short_ratio": 1.325,
-        "top_trader_long_pct": 56.98,
-        "top_trader_short_pct": 43.02
+      "STRK/USDT": {
+        "funding_rate": -0.00013,
+        "open_interest": 744716140.7,
+        "open_interest_change_pct": -0.166,
+        "top_trader_long_short_ratio": 2.169,
+        "top_trader_long_pct": 68.44,
+        "top_trader_short_pct": 31.56
       },
       "HYPE/USDT": {
-        "funding_rate": 1.2e-05,
-        "open_interest": 4908815.41,
-        "open_interest_change_pct": -0.205,
-        "top_trader_long_short_ratio": 1.969,
-        "top_trader_long_pct": 66.32,
-        "top_trader_short_pct": 33.68
+        "funding_rate": 3.7e-05,
+        "open_interest": 4905777.0,
+        "open_interest_change_pct": 0.069,
+        "top_trader_long_short_ratio": 1.972,
+        "top_trader_long_pct": 66.35,
+        "top_trader_short_pct": 33.65
+      },
+      "BTC/USDT": {
+        "funding_rate": 7.3e-05,
+        "open_interest": 114646.18,
+        "open_interest_change_pct": 0.342,
+        "top_trader_long_short_ratio": 2.164,
+        "top_trader_long_pct": 68.4,
+        "top_trader_short_pct": 31.6
       }
     },
     "top_news": [
+      {
+        "source": "Binance",
+        "title": "Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contracts (2026-12-21)",
+        "published": ""
+      },
       {
         "source": "Binance",
         "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-17)",
         "published": ""
       },
       {
-        "source": "Binance",
-        "title": "Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-16",
-        "published": ""
+        "source": "CoinTelegraph",
+        "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+        "published": "Fri, 18 Dec 2026 12:00:07 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
-        "published": "Fri, 18 Dec 2026 07:24:15 +0000"
+        "title": "OKX credits regulated derivatives for its European volume surge",
+        "published": "Fri, 18 Dec 2026 11:03:17 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Fri, 18 Dec 2026 06:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
-        "published": "Fri, 18 Dec 2026 04:43:46 +0000"
+        "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
+        "published": "Fri, 18 Dec 2026 09:54:19 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-18T09:00:00.760394+00:00",
-    "news_collected_at_utc": "2026-12-18T09:00:00.760394+00:00",
+    "news_checked_at_utc": "2026-12-18T12:32:36.563083+00:00",
+    "news_collected_at_utc": "2026-12-18T12:32:36.563083+00:00",
     "yahoo_macro": {}
   }
 }
