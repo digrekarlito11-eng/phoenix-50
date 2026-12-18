@@ -13,18 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-17T23:52:18Z",
+    "collected_at_utc": "2026-12-18T00:59:56Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ETH/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 2785600.33,
-        "open_interest_change_pct": 0.507,
-        "top_trader_long_short_ratio": 1.842,
-        "top_trader_long_pct": 64.81,
-        "top_trader_short_pct": 35.19
+        "open_interest": 2769627.78,
+        "open_interest_change_pct": -0.293,
+        "top_trader_long_short_ratio": 1.905,
+        "top_trader_long_pct": 65.58,
+        "top_trader_short_pct": 34.42
       },
       "NVDAB/USDT": {
         "funding_rate": null,
@@ -34,6 +34,22 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "XRP/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 238973334.8,
+        "open_interest_change_pct": 1.125,
+        "top_trader_long_short_ratio": 1.521,
+        "top_trader_long_pct": 60.33,
+        "top_trader_short_pct": 39.67
+      },
+      "SUI/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 89967091.6,
+        "open_interest_change_pct": -0.973,
+        "top_trader_long_short_ratio": 1.528,
+        "top_trader_long_pct": 60.44,
+        "top_trader_short_pct": 39.56
+      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -42,29 +58,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "LINK/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 6897826.63,
-        "open_interest_change_pct": 0.347,
-        "top_trader_long_short_ratio": 1.352,
-        "top_trader_long_pct": 57.49,
-        "top_trader_short_pct": 42.51
-      },
-      "AAVE/USDT": {
-        "funding_rate": 3.2e-05,
-        "open_interest": 459227.7,
-        "open_interest_change_pct": 0.361,
-        "top_trader_long_short_ratio": 1.353,
-        "top_trader_long_pct": 57.5,
-        "top_trader_short_pct": 42.5
-      },
-      "WLD/USDT": {
-        "funding_rate": -2.4e-05,
-        "open_interest": 218386514.0,
-        "open_interest_change_pct": 0.208,
-        "top_trader_long_short_ratio": 1.309,
-        "top_trader_long_pct": 56.7,
-        "top_trader_short_pct": 43.3
+      "BTC/USDT": {
+        "funding_rate": 5.4e-05,
+        "open_interest": 111307.95,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": 2.035,
+        "top_trader_long_pct": 67.05,
+        "top_trader_short_pct": 32.95
       }
     },
     "top_news": [
