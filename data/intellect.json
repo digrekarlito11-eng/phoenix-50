@@ -13,11 +13,35 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-18T12:32:37Z",
+    "collected_at_utc": "2026-12-18T14:54:32Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "BTC/USDT": {
+        "funding_rate": 6.2e-05,
+        "open_interest": 114938.02,
+        "open_interest_change_pct": 0.97,
+        "top_trader_long_short_ratio": 2.074,
+        "top_trader_long_pct": 67.47,
+        "top_trader_short_pct": 32.53
+      },
+      "SOXSB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -26,45 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "WLD/USDT": {
-        "funding_rate": -0.000157,
-        "open_interest": 217432860.0,
-        "open_interest_change_pct": 0.049,
-        "top_trader_long_short_ratio": 1.327,
-        "top_trader_long_pct": 57.03,
-        "top_trader_short_pct": 42.97
-      },
-      "NVDAB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.00013,
-        "open_interest": 744716140.7,
-        "open_interest_change_pct": -0.166,
-        "top_trader_long_short_ratio": 2.169,
-        "top_trader_long_pct": 68.44,
-        "top_trader_short_pct": 31.56
-      },
       "HYPE/USDT": {
-        "funding_rate": 3.7e-05,
-        "open_interest": 4905777.0,
-        "open_interest_change_pct": 0.069,
-        "top_trader_long_short_ratio": 1.972,
-        "top_trader_long_pct": 66.35,
-        "top_trader_short_pct": 33.65
+        "funding_rate": 5e-05,
+        "open_interest": 4906993.25,
+        "open_interest_change_pct": -1.021,
+        "top_trader_long_short_ratio": 2.051,
+        "top_trader_long_pct": 67.23,
+        "top_trader_short_pct": 32.77
       },
-      "BTC/USDT": {
-        "funding_rate": 7.3e-05,
-        "open_interest": 114646.18,
-        "open_interest_change_pct": 0.342,
-        "top_trader_long_short_ratio": 2.164,
-        "top_trader_long_pct": 68.4,
-        "top_trader_short_pct": 31.6
+      "SOL/USDT": {
+        "funding_rate": 8e-06,
+        "open_interest": 9344703.84,
+        "open_interest_change_pct": 0.281,
+        "top_trader_long_short_ratio": 2.045,
+        "top_trader_long_pct": 67.16,
+        "top_trader_short_pct": 32.84
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
-        "published": "Fri, 18 Dec 2026 12:00:07 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 18 Dec 2026 14:43:56 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "OKX credits regulated derivatives for its European volume surge",
-        "published": "Fri, 18 Dec 2026 11:03:17 +0000"
+        "title": "Bitget secures Dubai license for spot and margin crypto trading",
+        "published": "Fri, 18 Dec 2026 14:35:31 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
-        "published": "Fri, 18 Dec 2026 09:54:19 +0000"
+        "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
+        "published": "Fri, 18 Dec 2026 13:51:47 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-18T12:32:36.563083+00:00",
-    "news_collected_at_utc": "2026-12-18T12:32:36.563083+00:00",
+    "news_checked_at_utc": "2026-12-18T14:54:32.183785+00:00",
+    "news_collected_at_utc": "2026-12-18T14:54:32.183785+00:00",
     "yahoo_macro": {}
   }
 }
