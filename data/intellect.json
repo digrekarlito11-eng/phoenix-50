@@ -13,42 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-18T06:58:42Z",
+    "collected_at_utc": "2026-12-18T09:00:01Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ENA/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 508234714.0,
-        "open_interest_change_pct": 0.133,
-        "top_trader_long_short_ratio": 1.213,
-        "top_trader_long_pct": 54.82,
-        "top_trader_short_pct": 45.18
-      },
-      "STRK/USDT": {
-        "funding_rate": -0.000262,
-        "open_interest": 747400754.0,
-        "open_interest_change_pct": 0.227,
-        "top_trader_long_short_ratio": 2.194,
-        "top_trader_long_pct": 68.69,
-        "top_trader_short_pct": 31.31
-      },
       "WLD/USDT": {
-        "funding_rate": -0.000208,
-        "open_interest": 214611781.0,
-        "open_interest_change_pct": 0.341,
-        "top_trader_long_short_ratio": 1.34,
-        "top_trader_long_pct": 57.26,
-        "top_trader_short_pct": 42.74
-      },
-      "NVDAB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+        "funding_rate": -0.00023,
+        "open_interest": 216031948.0,
+        "open_interest_change_pct": 0.723,
+        "top_trader_long_short_ratio": 1.353,
+        "top_trader_long_pct": 57.49,
+        "top_trader_short_pct": 42.51
       },
       "SOXLB/USDT": {
         "funding_rate": null,
@@ -58,13 +34,37 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "SOXSB/USDT": {
+      "NVDAB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
+      },
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 509171134.0,
+        "open_interest_change_pct": 0.382,
+        "top_trader_long_short_ratio": 1.226,
+        "top_trader_long_pct": 55.07,
+        "top_trader_short_pct": 44.93
+      },
+      "ETH/USDT": {
+        "funding_rate": 1.4e-05,
+        "open_interest": 2791206.77,
+        "open_interest_change_pct": 0.177,
+        "top_trader_long_short_ratio": 2.003,
+        "top_trader_long_pct": 66.71,
+        "top_trader_short_pct": 33.29
+      },
+      "LINK/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 6948041.48,
+        "open_interest_change_pct": -0.056,
+        "top_trader_long_short_ratio": 1.334,
+        "top_trader_long_pct": 57.15,
+        "top_trader_short_pct": 42.85
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+        "published": "Fri, 18 Dec 2026 07:24:15 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Fri, 18 Dec 2026 06:00:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
         "published": "Fri, 18 Dec 2026 04:43:46 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
-        "published": "Fri, 18 Dec 2026 01:45:14 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-18T06:58:42.281921+00:00",
-    "news_collected_at_utc": "2026-12-18T06:58:42.281921+00:00",
+    "news_checked_at_utc": "2026-12-18T09:00:00.760394+00:00",
+    "news_collected_at_utc": "2026-12-18T09:00:00.760394+00:00",
     "yahoo_macro": {}
   }
 }
