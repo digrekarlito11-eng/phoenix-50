@@ -13,18 +13,34 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-18T04:58:33Z",
+    "collected_at_utc": "2026-12-18T06:58:42Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ENA/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 506039142.0,
-        "open_interest_change_pct": 0.902,
-        "top_trader_long_short_ratio": 1.203,
-        "top_trader_long_pct": 54.62,
-        "top_trader_short_pct": 45.38
+        "open_interest": 508234714.0,
+        "open_interest_change_pct": 0.133,
+        "top_trader_long_short_ratio": 1.213,
+        "top_trader_long_pct": 54.82,
+        "top_trader_short_pct": 45.18
+      },
+      "STRK/USDT": {
+        "funding_rate": -0.000262,
+        "open_interest": 747400754.0,
+        "open_interest_change_pct": 0.227,
+        "top_trader_long_short_ratio": 2.194,
+        "top_trader_long_pct": 68.69,
+        "top_trader_short_pct": 31.31
+      },
+      "WLD/USDT": {
+        "funding_rate": -0.000208,
+        "open_interest": 214611781.0,
+        "open_interest_change_pct": 0.341,
+        "top_trader_long_short_ratio": 1.34,
+        "top_trader_long_pct": 57.26,
+        "top_trader_short_pct": 42.74
       },
       "NVDAB/USDT": {
         "funding_rate": null,
@@ -34,14 +50,6 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "STRK/USDT": {
-        "funding_rate": -0.000351,
-        "open_interest": 748062417.8,
-        "open_interest_change_pct": 0.172,
-        "top_trader_long_short_ratio": 2.215,
-        "top_trader_long_pct": 68.9,
-        "top_trader_short_pct": 31.1
-      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -50,21 +58,13 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "WLD/USDT": {
-        "funding_rate": -0.000172,
-        "open_interest": 212681286.0,
-        "open_interest_change_pct": -1.167,
-        "top_trader_long_short_ratio": 1.308,
-        "top_trader_long_pct": 56.67,
-        "top_trader_short_pct": 43.33
-      },
-      "SUI/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 88962001.9,
-        "open_interest_change_pct": -0.051,
-        "top_trader_long_short_ratio": 1.547,
-        "top_trader_long_pct": 60.74,
-        "top_trader_short_pct": 39.26
+      "SOXSB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 18 Dec 2026 06:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
         "published": "Fri, 18 Dec 2026 04:43:46 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
         "published": "Fri, 18 Dec 2026 01:45:14 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
-        "published": "Fri, 18 Dec 2026 00:18:02 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-18T04:58:33.517501+00:00",
-    "news_collected_at_utc": "2026-12-18T04:58:33.517501+00:00",
+    "news_checked_at_utc": "2026-12-18T06:58:42.281921+00:00",
+    "news_collected_at_utc": "2026-12-18T06:58:42.281921+00:00",
     "yahoo_macro": {}
   }
 }
