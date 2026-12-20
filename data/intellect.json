@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-20T18:48:45Z",
+    "collected_at_utc": "2026-12-20T23:00:30Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "STRK/USDT": {
-        "funding_rate": -0.00056,
-        "open_interest": 781083904.2,
-        "open_interest_change_pct": 0.415,
-        "top_trader_long_short_ratio": 2.004,
-        "top_trader_long_pct": 66.72,
-        "top_trader_short_pct": 33.28
-      },
-      "ONDO/USDT": {
-        "funding_rate": -0.000601,
-        "open_interest": 115450707.6,
-        "open_interest_change_pct": 1.479,
-        "top_trader_long_short_ratio": 2.014,
-        "top_trader_long_pct": 66.82,
-        "top_trader_short_pct": 33.18
-      },
-      "LTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 941941.98,
-        "open_interest_change_pct": -0.22,
-        "top_trader_long_short_ratio": 1.902,
-        "top_trader_long_pct": 65.54,
-        "top_trader_short_pct": 34.46
-      },
-      "FET/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 192448727.0,
-        "open_interest_change_pct": 0.363,
-        "top_trader_long_short_ratio": 2.262,
-        "top_trader_long_pct": 69.35,
-        "top_trader_short_pct": 30.65
-      },
-      "WLD/USDT": {
-        "funding_rate": -7.1e-05,
-        "open_interest": 202125648.0,
-        "open_interest_change_pct": -0.437,
-        "top_trader_long_short_ratio": 1.392,
-        "top_trader_long_pct": 58.19,
-        "top_trader_short_pct": 41.81
-      },
       "INIT/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 80301987.0,
-        "open_interest_change_pct": 2.121,
-        "top_trader_long_short_ratio": 0.847,
-        "top_trader_long_pct": 45.86,
-        "top_trader_short_pct": 54.14
+        "open_interest": 84160002.0,
+        "open_interest_change_pct": -0.056,
+        "top_trader_long_short_ratio": 0.858,
+        "top_trader_long_pct": 46.16,
+        "top_trader_short_pct": 53.84
+      },
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 481967951.0,
+        "open_interest_change_pct": -2.354,
+        "top_trader_long_short_ratio": 1.168,
+        "top_trader_long_pct": 53.88,
+        "top_trader_short_pct": 46.12
+      },
+      "BTC/USDT": {
+        "funding_rate": 7.7e-05,
+        "open_interest": 111002.38,
+        "open_interest_change_pct": -0.423,
+        "top_trader_long_short_ratio": 1.969,
+        "top_trader_long_pct": 66.32,
+        "top_trader_short_pct": 33.68
+      },
+      "ETH/USDT": {
+        "funding_rate": 2.7e-05,
+        "open_interest": 2822750.7,
+        "open_interest_change_pct": -0.276,
+        "top_trader_long_short_ratio": 1.795,
+        "top_trader_long_pct": 64.22,
+        "top_trader_short_pct": 35.78
+      },
+      "WLD/USDT": {
+        "funding_rate": 9e-06,
+        "open_interest": 204727453.0,
+        "open_interest_change_pct": -0.047,
+        "top_trader_long_short_ratio": 1.373,
+        "top_trader_long_pct": 57.86,
+        "top_trader_short_pct": 42.14
+      },
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 47165802.0,
+        "open_interest_change_pct": 0.787,
+        "top_trader_long_short_ratio": 1.581,
+        "top_trader_long_pct": 61.25,
+        "top_trader_short_pct": 38.75
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
+        "published": "Sun, 20 Dec 2026 19:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "How the fight against financial crime is helping criminals",
         "published": "Sun, 20 Dec 2026 14:00:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Sun, 20 Dec 2026 12:15:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Microsoft accelerates post-quantum encryption development: Reuters",
-        "published": "Sun, 20 Dec 2026 11:53:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-20T17:00:25.121581+00:00",
-    "news_collected_at_utc": "2026-12-20T17:00:25.121581+00:00",
+    "news_checked_at_utc": "2026-12-20T23:00:30.235816+00:00",
+    "news_collected_at_utc": "2026-12-20T23:00:30.235816+00:00",
     "yahoo_macro": {}
   }
 }
