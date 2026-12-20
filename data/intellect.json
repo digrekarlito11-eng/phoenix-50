@@ -13,34 +13,34 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-20T14:26:08Z",
+    "collected_at_utc": "2026-12-20T17:00:25Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "INIT/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 78333095.0,
+        "open_interest_change_pct": -0.461,
+        "top_trader_long_short_ratio": 0.824,
+        "top_trader_long_pct": 45.17,
+        "top_trader_short_pct": 54.83
+      },
       "STRK/USDT": {
-        "funding_rate": -0.000294,
-        "open_interest": 758997493.1,
-        "open_interest_change_pct": 0.976,
-        "top_trader_long_short_ratio": 2.104,
-        "top_trader_long_pct": 67.79,
-        "top_trader_short_pct": 32.21
+        "funding_rate": -0.000355,
+        "open_interest": 776733288.1,
+        "open_interest_change_pct": 1.086,
+        "top_trader_long_short_ratio": 2.061,
+        "top_trader_long_pct": 67.33,
+        "top_trader_short_pct": 32.67
       },
-      "ZEC/USDT": {
+      "FET/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 445570.91,
-        "open_interest_change_pct": 0.74,
-        "top_trader_long_short_ratio": 1.833,
-        "top_trader_long_pct": 64.7,
-        "top_trader_short_pct": 35.3
-      },
-      "RESOLV/USDT": {
-        "funding_rate": -0.000146,
-        "open_interest": 415067564.0,
-        "open_interest_change_pct": -2.039,
-        "top_trader_long_short_ratio": 1.257,
-        "top_trader_long_pct": 55.69,
-        "top_trader_short_pct": 44.31
+        "open_interest": 190526319.0,
+        "open_interest_change_pct": -0.161,
+        "top_trader_long_short_ratio": 2.229,
+        "top_trader_long_pct": 69.03,
+        "top_trader_short_pct": 30.97
       },
       "PEPE/USDT": {
         "funding_rate": null,
@@ -50,21 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "FET/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 187882215.0,
-        "open_interest_change_pct": 0.889,
-        "top_trader_long_short_ratio": 2.174,
-        "top_trader_long_pct": 68.49,
-        "top_trader_short_pct": 31.51
+      "WLD/USDT": {
+        "funding_rate": -4.4e-05,
+        "open_interest": 202381085.0,
+        "open_interest_change_pct": 0.01,
+        "top_trader_long_short_ratio": 1.403,
+        "top_trader_long_pct": 58.39,
+        "top_trader_short_pct": 41.61
       },
-      "SUI/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 85410717.0,
-        "open_interest_change_pct": -0.959,
-        "top_trader_long_short_ratio": 1.465,
-        "top_trader_long_pct": 59.43,
-        "top_trader_short_pct": 40.57
+      "NEAR/USDT": {
+        "funding_rate": 7e-05,
+        "open_interest": 46905106.0,
+        "open_interest_change_pct": 0.514,
+        "top_trader_long_short_ratio": 1.656,
+        "top_trader_long_pct": 62.34,
+        "top_trader_short_pct": 37.66
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "How the fight against financial crime is helping criminals",
+        "published": "Sun, 20 Dec 2026 14:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
         "published": "Sun, 20 Dec 2026 12:15:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Microsoft accelerates post-quantum encryption development: Reuters",
         "published": "Sun, 20 Dec 2026 11:53:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
-        "published": "Sun, 20 Dec 2026 09:05:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-20T12:56:49.946026+00:00",
-    "news_collected_at_utc": "2026-12-20T12:56:49.946026+00:00",
+    "news_checked_at_utc": "2026-12-20T17:00:25.121581+00:00",
+    "news_collected_at_utc": "2026-12-20T17:00:25.121581+00:00",
     "yahoo_macro": {}
   }
 }
