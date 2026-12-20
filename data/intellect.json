@@ -13,50 +13,26 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-20T08:52:29Z",
+    "collected_at_utc": "2026-12-20T10:52:21Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "STRK/USDT": {
-        "funding_rate": -0.00023,
-        "open_interest": 761100917.8,
-        "open_interest_change_pct": 1.357,
-        "top_trader_long_short_ratio": 2.111,
-        "top_trader_long_pct": 67.85,
-        "top_trader_short_pct": 32.15
-      },
-      "INIT/USDT": {
-        "funding_rate": -0.000767,
-        "open_interest": 78073688.0,
-        "open_interest_change_pct": 0.722,
-        "top_trader_long_short_ratio": 0.894,
-        "top_trader_long_pct": 47.2,
-        "top_trader_short_pct": 52.8
-      },
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 443231.16,
-        "open_interest_change_pct": 0.006,
-        "top_trader_long_short_ratio": 1.944,
-        "top_trader_long_pct": 66.04,
-        "top_trader_short_pct": 33.96
-      },
-      "NEAR/USDT": {
-        "funding_rate": 9e-05,
-        "open_interest": 47208782.0,
-        "open_interest_change_pct": -0.057,
-        "top_trader_long_short_ratio": 1.662,
-        "top_trader_long_pct": 62.44,
-        "top_trader_short_pct": 37.56
+        "funding_rate": -0.000273,
+        "open_interest": 766894711.8,
+        "open_interest_change_pct": 0.717,
+        "top_trader_long_short_ratio": 2.097,
+        "top_trader_long_pct": 67.71,
+        "top_trader_short_pct": 32.29
       },
       "FET/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 180959808.0,
-        "open_interest_change_pct": 0.06,
-        "top_trader_long_short_ratio": 2.17,
-        "top_trader_long_pct": 68.46,
-        "top_trader_short_pct": 31.54
+        "open_interest": 180733339.0,
+        "open_interest_change_pct": 0.317,
+        "top_trader_long_short_ratio": 2.131,
+        "top_trader_long_pct": 68.06,
+        "top_trader_short_pct": 31.94
       },
       "PEPE/USDT": {
         "funding_rate": null,
@@ -65,6 +41,30 @@
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
+      },
+      "ADA/USDT": {
+        "funding_rate": 6.1e-05,
+        "open_interest": 371889440.0,
+        "open_interest_change_pct": -0.468,
+        "top_trader_long_short_ratio": 1.685,
+        "top_trader_long_pct": 62.75,
+        "top_trader_short_pct": 37.25
+      },
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 47260057.0,
+        "open_interest_change_pct": -0.056,
+        "top_trader_long_short_ratio": 1.648,
+        "top_trader_long_pct": 62.24,
+        "top_trader_short_pct": 37.76
+      },
+      "SUI/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 88122719.7,
+        "open_interest_change_pct": -0.172,
+        "top_trader_long_short_ratio": 1.466,
+        "top_trader_long_pct": 59.45,
+        "top_trader_short_pct": 40.55
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+        "published": "Sun, 20 Dec 2026 09:05:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+        "published": "Sun, 20 Dec 2026 07:43:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Binance restricts KuCoin transactions following EU sanctions",
         "published": "Fri, 18 Dec 2026 22:05:48 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Fri, 18 Dec 2026 21:58:56 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-        "published": "Fri, 18 Dec 2026 21:31:21 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-20T06:57:36.454576+00:00",
-    "news_collected_at_utc": "2026-12-20T06:57:36.454576+00:00",
+    "news_checked_at_utc": "2026-12-20T10:52:20.922533+00:00",
+    "news_collected_at_utc": "2026-12-20T10:52:20.922533+00:00",
     "yahoo_macro": {}
   }
 }
