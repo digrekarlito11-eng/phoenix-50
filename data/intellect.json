@@ -13,20 +13,12 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-21T11:00:01Z",
+    "collected_at_utc": "2026-12-21T18:59:50Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "INIT/USDT": {
-        "funding_rate": -0.000723,
-        "open_interest": 92327764.0,
-        "open_interest_change_pct": -0.016,
-        "top_trader_long_short_ratio": 0.939,
-        "top_trader_long_pct": 48.43,
-        "top_trader_short_pct": 51.57
-      },
-      "SOXLB/USDT": {
+      "ANTB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
@@ -34,37 +26,45 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "NVDAB/USDT": {
+      "SOXSB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
-      },
-      "DODO/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "ETH/USDT": {
-        "funding_rate": 9.5e-05,
-        "open_interest": 2863639.58,
-        "open_interest_change_pct": 0.14,
-        "top_trader_long_short_ratio": 1.87,
-        "top_trader_long_pct": 65.16,
-        "top_trader_short_pct": 34.84
       },
       "BTC/USDT": {
-        "funding_rate": 6.1e-05,
-        "open_interest": 114803.04,
-        "open_interest_change_pct": 0.013,
-        "top_trader_long_short_ratio": 1.937,
-        "top_trader_long_pct": 65.95,
-        "top_trader_short_pct": 34.05
+        "funding_rate": 7.4e-05,
+        "open_interest": 118113.89,
+        "open_interest_change_pct": 0.126,
+        "top_trader_long_short_ratio": 2.08,
+        "top_trader_long_pct": 67.53,
+        "top_trader_short_pct": 32.47
+      },
+      "ETH/USDT": {
+        "funding_rate": 3.4e-05,
+        "open_interest": 2833542.42,
+        "open_interest_change_pct": -0.054,
+        "top_trader_long_short_ratio": 2.02,
+        "top_trader_long_pct": 66.89,
+        "top_trader_short_pct": 33.11
+      },
+      "STRK/USDT": {
+        "funding_rate": -5.8e-05,
+        "open_interest": 740848149.7,
+        "open_interest_change_pct": -0.532,
+        "top_trader_long_short_ratio": 1.874,
+        "top_trader_long_pct": 65.21,
+        "top_trader_short_pct": 34.79
+      },
+      "ZEC/USDT": {
+        "funding_rate": 2e-06,
+        "open_interest": 452698.55,
+        "open_interest_change_pct": 0.26,
+        "top_trader_long_short_ratio": 1.759,
+        "top_trader_long_pct": 63.76,
+        "top_trader_short_pct": 36.24
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "US Senate confirms four new SEC, CFTC commissioners",
-        "published": "Mon, 21 Dec 2026 10:32:11 +0000"
+        "title": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
+        "published": "Mon, 21 Dec 2026 18:26:41 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Late Ondo founder’s mother wins key ruling in battle for control: Report",
-        "published": "Mon, 21 Dec 2026 10:22:30 +0000"
+        "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+        "published": "Mon, 21 Dec 2026 17:42:56 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
-        "published": "Mon, 21 Dec 2026 10:08:20 +0000"
+        "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
+        "published": "Mon, 21 Dec 2026 16:48:15 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-21T11:00:01.508754+00:00",
-    "news_collected_at_utc": "2026-12-21T11:00:01.508754+00:00",
+    "news_checked_at_utc": "2026-12-21T18:59:49.624886+00:00",
+    "news_collected_at_utc": "2026-12-21T18:59:49.624886+00:00",
     "yahoo_macro": {}
   }
 }
