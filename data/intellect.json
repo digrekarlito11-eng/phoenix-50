@@ -13,26 +13,34 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-21T07:01:40Z",
+    "collected_at_utc": "2026-12-21T11:00:01Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "INIT/USDT": {
-        "funding_rate": -4.6e-05,
-        "open_interest": 85647977.0,
-        "open_interest_change_pct": -0.064,
-        "top_trader_long_short_ratio": 0.885,
-        "top_trader_long_pct": 46.95,
-        "top_trader_short_pct": 53.05
+        "funding_rate": -0.000723,
+        "open_interest": 92327764.0,
+        "open_interest_change_pct": -0.016,
+        "top_trader_long_short_ratio": 0.939,
+        "top_trader_long_pct": 48.43,
+        "top_trader_short_pct": 51.57
       },
-      "STRK/USDT": {
-        "funding_rate": -0.000188,
-        "open_interest": 772096954.7,
-        "open_interest_change_pct": -3.942,
-        "top_trader_long_short_ratio": 1.915,
-        "top_trader_long_pct": 65.7,
-        "top_trader_short_pct": 34.3
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "NVDAB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
       "DODO/USDT": {
         "funding_rate": null,
@@ -42,60 +50,52 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ENA/USDT": {
-        "funding_rate": 2.6e-05,
-        "open_interest": 476976703.0,
-        "open_interest_change_pct": 0.341,
-        "top_trader_long_short_ratio": 1.203,
-        "top_trader_long_pct": 54.62,
-        "top_trader_short_pct": 45.38
+      "ETH/USDT": {
+        "funding_rate": 9.5e-05,
+        "open_interest": 2863639.58,
+        "open_interest_change_pct": 0.14,
+        "top_trader_long_short_ratio": 1.87,
+        "top_trader_long_pct": 65.16,
+        "top_trader_short_pct": 34.84
       },
-      "WLD/USDT": {
-        "funding_rate": -0.000186,
-        "open_interest": 204808052.0,
-        "open_interest_change_pct": 0.438,
-        "top_trader_long_short_ratio": 1.386,
-        "top_trader_long_pct": 58.09,
-        "top_trader_short_pct": 41.91
-      },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "BTC/USDT": {
+        "funding_rate": 6.1e-05,
+        "open_interest": 114803.04,
+        "open_interest_change_pct": 0.013,
+        "top_trader_long_short_ratio": 1.937,
+        "top_trader_long_pct": 65.95,
+        "top_trader_short_pct": 34.05
       }
     },
     "top_news": [
+      {
+        "source": "Binance",
+        "title": "Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contracts (2026-12-23)",
+        "published": ""
+      },
       {
         "source": "Binance",
         "title": "Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contracts (2026-12-21)",
         "published": ""
       },
       {
-        "source": "Binance",
-        "title": "Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-17)",
-        "published": ""
+        "source": "CoinTelegraph",
+        "title": "US Senate confirms four new SEC, CFTC commissioners",
+        "published": "Mon, 21 Dec 2026 10:32:11 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Mon, 21 Dec 2026 06:00:00 +0000"
+        "title": "Late Ondo founder’s mother wins key ruling in battle for control: Report",
+        "published": "Mon, 21 Dec 2026 10:22:30 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
-        "published": "Mon, 21 Dec 2026 03:52:03 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
-        "published": "Mon, 21 Dec 2026 01:32:03 +0000"
+        "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+        "published": "Mon, 21 Dec 2026 10:08:20 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-21T07:01:40.692666+00:00",
-    "news_collected_at_utc": "2026-12-21T07:01:40.692666+00:00",
+    "news_checked_at_utc": "2026-12-21T11:00:01.508754+00:00",
+    "news_collected_at_utc": "2026-12-21T11:00:01.508754+00:00",
     "yahoo_macro": {}
   }
 }
