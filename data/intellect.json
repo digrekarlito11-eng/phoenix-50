@@ -13,26 +13,34 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-21T02:57:25Z",
+    "collected_at_utc": "2026-12-21T05:00:35Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "INIT/USDT": {
-        "funding_rate": 3.8e-05,
-        "open_interest": 86692412.0,
-        "open_interest_change_pct": -0.432,
-        "top_trader_long_short_ratio": 0.871,
-        "top_trader_long_pct": 46.55,
-        "top_trader_short_pct": 53.45
+        "funding_rate": 5e-05,
+        "open_interest": 85843163.0,
+        "open_interest_change_pct": 0.108,
+        "top_trader_long_short_ratio": 0.866,
+        "top_trader_long_pct": 46.42,
+        "top_trader_short_pct": 53.58
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 4903326.9,
+        "open_interest_change_pct": 0.175,
+        "top_trader_long_short_ratio": 2.402,
+        "top_trader_long_pct": 70.61,
+        "top_trader_short_pct": 29.39
       },
       "ENA/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 475029234.0,
-        "open_interest_change_pct": 0.129,
-        "top_trader_long_short_ratio": 1.221,
-        "top_trader_long_pct": 54.98,
-        "top_trader_short_pct": 45.02
+        "open_interest": 474059228.0,
+        "open_interest_change_pct": -0.166,
+        "top_trader_long_short_ratio": 1.196,
+        "top_trader_long_pct": 54.47,
+        "top_trader_short_pct": 45.53
       },
       "DODO/USDT": {
         "funding_rate": null,
@@ -42,29 +50,21 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "ETH/USDT": {
+        "funding_rate": 4.2e-05,
+        "open_interest": 2845639.82,
+        "open_interest_change_pct": -0.015,
+        "top_trader_long_short_ratio": 1.822,
+        "top_trader_long_pct": 64.56,
+        "top_trader_short_pct": 35.44
+      },
       "ONDO/USDT": {
-        "funding_rate": -0.000587,
-        "open_interest": 141326457.0,
-        "open_interest_change_pct": 1.434,
-        "top_trader_long_short_ratio": 1.55,
-        "top_trader_long_pct": 60.78,
-        "top_trader_short_pct": 39.22
-      },
-      "WLD/USDT": {
-        "funding_rate": -6e-05,
-        "open_interest": 204010844.0,
-        "open_interest_change_pct": 0.686,
-        "top_trader_long_short_ratio": 1.378,
-        "top_trader_long_pct": 57.95,
-        "top_trader_short_pct": 42.05
-      },
-      "FET/USDT": {
-        "funding_rate": -0.000842,
-        "open_interest": 198162977.0,
-        "open_interest_change_pct": 0.666,
-        "top_trader_long_short_ratio": 2.295,
-        "top_trader_long_pct": 69.65,
-        "top_trader_short_pct": 30.35
+        "funding_rate": -0.000603,
+        "open_interest": 138228882.9,
+        "open_interest_change_pct": -2.192,
+        "top_trader_long_short_ratio": 1.653,
+        "top_trader_long_pct": 62.31,
+        "top_trader_short_pct": 37.69
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
+        "published": "Mon, 21 Dec 2026 03:52:03 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
         "published": "Mon, 21 Dec 2026 01:32:03 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
         "published": "Sun, 20 Dec 2026 19:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "How the fight against financial crime is helping criminals",
-        "published": "Sun, 20 Dec 2026 14:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-21T02:57:24.860783+00:00",
-    "news_collected_at_utc": "2026-12-21T02:57:24.860783+00:00",
+    "news_checked_at_utc": "2026-12-21T05:00:35.002009+00:00",
+    "news_collected_at_utc": "2026-12-21T05:00:35.002009+00:00",
     "yahoo_macro": {}
   }
 }
