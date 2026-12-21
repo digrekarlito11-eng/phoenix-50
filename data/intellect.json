@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-21T20:58:46Z",
+    "collected_at_utc": "2026-12-21T22:52:48Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 6.6e-05,
-        "open_interest": 117672.17,
-        "open_interest_change_pct": -0.018,
-        "top_trader_long_short_ratio": 2.079,
-        "top_trader_long_pct": 67.52,
-        "top_trader_short_pct": 32.48
-      },
       "ETH/USDT": {
-        "funding_rate": 7.6e-05,
-        "open_interest": 2815255.44,
-        "open_interest_change_pct": -0.122,
-        "top_trader_long_short_ratio": 2.022,
-        "top_trader_long_pct": 66.91,
-        "top_trader_short_pct": 33.09
-      },
-      "SOL/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 9521976.51,
-        "open_interest_change_pct": 0.043,
-        "top_trader_long_short_ratio": 1.823,
-        "top_trader_long_pct": 64.57,
-        "top_trader_short_pct": 35.43
-      },
-      "ZEC/USDT": {
-        "funding_rate": -2.7e-05,
-        "open_interest": 453539.96,
-        "open_interest_change_pct": 0.607,
-        "top_trader_long_short_ratio": 1.734,
-        "top_trader_long_pct": 63.43,
-        "top_trader_short_pct": 36.57
+        "funding_rate": 5e-05,
+        "open_interest": 2769394.69,
+        "open_interest_change_pct": -0.719,
+        "top_trader_long_short_ratio": 2.166,
+        "top_trader_long_pct": 68.41,
+        "top_trader_short_pct": 31.59
       },
       "STRK/USDT": {
-        "funding_rate": -7.3e-05,
-        "open_interest": 740250800.0,
-        "open_interest_change_pct": -0.573,
-        "top_trader_long_short_ratio": 1.871,
-        "top_trader_long_pct": 65.17,
-        "top_trader_short_pct": 34.83
+        "funding_rate": -1.8e-05,
+        "open_interest": 734711121.8,
+        "open_interest_change_pct": -0.325,
+        "top_trader_long_short_ratio": 1.897,
+        "top_trader_long_pct": 65.49,
+        "top_trader_short_pct": 34.51
+      },
+      "FRAX/USDT": {
+        "funding_rate": 3.8e-05,
+        "open_interest": 28745463.0,
+        "open_interest_change_pct": 1.054,
+        "top_trader_long_short_ratio": 0.844,
+        "top_trader_long_pct": 45.76,
+        "top_trader_short_pct": 54.24
+      },
+      "ZEC/USDT": {
+        "funding_rate": -1.5e-05,
+        "open_interest": 456282.06,
+        "open_interest_change_pct": 0.537,
+        "top_trader_long_short_ratio": 1.721,
+        "top_trader_long_pct": 63.25,
+        "top_trader_short_pct": 36.75
       },
       "NEAR/USDT": {
-        "funding_rate": -9.4e-05,
-        "open_interest": 46379668.0,
-        "open_interest_change_pct": -0.051,
-        "top_trader_long_short_ratio": 1.678,
-        "top_trader_long_pct": 62.66,
-        "top_trader_short_pct": 37.34
+        "funding_rate": -0.000124,
+        "open_interest": 46105157.0,
+        "open_interest_change_pct": -0.264,
+        "top_trader_long_short_ratio": 1.694,
+        "top_trader_long_pct": 62.89,
+        "top_trader_short_pct": 37.11
+      },
+      "ADA/USDT": {
+        "funding_rate": -0.000181,
+        "open_interest": 372793503.0,
+        "open_interest_change_pct": -0.071,
+        "top_trader_long_short_ratio": 1.734,
+        "top_trader_long_pct": 63.42,
+        "top_trader_short_pct": 36.58
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
-        "published": "Mon, 21 Dec 2026 18:26:41 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Mon, 21 Dec 2026 22:20:25 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
-        "published": "Mon, 21 Dec 2026 17:42:56 +0000"
+        "title": "US Congress passes bill to ban prediction market bets on war, death",
+        "published": "Mon, 21 Dec 2026 21:40:33 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
-        "published": "Mon, 21 Dec 2026 16:48:15 +0000"
+        "title": "AI models cast doubt on agentic payments gaining traction in 2027",
+        "published": "Mon, 21 Dec 2026 21:00:29 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-21T18:59:49.624886+00:00",
-    "news_collected_at_utc": "2026-12-21T18:59:49.624886+00:00",
+    "news_checked_at_utc": "2026-12-21T22:52:48.498868+00:00",
+    "news_collected_at_utc": "2026-12-21T22:52:48.498868+00:00",
     "yahoo_macro": {}
   }
 }
