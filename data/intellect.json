@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-21T22:52:48Z",
+    "collected_at_utc": "2026-12-22T02:57:09Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ETH/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 2769394.69,
-        "open_interest_change_pct": -0.719,
-        "top_trader_long_short_ratio": 2.166,
-        "top_trader_long_pct": 68.41,
-        "top_trader_short_pct": 31.59
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "STRK/USDT": {
-        "funding_rate": -1.8e-05,
-        "open_interest": 734711121.8,
-        "open_interest_change_pct": -0.325,
-        "top_trader_long_short_ratio": 1.897,
-        "top_trader_long_pct": 65.49,
-        "top_trader_short_pct": 34.51
+      "MMT/USDT": {
+        "funding_rate": -0.002965,
+        "open_interest": 73288939.0,
+        "open_interest_change_pct": 1.821,
+        "top_trader_long_short_ratio": 1.67,
+        "top_trader_long_pct": 62.55,
+        "top_trader_short_pct": 37.45
       },
-      "FRAX/USDT": {
-        "funding_rate": 3.8e-05,
-        "open_interest": 28745463.0,
-        "open_interest_change_pct": 1.054,
-        "top_trader_long_short_ratio": 0.844,
-        "top_trader_long_pct": 45.76,
-        "top_trader_short_pct": 54.24
+      "SOXSB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
       "ZEC/USDT": {
-        "funding_rate": -1.5e-05,
-        "open_interest": 456282.06,
-        "open_interest_change_pct": 0.537,
-        "top_trader_long_short_ratio": 1.721,
-        "top_trader_long_pct": 63.25,
-        "top_trader_short_pct": 36.75
-      },
-      "NEAR/USDT": {
-        "funding_rate": -0.000124,
-        "open_interest": 46105157.0,
-        "open_interest_change_pct": -0.264,
-        "top_trader_long_short_ratio": 1.694,
-        "top_trader_long_pct": 62.89,
-        "top_trader_short_pct": 37.11
-      },
-      "ADA/USDT": {
-        "funding_rate": -0.000181,
-        "open_interest": 372793503.0,
-        "open_interest_change_pct": -0.071,
+        "funding_rate": 4.3e-05,
+        "open_interest": 461632.98,
+        "open_interest_change_pct": 0.14,
         "top_trader_long_short_ratio": 1.734,
         "top_trader_long_pct": 63.42,
         "top_trader_short_pct": 36.58
+      },
+      "STRK/USDT": {
+        "funding_rate": -3.3e-05,
+        "open_interest": 744698428.4,
+        "open_interest_change_pct": 0.336,
+        "top_trader_long_short_ratio": 1.914,
+        "top_trader_long_pct": 65.68,
+        "top_trader_short_pct": 34.32
+      },
+      "FRAX/USDT": {
+        "funding_rate": -0.000249,
+        "open_interest": 27019694.0,
+        "open_interest_change_pct": -3.339,
+        "top_trader_long_short_ratio": 0.836,
+        "top_trader_long_pct": 45.54,
+        "top_trader_short_pct": 54.46
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Mon, 21 Dec 2026 22:20:25 +0000"
+        "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+        "published": "Tue, 22 Dec 2026 00:25:54 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "US Congress passes bill to ban prediction market bets on war, death",
-        "published": "Mon, 21 Dec 2026 21:40:33 +0000"
+        "title": "Bangladesh banks begin restoring online services after cyberattack fears",
+        "published": "Mon, 21 Dec 2026 23:56:36 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "AI models cast doubt on agentic payments gaining traction in 2027",
-        "published": "Mon, 21 Dec 2026 21:00:29 +0000"
+        "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+        "published": "Mon, 21 Dec 2026 23:08:15 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-21T22:52:48.498868+00:00",
-    "news_collected_at_utc": "2026-12-21T22:52:48.498868+00:00",
+    "news_checked_at_utc": "2026-12-22T02:57:08.868000+00:00",
+    "news_collected_at_utc": "2026-12-22T02:57:08.868000+00:00",
     "yahoo_macro": {}
   }
 }
