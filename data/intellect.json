@@ -13,27 +13,11 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-22T02:57:09Z",
+    "collected_at_utc": "2026-12-22T06:37:11Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ANTB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "MMT/USDT": {
-        "funding_rate": -0.002965,
-        "open_interest": 73288939.0,
-        "open_interest_change_pct": 1.821,
-        "top_trader_long_short_ratio": 1.67,
-        "top_trader_long_pct": 62.55,
-        "top_trader_short_pct": 37.45
-      },
       "SOXSB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -42,29 +26,45 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "ANTB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
+      },
+      "BTC/USDT": {
+        "funding_rate": 2.7e-05,
+        "open_interest": 115177.64,
+        "open_interest_change_pct": -0.077,
+        "top_trader_long_short_ratio": 2.014,
+        "top_trader_long_pct": 66.82,
+        "top_trader_short_pct": 33.18
+      },
       "ZEC/USDT": {
-        "funding_rate": 4.3e-05,
-        "open_interest": 461632.98,
-        "open_interest_change_pct": 0.14,
-        "top_trader_long_short_ratio": 1.734,
-        "top_trader_long_pct": 63.42,
-        "top_trader_short_pct": 36.58
+        "funding_rate": 0.0,
+        "open_interest": 474713.03,
+        "open_interest_change_pct": 0.612,
+        "top_trader_long_short_ratio": 1.726,
+        "top_trader_long_pct": 63.32,
+        "top_trader_short_pct": 36.68
       },
-      "STRK/USDT": {
-        "funding_rate": -3.3e-05,
-        "open_interest": 744698428.4,
-        "open_interest_change_pct": 0.336,
-        "top_trader_long_short_ratio": 1.914,
-        "top_trader_long_pct": 65.68,
-        "top_trader_short_pct": 34.32
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "FRAX/USDT": {
-        "funding_rate": -0.000249,
-        "open_interest": 27019694.0,
-        "open_interest_change_pct": -3.339,
-        "top_trader_long_short_ratio": 0.836,
-        "top_trader_long_pct": 45.54,
-        "top_trader_short_pct": 54.46
+      "NEAR/USDT": {
+        "funding_rate": 1.7e-05,
+        "open_interest": 47674300.0,
+        "open_interest_change_pct": 2.744,
+        "top_trader_long_short_ratio": 1.65,
+        "top_trader_long_pct": 62.26,
+        "top_trader_short_pct": 37.74
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Here’s what happened in crypto today",
+        "published": "Tue, 22 Dec 2026 06:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
+        "published": "Tue, 22 Dec 2026 03:36:21 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
         "published": "Tue, 22 Dec 2026 00:25:54 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bangladesh banks begin restoring online services after cyberattack fears",
-        "published": "Mon, 21 Dec 2026 23:56:36 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
-        "published": "Mon, 21 Dec 2026 23:08:15 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-22T02:57:08.868000+00:00",
-    "news_collected_at_utc": "2026-12-22T02:57:08.868000+00:00",
+    "news_checked_at_utc": "2026-12-22T06:37:10.928286+00:00",
+    "news_collected_at_utc": "2026-12-22T06:37:10.928286+00:00",
     "yahoo_macro": {}
   }
 }
