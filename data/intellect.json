@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-23T09:03:45Z",
+    "collected_at_utc": "2026-12-23T22:51:17Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
+      "HOME/USDT": {
+        "funding_rate": 0.000419,
+        "open_interest": 4129270571.0,
+        "open_interest_change_pct": 0.456,
+        "top_trader_long_short_ratio": 1.222,
+        "top_trader_long_pct": 55.0,
+        "top_trader_short_pct": 45.0
+      },
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 521716.16,
+        "open_interest_change_pct": -1.254,
+        "top_trader_long_short_ratio": 1.836,
+        "top_trader_long_pct": 64.73,
+        "top_trader_short_pct": 35.27
+      },
       "BTC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 115924.54,
-        "open_interest_change_pct": 0.16,
+        "open_interest": 115215.31,
+        "open_interest_change_pct": -1.135,
         "top_trader_long_short_ratio": 2.301,
         "top_trader_long_pct": 69.71,
         "top_trader_short_pct": 30.29
       },
-      "HOME/USDT": {
-        "funding_rate": 0.000127,
-        "open_interest": 3712306679.0,
-        "open_interest_change_pct": 1.626,
-        "top_trader_long_short_ratio": 1.239,
-        "top_trader_long_pct": 55.33,
-        "top_trader_short_pct": 44.67
-      },
       "ETH/USDT": {
-        "funding_rate": 2.2e-05,
-        "open_interest": 2718990.86,
-        "open_interest_change_pct": -0.069,
-        "top_trader_long_short_ratio": 2.103,
-        "top_trader_long_pct": 67.78,
-        "top_trader_short_pct": 32.22
-      },
-      "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 551117.24,
-        "open_interest_change_pct": -0.514,
-        "top_trader_long_short_ratio": 1.691,
-        "top_trader_long_pct": 62.84,
-        "top_trader_short_pct": 37.16
+        "open_interest": 2738491.19,
+        "open_interest_change_pct": -0.289,
+        "top_trader_long_short_ratio": 2.043,
+        "top_trader_long_pct": 67.13,
+        "top_trader_short_pct": 32.87
       },
-      "XRP/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 237917023.8,
-        "open_interest_change_pct": 0.454,
-        "top_trader_long_short_ratio": 1.741,
-        "top_trader_long_pct": 63.51,
-        "top_trader_short_pct": 36.49
-      },
-      "MSTRB/USDT": {
+      "ANTB/USDT": {
         "funding_rate": null,
         "open_interest": null,
         "open_interest_change_pct": null,
         "top_trader_long_short_ratio": null,
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
+      },
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 46625689.0,
+        "open_interest_change_pct": -0.307,
+        "top_trader_long_short_ratio": 1.864,
+        "top_trader_long_pct": 65.08,
+        "top_trader_short_pct": 34.92
       }
     },
     "top_news": [
@@ -81,21 +81,21 @@
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Wed, 23 Dec 2026 05:57:22 +0000"
+        "published": "Wed, 23 Dec 2026 21:19:00 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Governments take services offline as AI hackers threaten Christmas",
-        "published": "Wed, 23 Dec 2026 04:07:23 +0000"
+        "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
+        "published": "Wed, 23 Dec 2026 19:00:13 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
-        "published": "Wed, 23 Dec 2026 00:55:18 +0000"
+        "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+        "published": "Wed, 23 Dec 2026 18:08:28 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-23T09:03:45.216255+00:00",
-    "news_collected_at_utc": "2026-12-23T09:03:45.216255+00:00",
+    "news_checked_at_utc": "2026-12-23T22:51:17.278028+00:00",
+    "news_collected_at_utc": "2026-12-23T22:51:17.278028+00:00",
     "yahoo_macro": {}
   }
 }
