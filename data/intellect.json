@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-25T00:07:35Z",
+    "collected_at_utc": "2026-12-25T05:56:59Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 5.9e-05,
-        "open_interest": 114145.92,
-        "open_interest_change_pct": 0.501,
-        "top_trader_long_short_ratio": 2.089,
-        "top_trader_long_pct": 67.63,
-        "top_trader_short_pct": 32.37
-      },
-      "SOL/USDT": {
-        "funding_rate": 3.5e-05,
-        "open_interest": 9506149.46,
-        "open_interest_change_pct": 0.324,
-        "top_trader_long_short_ratio": 2.125,
-        "top_trader_long_pct": 68.0,
-        "top_trader_short_pct": 32.0
-      },
-      "XRP/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 254693366.8,
-        "open_interest_change_pct": 0.656,
-        "top_trader_long_short_ratio": 1.56,
-        "top_trader_long_pct": 60.93,
-        "top_trader_short_pct": 39.07
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 15332984231.0,
+        "open_interest_change_pct": 1.24,
+        "top_trader_long_short_ratio": 1.544,
+        "top_trader_long_pct": 60.7,
+        "top_trader_short_pct": 39.3
       },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 510491.75,
-        "open_interest_change_pct": 0.78,
-        "top_trader_long_short_ratio": 1.768,
-        "top_trader_long_pct": 63.87,
-        "top_trader_short_pct": 36.13
+        "open_interest": 529279.86,
+        "open_interest_change_pct": -1.036,
+        "top_trader_long_short_ratio": 1.661,
+        "top_trader_long_pct": 62.43,
+        "top_trader_short_pct": 37.57
+      },
+      "BTC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 115651.43,
+        "open_interest_change_pct": 0.276,
+        "top_trader_long_short_ratio": 1.958,
+        "top_trader_long_pct": 66.2,
+        "top_trader_short_pct": 33.8
+      },
+      "XRP/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 256463543.6,
+        "open_interest_change_pct": -0.025,
+        "top_trader_long_short_ratio": 1.623,
+        "top_trader_long_pct": 61.88,
+        "top_trader_short_pct": 38.12
+      },
+      "SOL/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 9686980.62,
+        "open_interest_change_pct": 0.073,
+        "top_trader_long_short_ratio": 2.196,
+        "top_trader_long_pct": 68.71,
+        "top_trader_short_pct": 31.29
       },
       "ENA/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 494212007.0,
-        "open_interest_change_pct": 0.171,
-        "top_trader_long_short_ratio": 1.301,
-        "top_trader_long_pct": 56.55,
-        "top_trader_short_pct": 43.45
-      },
-      "BNB/USDT": {
-        "funding_rate": 0.000157,
-        "open_interest": 536945.16,
-        "open_interest_change_pct": 0.512,
-        "top_trader_long_short_ratio": 1.234,
-        "top_trader_long_pct": 55.23,
-        "top_trader_short_pct": 44.77
+        "open_interest": 501347747.0,
+        "open_interest_change_pct": 0.152,
+        "top_trader_long_short_ratio": 1.309,
+        "top_trader_long_pct": 56.69,
+        "top_trader_short_pct": 43.31
       }
     },
     "top_news": [
@@ -80,6 +80,11 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "6 of the biggest crypto security questions this year",
+        "published": "Fri, 25 Dec 2026 01:49:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
         "published": "Thu, 24 Dec 2026 18:00:00 +0000"
       },
@@ -87,15 +92,10 @@
         "source": "CoinTelegraph",
         "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
         "published": "Thu, 24 Dec 2026 17:31:54 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
-        "published": "Thu, 24 Dec 2026 16:26:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-25T00:07:35.049580+00:00",
-    "news_collected_at_utc": "2026-12-25T00:07:35.049580+00:00",
+    "news_checked_at_utc": "2026-12-25T05:56:59.134386+00:00",
+    "news_collected_at_utc": "2026-12-25T05:56:59.134386+00:00",
     "yahoo_macro": {}
   }
 }
