@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-25T05:56:59Z",
+    "collected_at_utc": "2026-12-25T13:35:13Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "PUMP/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 15332984231.0,
-        "open_interest_change_pct": 1.24,
-        "top_trader_long_short_ratio": 1.544,
-        "top_trader_long_pct": 60.7,
-        "top_trader_short_pct": 39.3
+      "BTC/USDT": {
+        "funding_rate": 7e-05,
+        "open_interest": 116615.68,
+        "open_interest_change_pct": 0.166,
+        "top_trader_long_short_ratio": 1.922,
+        "top_trader_long_pct": 65.78,
+        "top_trader_short_pct": 34.22
       },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 529279.86,
-        "open_interest_change_pct": -1.036,
-        "top_trader_long_short_ratio": 1.661,
-        "top_trader_long_pct": 62.43,
-        "top_trader_short_pct": 37.57
+        "open_interest": 522603.68,
+        "open_interest_change_pct": 0.144,
+        "top_trader_long_short_ratio": 1.568,
+        "top_trader_long_pct": 61.06,
+        "top_trader_short_pct": 38.94
       },
-      "BTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 115651.43,
-        "open_interest_change_pct": 0.276,
-        "top_trader_long_short_ratio": 1.958,
-        "top_trader_long_pct": 66.2,
-        "top_trader_short_pct": 33.8
+      "HOME/USDT": {
+        "funding_rate": 0.000182,
+        "open_interest": 4157677493.0,
+        "open_interest_change_pct": -2.63,
+        "top_trader_long_short_ratio": 1.234,
+        "top_trader_long_pct": 55.24,
+        "top_trader_short_pct": 44.76
       },
       "XRP/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 256463543.6,
-        "open_interest_change_pct": -0.025,
-        "top_trader_long_short_ratio": 1.623,
-        "top_trader_long_pct": 61.88,
-        "top_trader_short_pct": 38.12
+        "open_interest": 259614357.1,
+        "open_interest_change_pct": 0.695,
+        "top_trader_long_short_ratio": 1.579,
+        "top_trader_long_pct": 61.23,
+        "top_trader_short_pct": 38.77
       },
-      "SOL/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 9686980.62,
-        "open_interest_change_pct": 0.073,
-        "top_trader_long_short_ratio": 2.196,
-        "top_trader_long_pct": 68.71,
-        "top_trader_short_pct": 31.29
-      },
-      "ENA/USDT": {
+      "STRK/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 501347747.0,
-        "open_interest_change_pct": 0.152,
-        "top_trader_long_short_ratio": 1.309,
-        "top_trader_long_pct": 56.69,
-        "top_trader_short_pct": 43.31
+        "open_interest": 715818099.7,
+        "open_interest_change_pct": 0.63,
+        "top_trader_long_short_ratio": 2.087,
+        "top_trader_long_pct": 67.61,
+        "top_trader_short_pct": 32.39
+      },
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 15285154298.0,
+        "open_interest_change_pct": -0.019,
+        "top_trader_long_short_ratio": 1.567,
+        "top_trader_long_pct": 61.04,
+        "top_trader_short_pct": 38.96
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "6 of the biggest crypto security questions this year",
-        "published": "Fri, 25 Dec 2026 01:49:00 +0000"
+        "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+        "published": "Fri, 25 Dec 2026 09:42:25 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
-        "published": "Thu, 24 Dec 2026 18:00:00 +0000"
+        "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+        "published": "Fri, 25 Dec 2026 08:44:07 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
-        "published": "Thu, 24 Dec 2026 17:31:54 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 25 Dec 2026 06:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-25T05:56:59.134386+00:00",
-    "news_collected_at_utc": "2026-12-25T05:56:59.134386+00:00",
+    "news_checked_at_utc": "2026-12-25T13:35:12.775281+00:00",
+    "news_collected_at_utc": "2026-12-25T13:35:12.775281+00:00",
     "yahoo_macro": {}
   }
 }
