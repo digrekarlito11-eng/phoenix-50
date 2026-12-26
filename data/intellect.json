@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-26T05:42:51Z",
+    "collected_at_utc": "2026-12-26T18:48:12Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "STRK/USDT": {
+      "TAO/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 690462147.5,
-        "open_interest_change_pct": 0.006,
-        "top_trader_long_short_ratio": 1.956,
-        "top_trader_long_pct": 66.17,
-        "top_trader_short_pct": 33.83
+        "open_interest": 217052.46,
+        "open_interest_change_pct": -0.125,
+        "top_trader_long_short_ratio": 2.097,
+        "top_trader_long_pct": 67.71,
+        "top_trader_short_pct": 32.29
       },
       "CATI/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 187310051.0,
-        "open_interest_change_pct": -0.864,
-        "top_trader_long_short_ratio": 0.986,
-        "top_trader_long_pct": 49.64,
-        "top_trader_short_pct": 50.36
+        "open_interest": 169278390.0,
+        "open_interest_change_pct": -0.924,
+        "top_trader_long_short_ratio": 1.095,
+        "top_trader_long_pct": 52.27,
+        "top_trader_short_pct": 47.73
       },
-      "HOME/USDT": {
-        "funding_rate": 6.5e-05,
-        "open_interest": 4049476616.0,
-        "open_interest_change_pct": -0.845,
-        "top_trader_long_short_ratio": 1.244,
-        "top_trader_long_pct": 55.45,
-        "top_trader_short_pct": 44.55
+      "BTC/USDT": {
+        "funding_rate": 3.3e-05,
+        "open_interest": 117141.92,
+        "open_interest_change_pct": 0.056,
+        "top_trader_long_short_ratio": 1.932,
+        "top_trader_long_pct": 65.9,
+        "top_trader_short_pct": 34.1
+      },
+      "ETH/USDT": {
+        "funding_rate": 1.4e-05,
+        "open_interest": 2760788.49,
+        "open_interest_change_pct": 0.119,
+        "top_trader_long_short_ratio": 1.739,
+        "top_trader_long_pct": 63.5,
+        "top_trader_short_pct": 36.5
+      },
+      "UNI/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 15718817.0,
+        "open_interest_change_pct": 0.399,
+        "top_trader_long_short_ratio": 2.744,
+        "top_trader_long_pct": 73.29,
+        "top_trader_short_pct": 26.71
       },
       "SOL/USDT": {
-        "funding_rate": 4e-06,
-        "open_interest": 9729445.03,
-        "open_interest_change_pct": -0.091,
-        "top_trader_long_short_ratio": 2.072,
-        "top_trader_long_pct": 67.45,
-        "top_trader_short_pct": 32.55
-      },
-      "ENA/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 467832049.0,
-        "open_interest_change_pct": -1.055,
-        "top_trader_long_short_ratio": 1.251,
-        "top_trader_long_pct": 55.57,
-        "top_trader_short_pct": 44.43
-      },
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 514869.18,
-        "open_interest_change_pct": 0.636,
-        "top_trader_long_short_ratio": 1.547,
-        "top_trader_long_pct": 60.74,
-        "top_trader_short_pct": 39.26
+        "funding_rate": 5.7e-05,
+        "open_interest": 9728001.82,
+        "open_interest_change_pct": -0.057,
+        "top_trader_long_short_ratio": 2.136,
+        "top_trader_long_pct": 68.11,
+        "top_trader_short_pct": 31.89
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+        "published": "Sat, 26 Dec 2026 18:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+        "published": "Sat, 26 Dec 2026 12:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
         "published": "Fri, 25 Dec 2026 21:50:46 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin went mainstream, but can it stay revolutionary?",
-        "published": "Fri, 25 Dec 2026 18:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
-        "published": "Fri, 25 Dec 2026 16:04:58 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-26T05:42:51.146835+00:00",
-    "news_collected_at_utc": "2026-12-26T05:42:51.146835+00:00",
+    "news_checked_at_utc": "2026-12-26T18:48:12.006904+00:00",
+    "news_collected_at_utc": "2026-12-26T18:48:12.006904+00:00",
     "yahoo_macro": {}
   }
 }
