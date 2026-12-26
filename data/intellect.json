@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-25T23:54:36Z",
+    "collected_at_utc": "2026-12-26T05:42:51Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "STRK/USDT": {
-        "funding_rate": 1e-05,
-        "open_interest": 684297821.4,
-        "open_interest_change_pct": -0.595,
-        "top_trader_long_short_ratio": 2.029,
-        "top_trader_long_pct": 66.99,
-        "top_trader_short_pct": 33.01
+        "funding_rate": 5e-05,
+        "open_interest": 690462147.5,
+        "open_interest_change_pct": 0.006,
+        "top_trader_long_short_ratio": 1.956,
+        "top_trader_long_pct": 66.17,
+        "top_trader_short_pct": 33.83
       },
       "CATI/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 184887255.0,
-        "open_interest_change_pct": -5.921,
-        "top_trader_long_short_ratio": 1.035,
-        "top_trader_long_pct": 50.86,
-        "top_trader_short_pct": 49.14
+        "open_interest": 187310051.0,
+        "open_interest_change_pct": -0.864,
+        "top_trader_long_short_ratio": 0.986,
+        "top_trader_long_pct": 49.64,
+        "top_trader_short_pct": 50.36
       },
-      "ETH/USDT": {
-        "funding_rate": 5.2e-05,
-        "open_interest": 2766067.42,
-        "open_interest_change_pct": -0.262,
-        "top_trader_long_short_ratio": 1.8,
-        "top_trader_long_pct": 64.29,
-        "top_trader_short_pct": 35.71
+      "HOME/USDT": {
+        "funding_rate": 6.5e-05,
+        "open_interest": 4049476616.0,
+        "open_interest_change_pct": -0.845,
+        "top_trader_long_short_ratio": 1.244,
+        "top_trader_long_pct": 55.45,
+        "top_trader_short_pct": 44.55
       },
-      "BTC/USDT": {
-        "funding_rate": 2.3e-05,
-        "open_interest": 114984.95,
-        "open_interest_change_pct": -0.564,
-        "top_trader_long_short_ratio": 1.976,
-        "top_trader_long_pct": 66.4,
-        "top_trader_short_pct": 33.6
+      "SOL/USDT": {
+        "funding_rate": 4e-06,
+        "open_interest": 9729445.03,
+        "open_interest_change_pct": -0.091,
+        "top_trader_long_short_ratio": 2.072,
+        "top_trader_long_pct": 67.45,
+        "top_trader_short_pct": 32.55
       },
-      "XRP/USDT": {
-        "funding_rate": 6.6e-05,
-        "open_interest": 249952478.5,
-        "open_interest_change_pct": -1.463,
-        "top_trader_long_short_ratio": 1.582,
-        "top_trader_long_pct": 61.27,
-        "top_trader_short_pct": 38.73
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 467832049.0,
+        "open_interest_change_pct": -1.055,
+        "top_trader_long_short_ratio": 1.251,
+        "top_trader_long_pct": 55.57,
+        "top_trader_short_pct": 44.43
       },
-      "BNB/USDT": {
-        "funding_rate": 6.4e-05,
-        "open_interest": 538398.65,
-        "open_interest_change_pct": -0.22,
-        "top_trader_long_short_ratio": 1.276,
-        "top_trader_long_pct": 56.07,
-        "top_trader_short_pct": 43.93
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 514869.18,
+        "open_interest_change_pct": 0.636,
+        "top_trader_long_short_ratio": 1.547,
+        "top_trader_long_pct": 60.74,
+        "top_trader_short_pct": 39.26
       }
     },
     "top_news": [
@@ -94,8 +94,8 @@
         "published": "Fri, 25 Dec 2026 16:04:58 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-25T23:54:36.530051+00:00",
-    "news_collected_at_utc": "2026-12-25T23:54:36.530051+00:00",
+    "news_checked_at_utc": "2026-12-26T05:42:51.146835+00:00",
+    "news_collected_at_utc": "2026-12-26T05:42:51.146835+00:00",
     "yahoo_macro": {}
   }
 }
