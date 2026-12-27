@@ -33,7 +33,7 @@ jobs:
       - name: Send Daily Telegram Dashboard
         id: report
         env:
-          TRADING_MODE: ${{ secrets.TRADING_MODE || 'DRY_RUN' }}
+          TRADING_MODE: DRY_RUN
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://digrekarlito11-eng.github.io/phoenix-50/' }}

@@ -9,6 +9,10 @@ permissions:
   actions: write
   contents: read
 
+concurrency:
+  group: phoenix-50-state
+  cancel-in-progress: false
+
 jobs:
   relay:
     if: github.ref == 'refs/heads/ops/binance-heartbeat-recovery'

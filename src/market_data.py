@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 import pandas as pd
@@ -15,6 +16,8 @@ from src.binance_client import BinanceSpotClient
 from src.config import Config
 
 logger = logging.getLogger(__name__)
+
+TIMEFRAME_MS = {"15m": 900_000, "1h": 3_600_000, "4h": 14_400_000}
 
 FEAR_AND_GREED_URL = "https://api.alternative.me/fng/?limit=1"
 
@@ -96,15 +99,22 @@ def collect_market_snapshot(
     client: BinanceSpotClient,
     config: Config,
     symbols: List[str] | None = None,
+    *,
+    now_utc: datetime | None = None,
 ) -> Dict[str, Any]:
     """Collecte les indicateurs multi-timeframes (15m, 1h, 4h), le spread et le Fear & Greed uniquement pour les paires sélectionnées."""
     target_symbols = list(symbols) if symbols else list(config.whitelist_symbols)
+    as_of_ms = int((now_utc or datetime.now(timezone.utc)).timestamp() * 1000)
     assets: Dict[str, Any] = {}
     for symbol in target_symbols:
         tf_data: Dict[str, Any] = {}
-        for tf in ("15m", "1h", "4h"):
+        for tf, duration_ms in TIMEFRAME_MS.items():
             ohlcv = client.fetch_ohlcv(symbol, timeframe=tf, limit=100)
-            tf_data[tf] = compute_indicators(ohlcv)
+            closed = [row for row in (ohlcv or []) if row[0] + duration_ms <= as_of_ms]
+            if closed and as_of_ms >= closed[-1][0] + 2 * duration_ms:
+                tf_data[tf] = {"error": "Dernière bougie clôturée périmée"}
+            else:
+                tf_data[tf] = compute_indicators(closed)
         spread_pct = client.fetch_order_book_spread_pct(symbol)
         assets[symbol] = {
             "spread_pct": spread_pct,
