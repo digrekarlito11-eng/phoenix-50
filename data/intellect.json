@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-27T13:02:41Z",
+    "collected_at_utc": "2026-12-27T18:50:33Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "TAO/USDT": {
-        "funding_rate": -3.6e-05,
-        "open_interest": 224158.04,
-        "open_interest_change_pct": -0.146,
-        "top_trader_long_short_ratio": 1.995,
-        "top_trader_long_pct": 66.61,
-        "top_trader_short_pct": 33.39
+        "funding_rate": 4e-06,
+        "open_interest": 223211.28,
+        "open_interest_change_pct": 0.914,
+        "top_trader_long_short_ratio": 1.958,
+        "top_trader_long_pct": 66.2,
+        "top_trader_short_pct": 33.8
       },
       "UNI/USDT": {
-        "funding_rate": 6.9e-05,
-        "open_interest": 16356554.0,
-        "open_interest_change_pct": 0.641,
-        "top_trader_long_short_ratio": 2.826,
-        "top_trader_long_pct": 73.86,
-        "top_trader_short_pct": 26.14
+        "funding_rate": 2.6e-05,
+        "open_interest": 16340004.0,
+        "open_interest_change_pct": 0.037,
+        "top_trader_long_short_ratio": 2.666,
+        "top_trader_long_pct": 72.72,
+        "top_trader_short_pct": 27.28
       },
-      "STRK/USDT": {
-        "funding_rate": -0.000112,
-        "open_interest": 714227229.9,
-        "open_interest_change_pct": -1.863,
-        "top_trader_long_short_ratio": 2.035,
-        "top_trader_long_pct": 67.05,
-        "top_trader_short_pct": 32.95
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 15714761898.0,
+        "open_interest_change_pct": 1.756,
+        "top_trader_long_short_ratio": 1.417,
+        "top_trader_long_pct": 58.63,
+        "top_trader_short_pct": 41.37
       },
-      "BTC/USDT": {
-        "funding_rate": -0.0,
-        "open_interest": 119604.71,
-        "open_interest_change_pct": 0.671,
-        "top_trader_long_short_ratio": 1.8,
-        "top_trader_long_pct": 64.28,
-        "top_trader_short_pct": 35.72
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 513842.49,
+        "open_interest_change_pct": -0.738,
+        "top_trader_long_short_ratio": 1.526,
+        "top_trader_long_pct": 60.41,
+        "top_trader_short_pct": 39.59
       },
       "ETH/USDT": {
-        "funding_rate": 8.7e-05,
-        "open_interest": 2824857.26,
-        "open_interest_change_pct": 0.354,
-        "top_trader_long_short_ratio": 1.693,
-        "top_trader_long_pct": 62.87,
-        "top_trader_short_pct": 37.13
+        "funding_rate": 4.5e-05,
+        "open_interest": 2832704.46,
+        "open_interest_change_pct": -0.358,
+        "top_trader_long_short_ratio": 1.761,
+        "top_trader_long_pct": 63.78,
+        "top_trader_short_pct": 36.22
       },
-      "ENA/USDT": {
-        "funding_rate": 4e-05,
-        "open_interest": 473693503.0,
-        "open_interest_change_pct": 0.073,
-        "top_trader_long_short_ratio": 1.35,
-        "top_trader_long_pct": 57.45,
-        "top_trader_short_pct": 42.55
+      "BTC/USDT": {
+        "funding_rate": 3.8e-05,
+        "open_interest": 119690.88,
+        "open_interest_change_pct": -0.346,
+        "top_trader_long_short_ratio": 1.789,
+        "top_trader_long_pct": 64.14,
+        "top_trader_short_pct": 35.86
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "The $10B question: Where is crypto safe after 2026?",
+        "published": "Sun, 27 Dec 2026 18:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "The West is building walls. Build your plan B first",
+        "published": "Sun, 27 Dec 2026 14:00:00 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
         "published": "Sun, 27 Dec 2026 12:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "US crypto regulation: The year in review and what’s at stake in 2027",
-        "published": "Sat, 26 Dec 2026 18:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
-        "published": "Sat, 26 Dec 2026 12:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-27T13:02:41.094442+00:00",
-    "news_collected_at_utc": "2026-12-27T13:02:41.094442+00:00",
+    "news_checked_at_utc": "2026-12-27T18:50:33.416805+00:00",
+    "news_collected_at_utc": "2026-12-27T18:50:33.416805+00:00",
     "yahoo_macro": {}
   }
 }
