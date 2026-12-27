@@ -5,17 +5,17 @@
   "real_binance_equity_usd": 50.0,
   "usdt_free_usd": 50.0,
   "positions": {},
-  "cumulative_api_and_metabolism_cost_usd": 3.286427,
+  "cumulative_api_and_metabolism_cost_usd": 3.307195,
   "cumulative_trading_fees_usd": 0.0,
-  "net_survival_balance_usd": 46.7136,
+  "net_survival_balance_usd": 46.6928,
   "pnl_pct": 0.0,
-  "lifespan_cycles": 154,
+  "lifespan_cycles": 155,
   "evolution_stage": 0,
   "evolution_label": "HATCHLING",
   "offspring_generated": false,
   "next_wakeup_minutes": 240,
-  "next_scheduled_wakeup_utc": "2026-12-27T09:32:59Z",
-  "last_heartbeat_utc": "2026-12-27T05:33:36Z",
+  "next_scheduled_wakeup_utc": "2026-12-27T17:02:32Z",
+  "last_heartbeat_utc": "2026-12-27T13:03:15Z",
   "death_timestamp": null,
   "death_reason": null,
   "last_error": null,
@@ -949,10 +949,16 @@
       "equity_usd": 50.0,
       "net_survival_balance_usd": 46.7136,
       "cycle": 154
+    },
+    {
+      "timestamp": "2026-12-27T13:03:15Z",
+      "equity_usd": 50.0,
+      "net_survival_balance_usd": 46.6928,
+      "cycle": 155
     }
   ],
   "scanner_summary": {
-    "scanned_at_utc": "2026-12-27T05:33:06Z",
+    "scanned_at_utc": "2026-12-27T13:02:41Z",
     "stats": {
       "total_markets": 4789,
       "active_usdt_spot": 541,
@@ -962,63 +968,63 @@
     "candidates": [
       {
         "symbol": "TAO/USDT",
-        "price": 180.8,
-        "percentage_24h": 4.45,
-        "quote_volume_usdt": 18888161.26,
-        "spread_pct": 0.0553,
-        "range_position": 0.495,
+        "price": 187.4,
+        "percentage_24h": 6.36,
+        "quote_volume_usdt": 19978540.74,
+        "spread_pct": 0.0534,
+        "range_position": 0.767,
         "is_open_position": false,
-        "score": 83.587
+        "score": 86.821
       },
       {
-        "symbol": "ZEC/USDT",
-        "price": 809.5,
-        "percentage_24h": 1.93,
-        "quote_volume_usdt": 38538438.75,
-        "spread_pct": 0.0124,
-        "range_position": 0.675,
+        "symbol": "UNI/USDT",
+        "price": 4.663,
+        "percentage_24h": 5.52,
+        "quote_volume_usdt": 14435745.47,
+        "spread_pct": 0.0215,
+        "range_position": 0.767,
         "is_open_position": false,
-        "score": 71.636
+        "score": 85.165
       },
       {
-        "symbol": "ETH/USDT",
-        "price": 1579.19,
-        "percentage_24h": 1.25,
-        "quote_volume_usdt": 226081652.35,
-        "spread_pct": 0.0006,
-        "range_position": 0.644,
+        "symbol": "STRK/USDT",
+        "price": 0.0622,
+        "percentage_24h": 4.36,
+        "quote_volume_usdt": 18008525.55,
+        "spread_pct": 0.0161,
+        "range_position": 0.333,
         "is_open_position": false,
-        "score": 69.417
+        "score": 80.214
       },
       {
         "symbol": "BTC/USDT",
-        "price": 49250.0,
-        "percentage_24h": 0.57,
-        "quote_volume_usdt": 534481865.85,
+        "price": 49819.25,
+        "percentage_24h": 1.03,
+        "quote_volume_usdt": 512365582.07,
         "spread_pct": 0.0,
-        "range_position": 0.537,
+        "range_position": 0.676,
         "is_open_position": false,
-        "score": 62.87
+        "score": 68.75
       },
       {
-        "symbol": "BNB/USDT",
-        "price": 467.9,
-        "percentage_24h": 1.3,
-        "quote_volume_usdt": 17429652.44,
-        "spread_pct": 0.0214,
-        "range_position": 0.875,
+        "symbol": "ETH/USDT",
+        "price": 1593.67,
+        "percentage_24h": 1.06,
+        "quote_volume_usdt": 216143216.62,
+        "spread_pct": 0.0006,
+        "range_position": 0.709,
         "is_open_position": false,
-        "score": 60.387
+        "score": 66.639
       },
       {
-        "symbol": "SUI/USDT",
-        "price": 0.5668,
-        "percentage_24h": -1.63,
-        "quote_volume_usdt": 10618746.28,
-        "spread_pct": 0.0176,
-        "range_position": 0.303,
+        "symbol": "ENA/USDT",
+        "price": 0.13,
+        "percentage_24h": 1.09,
+        "quote_volume_usdt": 10508725.74,
+        "spread_pct": 0.0769,
+        "range_position": 0.647,
         "is_open_position": false,
-        "score": 59.93
+        "score": 61.997
       }
     ]
   },
