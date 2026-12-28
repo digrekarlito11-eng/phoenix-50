@@ -13,18 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-28T06:07:37Z",
+    "collected_at_utc": "2026-12-28T16:32:06Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "STRK/USDT": {
-        "funding_rate": -4.3e-05,
-        "open_interest": 666169122.2,
-        "open_interest_change_pct": -0.118,
-        "top_trader_long_short_ratio": 2.103,
-        "top_trader_long_pct": 67.78,
-        "top_trader_short_pct": 32.22
+      "BTC/USDT": {
+        "funding_rate": 4.4e-05,
+        "open_interest": 118283.05,
+        "open_interest_change_pct": -0.247,
+        "top_trader_long_short_ratio": 1.873,
+        "top_trader_long_pct": 65.19,
+        "top_trader_short_pct": 34.81
       },
       "SOXLB/USDT": {
         "funding_rate": null,
@@ -34,37 +34,37 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
+      "ETH/USDT": {
+        "funding_rate": 3.3e-05,
+        "open_interest": 2773587.66,
+        "open_interest_change_pct": -0.246,
+        "top_trader_long_short_ratio": 1.853,
+        "top_trader_long_pct": 64.95,
+        "top_trader_short_pct": 35.05
+      },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 506201.21,
-        "open_interest_change_pct": -0.148,
-        "top_trader_long_short_ratio": 1.602,
-        "top_trader_long_pct": 61.57,
-        "top_trader_short_pct": 38.43
+        "open_interest": 523261.66,
+        "open_interest_change_pct": 0.075,
+        "top_trader_long_short_ratio": 1.554,
+        "top_trader_long_pct": 60.85,
+        "top_trader_short_pct": 39.15
       },
-      "ADA/USDT": {
-        "funding_rate": -0.000304,
-        "open_interest": 393149987.0,
-        "open_interest_change_pct": -0.318,
-        "top_trader_long_short_ratio": 1.48,
-        "top_trader_long_pct": 59.68,
-        "top_trader_short_pct": 40.32
+      "STRK/USDT": {
+        "funding_rate": -0.000124,
+        "open_interest": 634322268.3,
+        "open_interest_change_pct": -0.203,
+        "top_trader_long_short_ratio": 2.085,
+        "top_trader_long_pct": 67.59,
+        "top_trader_short_pct": 32.41
       },
-      "XRP/USDT": {
-        "funding_rate": 3.5e-05,
-        "open_interest": 244583681.8,
-        "open_interest_change_pct": -0.052,
-        "top_trader_long_short_ratio": 1.46,
-        "top_trader_long_pct": 59.36,
-        "top_trader_short_pct": 40.64
-      },
-      "NEAR/USDT": {
-        "funding_rate": 5.4e-05,
-        "open_interest": 47511094.0,
-        "open_interest_change_pct": 0.408,
-        "top_trader_long_short_ratio": 2.036,
-        "top_trader_long_pct": 67.06,
-        "top_trader_short_pct": 32.94
+      "SOL/USDT": {
+        "funding_rate": -4.7e-05,
+        "open_interest": 9843384.87,
+        "open_interest_change_pct": -0.01,
+        "top_trader_long_short_ratio": 1.759,
+        "top_trader_long_pct": 63.76,
+        "top_trader_short_pct": 36.24
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
+        "published": "Mon, 28 Dec 2026 14:17:03 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Vietnam grants first crypto exchange license to SCEX",
+        "published": "Mon, 28 Dec 2026 13:48:41 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Mon, 28 Dec 2026 06:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-        "published": "Mon, 28 Dec 2026 04:50:19 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-        "published": "Mon, 28 Dec 2026 03:28:24 +0000"
+        "published": "Mon, 28 Dec 2026 13:30:05 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-28T06:07:36.895461+00:00",
-    "news_collected_at_utc": "2026-12-28T06:07:36.895461+00:00",
+    "news_checked_at_utc": "2026-12-28T16:32:06.722779+00:00",
+    "news_collected_at_utc": "2026-12-28T16:32:06.722779+00:00",
     "yahoo_macro": {}
   }
 }
