@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-27T23:45:20Z",
+    "collected_at_utc": "2026-12-28T06:07:37Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "PUMP/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 15480405165.0,
-        "open_interest_change_pct": 0.0,
-        "top_trader_long_short_ratio": 1.417,
-        "top_trader_long_pct": 58.63,
-        "top_trader_short_pct": 41.37
+      "STRK/USDT": {
+        "funding_rate": -4.3e-05,
+        "open_interest": 666169122.2,
+        "open_interest_change_pct": -0.118,
+        "top_trader_long_short_ratio": 2.103,
+        "top_trader_long_pct": 67.78,
+        "top_trader_short_pct": 32.22
       },
-      "SAHARA/USDT": {
-        "funding_rate": -0.007682,
-        "open_interest": 876189451.0,
-        "open_interest_change_pct": -1.572,
-        "top_trader_long_short_ratio": 1.217,
-        "top_trader_long_pct": 54.89,
-        "top_trader_short_pct": 45.11
+      "SOXLB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       },
-      "HOME/USDT": {
-        "funding_rate": 0.000192,
-        "open_interest": 4376944325.0,
-        "open_interest_change_pct": 0.695,
-        "top_trader_long_short_ratio": 1.32,
-        "top_trader_long_pct": 56.9,
-        "top_trader_short_pct": 43.1
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 506201.21,
+        "open_interest_change_pct": -0.148,
+        "top_trader_long_short_ratio": 1.602,
+        "top_trader_long_pct": 61.57,
+        "top_trader_short_pct": 38.43
+      },
+      "ADA/USDT": {
+        "funding_rate": -0.000304,
+        "open_interest": 393149987.0,
+        "open_interest_change_pct": -0.318,
+        "top_trader_long_short_ratio": 1.48,
+        "top_trader_long_pct": 59.68,
+        "top_trader_short_pct": 40.32
+      },
+      "XRP/USDT": {
+        "funding_rate": 3.5e-05,
+        "open_interest": 244583681.8,
+        "open_interest_change_pct": -0.052,
+        "top_trader_long_short_ratio": 1.46,
+        "top_trader_long_pct": 59.36,
+        "top_trader_short_pct": 40.64
       },
       "NEAR/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 47057626.0,
-        "open_interest_change_pct": -0.132,
-        "top_trader_long_short_ratio": 1.98,
-        "top_trader_long_pct": 66.44,
-        "top_trader_short_pct": 33.56
-      },
-      "ENA/USDT": {
-        "funding_rate": 4.6e-05,
-        "open_interest": 454955791.0,
-        "open_interest_change_pct": -0.476,
-        "top_trader_long_short_ratio": 1.337,
-        "top_trader_long_pct": 57.21,
-        "top_trader_short_pct": 42.79
-      },
-      "TAO/USDT": {
-        "funding_rate": 4.6e-05,
-        "open_interest": 214306.3,
-        "open_interest_change_pct": -1.318,
-        "top_trader_long_short_ratio": 2.105,
-        "top_trader_long_pct": 67.8,
-        "top_trader_short_pct": 32.2
+        "funding_rate": 5.4e-05,
+        "open_interest": 47511094.0,
+        "open_interest_change_pct": 0.408,
+        "top_trader_long_short_ratio": 2.036,
+        "top_trader_long_pct": 67.06,
+        "top_trader_short_pct": 32.94
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "The $10B question: Where is crypto safe after 2026?",
-        "published": "Sun, 27 Dec 2026 18:00:00 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Mon, 28 Dec 2026 06:00:00 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "The West is building walls. Build your plan B first",
-        "published": "Sun, 27 Dec 2026 14:00:00 +0000"
+        "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+        "published": "Mon, 28 Dec 2026 04:50:19 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
-        "published": "Sun, 27 Dec 2026 12:00:00 +0000"
+        "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+        "published": "Mon, 28 Dec 2026 03:28:24 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-27T23:45:20.350982+00:00",
-    "news_collected_at_utc": "2026-12-27T23:45:20.350982+00:00",
+    "news_checked_at_utc": "2026-12-28T06:07:36.895461+00:00",
+    "news_collected_at_utc": "2026-12-28T06:07:36.895461+00:00",
     "yahoo_macro": {}
   }
 }
