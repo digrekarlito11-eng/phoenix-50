@@ -13,18 +13,18 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-28T16:32:06Z",
+    "collected_at_utc": "2026-12-29T00:47:30Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 4.4e-05,
-        "open_interest": 118283.05,
-        "open_interest_change_pct": -0.247,
-        "top_trader_long_short_ratio": 1.873,
-        "top_trader_long_pct": 65.19,
-        "top_trader_short_pct": 34.81
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 504056.48,
+        "open_interest_change_pct": -0.765,
+        "top_trader_long_short_ratio": 1.52,
+        "top_trader_long_pct": 60.32,
+        "top_trader_short_pct": 39.68
       },
       "SOXLB/USDT": {
         "funding_rate": null,
@@ -34,37 +34,37 @@
         "top_trader_long_pct": null,
         "top_trader_short_pct": null
       },
-      "ETH/USDT": {
-        "funding_rate": 3.3e-05,
-        "open_interest": 2773587.66,
-        "open_interest_change_pct": -0.246,
-        "top_trader_long_short_ratio": 1.853,
-        "top_trader_long_pct": 64.95,
-        "top_trader_short_pct": 35.05
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 15334107690.0,
+        "open_interest_change_pct": 1.241,
+        "top_trader_long_short_ratio": 1.47,
+        "top_trader_long_pct": 59.52,
+        "top_trader_short_pct": 40.48
       },
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 523261.66,
-        "open_interest_change_pct": 0.075,
-        "top_trader_long_short_ratio": 1.554,
-        "top_trader_long_pct": 60.85,
-        "top_trader_short_pct": 39.15
+      "XRP/USDT": {
+        "funding_rate": 3.3e-05,
+        "open_interest": 235327891.3,
+        "open_interest_change_pct": 0.279,
+        "top_trader_long_short_ratio": 1.557,
+        "top_trader_long_pct": 60.89,
+        "top_trader_short_pct": 39.11
       },
       "STRK/USDT": {
-        "funding_rate": -0.000124,
-        "open_interest": 634322268.3,
-        "open_interest_change_pct": -0.203,
-        "top_trader_long_short_ratio": 2.085,
-        "top_trader_long_pct": 67.59,
-        "top_trader_short_pct": 32.41
+        "funding_rate": -0.000178,
+        "open_interest": 653103022.4,
+        "open_interest_change_pct": 0.705,
+        "top_trader_long_short_ratio": 2.091,
+        "top_trader_long_pct": 67.64,
+        "top_trader_short_pct": 32.36
       },
-      "SOL/USDT": {
-        "funding_rate": -4.7e-05,
-        "open_interest": 9843384.87,
-        "open_interest_change_pct": -0.01,
-        "top_trader_long_short_ratio": 1.759,
-        "top_trader_long_pct": 63.76,
-        "top_trader_short_pct": 36.24
+      "TAO/USDT": {
+        "funding_rate": 2e-06,
+        "open_interest": 202290.02,
+        "open_interest_change_pct": -0.415,
+        "top_trader_long_short_ratio": 2.228,
+        "top_trader_long_pct": 69.02,
+        "top_trader_short_pct": 30.98
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
-        "published": "Mon, 28 Dec 2026 14:17:03 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Vietnam grants first crypto exchange license to SCEX",
-        "published": "Mon, 28 Dec 2026 13:48:41 +0000"
+        "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+        "published": "Tue, 29 Dec 2026 00:20:45 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Mon, 28 Dec 2026 13:30:05 +0000"
+        "published": "Mon, 28 Dec 2026 21:59:07 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
+        "published": "Mon, 28 Dec 2026 21:14:45 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-28T16:32:06.722779+00:00",
-    "news_collected_at_utc": "2026-12-28T16:32:06.722779+00:00",
+    "news_checked_at_utc": "2026-12-29T00:47:30.117855+00:00",
+    "news_collected_at_utc": "2026-12-29T00:47:30.117855+00:00",
     "yahoo_macro": {}
   }
 }
