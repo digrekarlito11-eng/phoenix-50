@@ -13,19 +13,11 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-29T00:47:30Z",
+    "collected_at_utc": "2026-12-29T09:26:00Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "ZEC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 504056.48,
-        "open_interest_change_pct": -0.765,
-        "top_trader_long_short_ratio": 1.52,
-        "top_trader_long_pct": 60.32,
-        "top_trader_short_pct": 39.68
-      },
       "SOXLB/USDT": {
         "funding_rate": null,
         "open_interest": null,
@@ -36,35 +28,43 @@
       },
       "PUMP/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 15334107690.0,
-        "open_interest_change_pct": 1.241,
-        "top_trader_long_short_ratio": 1.47,
-        "top_trader_long_pct": 59.52,
-        "top_trader_short_pct": 40.48
+        "open_interest": 15172322233.0,
+        "open_interest_change_pct": 0.028,
+        "top_trader_long_short_ratio": 1.544,
+        "top_trader_long_pct": 60.7,
+        "top_trader_short_pct": 39.3
       },
-      "XRP/USDT": {
-        "funding_rate": 3.3e-05,
-        "open_interest": 235327891.3,
-        "open_interest_change_pct": 0.279,
-        "top_trader_long_short_ratio": 1.557,
-        "top_trader_long_pct": 60.89,
-        "top_trader_short_pct": 39.11
+      "UNI/USDT": {
+        "funding_rate": 2.5e-05,
+        "open_interest": 16103040.0,
+        "open_interest_change_pct": -0.055,
+        "top_trader_long_short_ratio": 3.017,
+        "top_trader_long_pct": 75.1,
+        "top_trader_short_pct": 24.9
       },
-      "STRK/USDT": {
-        "funding_rate": -0.000178,
-        "open_interest": 653103022.4,
-        "open_interest_change_pct": 0.705,
-        "top_trader_long_short_ratio": 2.091,
-        "top_trader_long_pct": 67.64,
-        "top_trader_short_pct": 32.36
+      "ZEC/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 520596.28,
+        "open_interest_change_pct": -0.224,
+        "top_trader_long_short_ratio": 1.408,
+        "top_trader_long_pct": 58.48,
+        "top_trader_short_pct": 41.52
       },
-      "TAO/USDT": {
-        "funding_rate": 2e-06,
-        "open_interest": 202290.02,
-        "open_interest_change_pct": -0.415,
-        "top_trader_long_short_ratio": 2.228,
-        "top_trader_long_pct": 69.02,
-        "top_trader_short_pct": 30.98
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 48860593.0,
+        "open_interest_change_pct": -0.3,
+        "top_trader_long_short_ratio": 2.13,
+        "top_trader_long_pct": 68.05,
+        "top_trader_short_pct": 31.95
+      },
+      "SNDKB/USDT": {
+        "funding_rate": null,
+        "open_interest": null,
+        "open_interest_change_pct": null,
+        "top_trader_long_short_ratio": null,
+        "top_trader_long_pct": null,
+        "top_trader_short_pct": null
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
+        "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+        "published": "Tue, 29 Dec 2026 08:29:09 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
+        "published": "Tue, 29 Dec 2026 04:57:30 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
         "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
         "published": "Tue, 29 Dec 2026 00:20:45 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Mon, 28 Dec 2026 21:59:07 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-        "published": "Mon, 28 Dec 2026 21:14:45 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-29T00:47:30.117855+00:00",
-    "news_collected_at_utc": "2026-12-29T00:47:30.117855+00:00",
+    "news_checked_at_utc": "2026-12-29T09:26:00.347228+00:00",
+    "news_collected_at_utc": "2026-12-29T09:26:00.347228+00:00",
     "yahoo_macro": {}
   }
 }
