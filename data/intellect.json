@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-29T09:26:00Z",
+    "collected_at_utc": "2026-12-29T17:55:28Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
-      },
-      "PUMP/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 15172322233.0,
-        "open_interest_change_pct": 0.028,
-        "top_trader_long_short_ratio": 1.544,
-        "top_trader_long_pct": 60.7,
-        "top_trader_short_pct": 39.3
-      },
-      "UNI/USDT": {
-        "funding_rate": 2.5e-05,
-        "open_interest": 16103040.0,
-        "open_interest_change_pct": -0.055,
-        "top_trader_long_short_ratio": 3.017,
-        "top_trader_long_pct": 75.1,
-        "top_trader_short_pct": 24.9
-      },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 520596.28,
-        "open_interest_change_pct": -0.224,
-        "top_trader_long_short_ratio": 1.408,
-        "top_trader_long_pct": 58.48,
-        "top_trader_short_pct": 41.52
+        "open_interest": 527409.83,
+        "open_interest_change_pct": -0.502,
+        "top_trader_long_short_ratio": 1.321,
+        "top_trader_long_pct": 56.91,
+        "top_trader_short_pct": 43.09
+      },
+      "PUMP/USDT": {
+        "funding_rate": -1.1e-05,
+        "open_interest": 14545159216.0,
+        "open_interest_change_pct": 0.029,
+        "top_trader_long_short_ratio": 1.518,
+        "top_trader_long_pct": 60.29,
+        "top_trader_short_pct": 39.71
       },
       "NEAR/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 48860593.0,
-        "open_interest_change_pct": -0.3,
-        "top_trader_long_short_ratio": 2.13,
-        "top_trader_long_pct": 68.05,
-        "top_trader_short_pct": 31.95
+        "open_interest": 49279102.0,
+        "open_interest_change_pct": 1.067,
+        "top_trader_long_short_ratio": 2.158,
+        "top_trader_long_pct": 68.34,
+        "top_trader_short_pct": 31.66
       },
-      "SNDKB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "STRK/USDT": {
+        "funding_rate": -0.000157,
+        "open_interest": 676871295.4,
+        "open_interest_change_pct": -1.039,
+        "top_trader_long_short_ratio": 2.075,
+        "top_trader_long_pct": 67.48,
+        "top_trader_short_pct": 32.52
+      },
+      "EDEN/USDT": {
+        "funding_rate": -0.00244,
+        "open_interest": 167272241.0,
+        "open_interest_change_pct": 1.192,
+        "top_trader_long_short_ratio": 1.42,
+        "top_trader_long_pct": 58.68,
+        "top_trader_short_pct": 41.32
+      },
+      "HYPE/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 5204834.27,
+        "open_interest_change_pct": 0.198,
+        "top_trader_long_short_ratio": 2.242,
+        "top_trader_long_pct": 69.15,
+        "top_trader_short_pct": 30.85
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-        "published": "Tue, 29 Dec 2026 08:29:09 +0000"
+        "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+        "published": "Tue, 29 Dec 2026 17:41:49 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
-        "published": "Tue, 29 Dec 2026 04:57:30 +0000"
+        "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+        "published": "Tue, 29 Dec 2026 16:52:31 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-        "published": "Tue, 29 Dec 2026 00:20:45 +0000"
+        "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
+        "published": "Tue, 29 Dec 2026 15:00:00 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-29T09:26:00.347228+00:00",
-    "news_collected_at_utc": "2026-12-29T09:26:00.347228+00:00",
+    "news_checked_at_utc": "2026-12-29T17:55:27.304050+00:00",
+    "news_collected_at_utc": "2026-12-29T17:55:27.304050+00:00",
     "yahoo_macro": {}
   }
 }
