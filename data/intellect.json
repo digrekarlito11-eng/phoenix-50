@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-30T06:05:50Z",
+    "collected_at_utc": "2026-12-30T20:53:34Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 559579.74,
-        "open_interest_change_pct": 6.788,
-        "top_trader_long_short_ratio": 1.393,
-        "top_trader_long_pct": 58.22,
-        "top_trader_short_pct": 41.78
+        "open_interest": 572532.52,
+        "open_interest_change_pct": -1.224,
+        "top_trader_long_short_ratio": 1.315,
+        "top_trader_long_pct": 56.81,
+        "top_trader_short_pct": 43.19
       },
-      "STRK/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 675378408.6,
-        "open_interest_change_pct": 0.961,
-        "top_trader_long_short_ratio": 2.247,
-        "top_trader_long_pct": 69.2,
-        "top_trader_short_pct": 30.8
+      "DASH/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 316723.01,
+        "open_interest_change_pct": -0.453,
+        "top_trader_long_short_ratio": 3.076,
+        "top_trader_long_pct": 75.47,
+        "top_trader_short_pct": 24.53
       },
       "NEAR/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 48555335.0,
-        "open_interest_change_pct": 0.341,
-        "top_trader_long_short_ratio": 2.054,
-        "top_trader_long_pct": 67.25,
-        "top_trader_short_pct": 32.75
+        "open_interest": 51059338.0,
+        "open_interest_change_pct": 2.027,
+        "top_trader_long_short_ratio": 2.133,
+        "top_trader_long_pct": 68.08,
+        "top_trader_short_pct": 31.92
       },
-      "HYPE/USDT": {
-        "funding_rate": 3.7e-05,
-        "open_interest": 5296029.88,
-        "open_interest_change_pct": -0.416,
-        "top_trader_long_short_ratio": 1.973,
-        "top_trader_long_pct": 66.36,
-        "top_trader_short_pct": 33.64
+      "UNI/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 16088503.0,
+        "open_interest_change_pct": 0.062,
+        "top_trader_long_short_ratio": 2.696,
+        "top_trader_long_pct": 72.94,
+        "top_trader_short_pct": 27.06
       },
-      "EDEN/USDT": {
-        "funding_rate": -0.001012,
-        "open_interest": 162693962.0,
-        "open_interest_change_pct": -0.987,
-        "top_trader_long_short_ratio": 1.531,
-        "top_trader_long_pct": 60.48,
-        "top_trader_short_pct": 39.52
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 439429390.0,
+        "open_interest_change_pct": -0.234,
+        "top_trader_long_short_ratio": 1.526,
+        "top_trader_long_pct": 60.41,
+        "top_trader_short_pct": 39.59
       },
-      "SOXLB/USDT": {
-        "funding_rate": null,
-        "open_interest": null,
-        "open_interest_change_pct": null,
-        "top_trader_long_short_ratio": null,
-        "top_trader_long_pct": null,
-        "top_trader_short_pct": null
+      "TAO/USDT": {
+        "funding_rate": -3.8e-05,
+        "open_interest": 287747.19,
+        "open_interest_change_pct": 1.116,
+        "top_trader_long_short_ratio": 1.779,
+        "top_trader_long_pct": 64.02,
+        "top_trader_short_pct": 35.98
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Here’s what happened in crypto today",
-        "published": "Wed, 30 Dec 2026 06:00:00 +0000"
+        "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+        "published": "Wed, 30 Dec 2026 20:04:25 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-        "published": "Wed, 30 Dec 2026 03:58:16 +0000"
+        "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+        "published": "Wed, 30 Dec 2026 19:38:27 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
-        "published": "Wed, 30 Dec 2026 01:54:18 +0000"
+        "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+        "published": "Wed, 30 Dec 2026 19:09:45 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-30T06:05:50.202812+00:00",
-    "news_collected_at_utc": "2026-12-30T06:05:50.202812+00:00",
+    "news_checked_at_utc": "2026-12-30T20:53:34.135496+00:00",
+    "news_collected_at_utc": "2026-12-30T20:53:34.135496+00:00",
     "yahoo_macro": {}
   }
 }
