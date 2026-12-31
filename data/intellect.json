@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2026-12-31T09:51:11Z",
+    "collected_at_utc": "2026-12-31T17:51:30Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "BTC/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 122484.39,
-        "open_interest_change_pct": -0.067,
-        "top_trader_long_short_ratio": 1.895,
-        "top_trader_long_pct": 65.45,
-        "top_trader_short_pct": 34.55
-      },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 558704.58,
-        "open_interest_change_pct": -0.71,
-        "top_trader_long_short_ratio": 1.351,
-        "top_trader_long_pct": 57.46,
-        "top_trader_short_pct": 42.54
-      },
-      "NEAR/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 48759850.0,
-        "open_interest_change_pct": -0.585,
-        "top_trader_long_short_ratio": 1.899,
-        "top_trader_long_pct": 65.51,
-        "top_trader_short_pct": 34.49
-      },
-      "ETH/USDT": {
-        "funding_rate": 0.0001,
-        "open_interest": 2897195.6,
-        "open_interest_change_pct": -0.111,
-        "top_trader_long_short_ratio": 1.667,
-        "top_trader_long_pct": 62.5,
-        "top_trader_short_pct": 37.5
+        "open_interest": 547359.68,
+        "open_interest_change_pct": 1.478,
+        "top_trader_long_short_ratio": 1.372,
+        "top_trader_long_pct": 57.84,
+        "top_trader_short_pct": 42.16
       },
       "HYPE/USDT": {
         "funding_rate": 5e-05,
-        "open_interest": 5247225.77,
-        "open_interest_change_pct": 0.087,
-        "top_trader_long_short_ratio": 2.226,
-        "top_trader_long_pct": 69.01,
-        "top_trader_short_pct": 30.99
+        "open_interest": 5266795.64,
+        "open_interest_change_pct": -1.912,
+        "top_trader_long_short_ratio": 2.004,
+        "top_trader_long_pct": 66.71,
+        "top_trader_short_pct": 33.29
       },
-      "UNI/USDT": {
+      "ZAMA/USDT": {
+        "funding_rate": -0.000107,
+        "open_interest": 143457176.0,
+        "open_interest_change_pct": -1.386,
+        "top_trader_long_short_ratio": 1.186,
+        "top_trader_long_pct": 54.25,
+        "top_trader_short_pct": 45.75
+      },
+      "STRK/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 647260438.1,
+        "open_interest_change_pct": -2.267,
+        "top_trader_long_short_ratio": 2.414,
+        "top_trader_long_pct": 70.71,
+        "top_trader_short_pct": 29.29
+      },
+      "NEAR/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 16272681.0,
-        "open_interest_change_pct": 0.106,
-        "top_trader_long_short_ratio": 2.638,
-        "top_trader_long_pct": 72.51,
-        "top_trader_short_pct": 27.49
+        "open_interest": 47818096.0,
+        "open_interest_change_pct": -0.083,
+        "top_trader_long_short_ratio": 1.976,
+        "top_trader_long_pct": 66.4,
+        "top_trader_short_pct": 33.6
+      },
+      "PUMP/USDT": {
+        "funding_rate": -2.1e-05,
+        "open_interest": 14113572256.0,
+        "open_interest_change_pct": 0.003,
+        "top_trader_long_short_ratio": 1.343,
+        "top_trader_long_pct": 57.31,
+        "top_trader_short_pct": 42.69
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-        "published": "Thu, 31 Dec 2026 08:38:29 +0000"
+        "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+        "published": "Thu, 31 Dec 2026 17:32:01 +0000"
+      },
+      {
+        "source": "CoinTelegraph",
+        "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+        "published": "Thu, 31 Dec 2026 16:59:29 +0000"
       },
       {
         "source": "CoinTelegraph",
         "title": "Here’s what happened in crypto today",
-        "published": "Thu, 31 Dec 2026 06:00:00 +0000"
-      },
-      {
-        "source": "CoinTelegraph",
-        "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
-        "published": "Thu, 31 Dec 2026 05:09:07 +0000"
+        "published": "Thu, 31 Dec 2026 14:10:18 +0000"
       }
     ],
-    "news_checked_at_utc": "2026-12-31T09:51:10.747306+00:00",
-    "news_collected_at_utc": "2026-12-31T09:51:10.747306+00:00",
+    "news_checked_at_utc": "2026-12-31T17:51:29.788165+00:00",
+    "news_collected_at_utc": "2026-12-31T17:51:29.788165+00:00",
     "yahoo_macro": {}
   }
 }
