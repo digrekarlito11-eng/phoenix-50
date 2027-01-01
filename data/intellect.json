@@ -13,58 +13,58 @@
   "self_reflection_log": [],
   "last_deep_research_utc": "2026-11-30T22:40:29Z",
   "last_intel_summary": {
-    "collected_at_utc": "2027-01-01T06:40:09Z",
+    "collected_at_utc": "2027-01-01T16:36:36Z",
     "deep_research_triggered": false,
     "deep_research_reason": "Google Search désactivé.",
     "web_briefing": null,
     "trader_positioning": {
-      "HOME/USDT": {
-        "funding_rate": 5e-05,
-        "open_interest": 2772270602.0,
-        "open_interest_change_pct": -0.279,
-        "top_trader_long_short_ratio": 1.676,
-        "top_trader_long_pct": 62.63,
-        "top_trader_short_pct": 37.37
+      "STRK/USDT": {
+        "funding_rate": 4.7e-05,
+        "open_interest": 638732156.3,
+        "open_interest_change_pct": 0.236,
+        "top_trader_long_short_ratio": 2.289,
+        "top_trader_long_pct": 69.59,
+        "top_trader_short_pct": 30.41
       },
-      "WLD/USDT": {
-        "funding_rate": -0.000891,
-        "open_interest": 236789878.0,
-        "open_interest_change_pct": 0.551,
-        "top_trader_long_short_ratio": 1.558,
-        "top_trader_long_pct": 60.9,
-        "top_trader_short_pct": 39.1
+      "NEAR/USDT": {
+        "funding_rate": 0.0001,
+        "open_interest": 48027547.0,
+        "open_interest_change_pct": -0.147,
+        "top_trader_long_short_ratio": 1.782,
+        "top_trader_long_pct": 64.05,
+        "top_trader_short_pct": 35.95
       },
       "ZEC/USDT": {
         "funding_rate": 0.0001,
-        "open_interest": 524663.98,
-        "open_interest_change_pct": 0.604,
-        "top_trader_long_short_ratio": 1.396,
-        "top_trader_long_pct": 58.27,
-        "top_trader_short_pct": 41.73
+        "open_interest": 534477.58,
+        "open_interest_change_pct": 0.025,
+        "top_trader_long_short_ratio": 1.369,
+        "top_trader_long_pct": 57.78,
+        "top_trader_short_pct": 42.22
       },
-      "STRK/USDT": {
-        "funding_rate": -2.9e-05,
-        "open_interest": 629101410.9,
-        "open_interest_change_pct": -2.152,
-        "top_trader_long_short_ratio": 2.464,
-        "top_trader_long_pct": 71.13,
-        "top_trader_short_pct": 28.87
+      "PUMP/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 14027159408.0,
+        "open_interest_change_pct": -0.212,
+        "top_trader_long_short_ratio": 1.298,
+        "top_trader_long_pct": 56.48,
+        "top_trader_short_pct": 43.52
       },
-      "BTC/USDT": {
-        "funding_rate": 1.4e-05,
-        "open_interest": 115687.61,
-        "open_interest_change_pct": 0.344,
-        "top_trader_long_short_ratio": 2.182,
-        "top_trader_long_pct": 68.58,
-        "top_trader_short_pct": 31.42
+      "BANANA/USDT": {
+        "funding_rate": -0.000647,
+        "open_interest": 1853115.2,
+        "open_interest_change_pct": -0.984,
+        "top_trader_long_short_ratio": 1.066,
+        "top_trader_long_pct": 51.6,
+        "top_trader_short_pct": 48.4
       },
-      "ETH/USDT": {
-        "funding_rate": 6.9e-05,
-        "open_interest": 2771912.73,
-        "open_interest_change_pct": 0.088,
-        "top_trader_long_short_ratio": 1.892,
-        "top_trader_long_pct": 65.42,
-        "top_trader_short_pct": 34.58
+      "ENA/USDT": {
+        "funding_rate": 5e-05,
+        "open_interest": 433768282.0,
+        "open_interest_change_pct": -0.447,
+        "top_trader_long_short_ratio": 1.537,
+        "top_trader_long_pct": 60.59,
+        "top_trader_short_pct": 39.41
       }
     },
     "top_news": [
@@ -80,22 +80,22 @@
       },
       {
         "source": "CoinTelegraph",
-        "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
-        "published": "Thu, 31 Dec 2026 18:00:00 +0000"
+        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+        "published": "Fri, 01 Jan 2027 16:14:13 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
-        "published": "Thu, 31 Dec 2026 17:32:01 +0000"
+        "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+        "published": "Fri, 01 Jan 2027 13:33:03 +0000"
       },
       {
         "source": "CoinTelegraph",
-        "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
-        "published": "Thu, 31 Dec 2026 16:59:29 +0000"
+        "title": "Here’s what happened in crypto today",
+        "published": "Fri, 01 Jan 2027 13:31:03 +0000"
       }
     ],
-    "news_checked_at_utc": "2027-01-01T06:40:09.291590+00:00",
-    "news_collected_at_utc": "2027-01-01T06:40:09.291590+00:00",
+    "news_checked_at_utc": "2027-01-01T16:36:35.604670+00:00",
+    "news_collected_at_utc": "2027-01-01T16:36:35.604670+00:00",
     "yahoo_macro": {}
   }
 }
